@@ -54,20 +54,26 @@ const DrawnBox: React.FC<{ start: number; seed: string }> = ({ start, seed }) =>
   );
 };
 
-// Dashed lime ring with a small marker, slowly turning, around a big word.
-const Ring: React.FC<{ start: number; size: number }> = ({ start, size }) => {
+// Instagram revision (Jackie's request): visual-only censoring in captions; the audio is untouched.
+// Applied after *accent* parsing so the asterisks don't clash with the markup.
+const censor = (s: string) => s.replace(/KILL/g, "K*LL").replace(/\bDIE\b/g, "D*E").replace(/DYING/g, "DY*NG");
+
+// Dashed lime ring with a small marker around a big word; turns slowly unless `still`.
+const Ring: React.FC<{ start: number; size: number; still?: boolean }> = ({ start, size, still }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = spring({ frame: frame - start, fps, config: { damping: 14, stiffness: 160 } });
+  const turn = still ? 0 : (frame - start) * 0.6;
   return (
-    <svg width={size} height={size} viewBox="0 0 100 100" style={{ position: "absolute", left: "50%", top: "50%", transform: `translate(-50%, -50%) scale(${0.8 + 0.2 * s}) rotate(${(frame - start) * 0.6}deg)`, opacity: s, overflow: "visible" }}>
+    <svg width={size} height={size} viewBox="0 0 100 100" style={{ position: "absolute", left: "50%", top: "50%", transform: `translate(-50%, -50%) scale(${0.8 + 0.2 * s}) rotate(${turn}deg)`, opacity: s, overflow: "visible" }}>
       <circle cx={50} cy={50} r={48} fill="none" stroke={LIME} strokeWidth={1.2} strokeDasharray="4 3" />
       <path d="M 50 -3 L 47 -8 L 53 -8 Z" fill={LIME} />
     </svg>
   );
 };
 
-const renderInline = (text: string, cap: Cap, key: string, base: string) => {
+const renderInline = (text: string, cap: Cap, key: string, base: string, rev: boolean) => {
+  const show = (s: string) => (rev ? censor(s) : s);
   // Split off the boxed word first, then *accent* runs.
   const parts = cap.box && text.includes(cap.box) ? text.split(cap.box) : [text];
   const out: React.ReactNode[] = [];
@@ -77,14 +83,14 @@ const renderInline = (text: string, cap: Cap, key: string, base: string) => {
       const accent = tok.startsWith("*");
       out.push(
         <span key={`${key}-${i}-${k}`} style={{ color: accent ? LIME : base }}>
-          {accent ? tok.slice(1, -1) : tok}
+          {show(accent ? tok.slice(1, -1) : tok)}
         </span>,
       );
     });
     if (i < parts.length - 1) {
       out.push(
         <span key={`${key}-box-${i}`} style={{ position: "relative", display: "inline-block", padding: "0 10px", color: LIME }}>
-          {cap.box}
+          {show(cap.box ?? "")}
           <DrawnBox start={f(cap.boxAt ?? cap.t0)} seed={key} />
         </span>,
       );
@@ -93,7 +99,7 @@ const renderInline = (text: string, cap: Cap, key: string, base: string) => {
   return out;
 };
 
-const Caption: React.FC<{ cap: Cap; idx: number }> = ({ cap, idx }) => {
+const Caption: React.FC<{ cap: Cap; idx: number; rev: boolean }> = ({ cap, idx, rev }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const from = f(cap.t0);
@@ -123,8 +129,8 @@ const Caption: React.FC<{ cap: Cap; idx: number }> = ({ cap, idx }) => {
               margin: isBig ? "6px 0 2px" : 0,
             }}
           >
-            {isBig && cap.ring ? <Ring start={from + 2} size={300} /> : null}
-            {renderInline(isBig ? line.slice(1) : line, cap, `c${idx}-${li}`, isBig ? LIME : "#fff")}
+            {isBig && cap.ring ? <Ring start={from + 2} size={300} still={rev} /> : null}
+            {renderInline(isBig ? line.slice(1) : line, cap, `c${idx}-${li}`, isBig ? LIME : "#fff", rev)}
           </div>
         );
       })}
@@ -302,7 +308,9 @@ const Sfx: React.FC<{ at: number; file: string; volume: number }> = ({ at, file,
   </Sequence>
 );
 
-export const JackieDad: React.FC = () => {
+// revision = Instagram revision for Jackie: censored captions, still ring, and no years meter or
+// calendars (they pulled focus from her face and leaned on the death theme), plus their SFX.
+export const JackieDad: React.FC<{ revision: boolean }> = ({ revision }) => {
   const frame = useCurrentFrame();
   const endBlur = interpolate(frame, [f(BEATS.endCard), f(BEATS.endCard) + 6], [0, 22], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const endDim = interpolate(frame, [f(BEATS.endCard), f(BEATS.endCard) + 6], [1, 0.6], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -319,12 +327,12 @@ export const JackieDad: React.FC = () => {
       </Sequence>
       <Hook />
       <AgeTag />
-      <YearsMeter />
-      <Calendar from={BEATS.calA[0]} to={BEATS.calA[1]} mode="a" />
-      <Calendar from={BEATS.calB[0]} to={BEATS.calB[1]} mode="b" />
+      {!revision && <YearsMeter />}
+      {!revision && <Calendar from={BEATS.calA[0]} to={BEATS.calA[1]} mode="a" />}
+      {!revision && <Calendar from={BEATS.calB[0]} to={BEATS.calB[1]} mode="b" />}
       <Banana />
       {CAPTIONS.map((c, i) => (
-        <Caption key={i} cap={c} idx={i} />
+        <Caption key={i} cap={c} idx={i} rev={revision} />
       ))}
       <EndCard />
       {/* Light SFX on graphics only, kept under the voice and off the laughs. */}
@@ -332,8 +340,8 @@ export const JackieDad: React.FC = () => {
       {AGE_TAG.map((a) => (
         <Sfx key={a.label} at={a.t0} file="saas-ui-sfx/03-click-07.wav" volume={0.22} />
       ))}
-      <Sfx at={BEATS.august} file="saas-ui-sfx/04-click-08.wav" volume={0.2} />
-      <Sfx at={BEATS.sept2} file="trending-sfx/05-sparkle.wav" volume={0.12} />
+      {!revision && <Sfx at={BEATS.august} file="saas-ui-sfx/04-click-08.wav" volume={0.2} />}
+      {!revision && <Sfx at={BEATS.sept2} file="trending-sfx/05-sparkle.wav" volume={0.12} />}
       <Sfx at={BEATS.noAugust} file="saas-ui-sfx/02-button.wav" volume={0.2} />
       <Sfx at={BEATS.endCard} file="trending-sfx/06-deep-whoosh.wav" volume={0.16} />
     </AbsoluteFill>
@@ -341,5 +349,8 @@ export const JackieDad: React.FC = () => {
 };
 
 export const JackieDadComposition: React.FC = () => (
-  <Composition id="JackieDad" component={JackieDad} durationInFrames={DURATION} fps={FPS} width={1080} height={1920} />
+  <>
+    <Composition id="JackieDad" component={JackieDad} durationInFrames={DURATION} fps={FPS} width={1080} height={1920} defaultProps={{ revision: false }} />
+    <Composition id="JackieDadIG" component={JackieDad} durationInFrames={DURATION} fps={FPS} width={1080} height={1920} defaultProps={{ revision: true }} />
+  </>
 );
