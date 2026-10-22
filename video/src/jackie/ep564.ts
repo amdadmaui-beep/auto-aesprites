@@ -71,9 +71,7 @@ const check: PodClip = {
     { who: "L", t0: 28.3, t1: 29.9 },
   ],
   // No check slip: the client asked for it to be removed.
-  sfx: [
-    { t: 32.6, file: "premium-sfx/02-game-counter.wav", volume: 0.14 }, // lands on "check."
-  ],
+  sfx: [], // the game counter on "check." was removed at the client's request (its ramp sounded like a boot-up)
 };
 
 export const CLIPS: Record<string, PodClip> = { rummy, check };
