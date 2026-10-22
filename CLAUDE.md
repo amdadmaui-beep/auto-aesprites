@@ -49,5 +49,7 @@ Mario/Sonic/Metal Gear ones in monetized work.
 - Fish Audio (AI image/video/voice generation) bills separately: always estimate and get
   approval before generating.
 - Keep explanations short and plain; the user isn't a developer by trade.
+- Every edit follows the `ave-qa` skill: never cut off dialogue, captions or animations, and QA the
+  exported file (not the timeline) before delivering. Say plainly which checks were not possible.
 - Run long jobs (downloads, transcription, renders, encodes) through `video/tools/track.py --label "..." [--total SECONDS] -- <cmd>`
   so the user's progress-bar mod shows a live bar. Pass `--total` for ffmpeg and Whisper output.

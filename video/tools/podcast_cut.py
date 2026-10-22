@@ -10,12 +10,19 @@ segs = [tuple(float(x) for x in s.split("-")) for s in segs]
 
 # Each half is 960x1080; a 960x853 window scales to the 1080x960 panel (only 1.125x).
 CROP_Y = 150
-CLEAN = "hqdn3d=3:2:4:4"
-# Measured on ep. #564: Jackie's room is dim and warm, Laurie's has a green cast.
+CLEAN = "hqdn3d=2.5:2:3:3"  # before the lift, so the lift doesn't raise webcam noise
+# Per camera first, measured on ep. #564 face crops (target skin R/G ~1.22, G/B ~1.18):
+# Jackie: dark (luma 85), highlights stop at 165, skin magenta (G/B 0.96).
+# Laurie: lifted blacks (p2 26), cool/green skin (R/G 1.13).
 GRADE = {
-    "top": "eq=gamma=1.14:contrast=1.14:saturation=1.1,colorbalance=rm=-0.03:bm=0.02:rh=-0.02:bh=0.01,curves=master='0/0.02 0.5/0.52 1/0.97'",
-    "bot": "eq=gamma=1.04:contrast=1.1:saturation=1.06,colorbalance=gs=-0.03:gm=-0.03:rm=0.015:bs=0.01,curves=master='0/0.02 0.5/0.5 1/0.97'",
+    "top": "colorchannelmixer=rr=0.955:bb=0.89,colorlevels=rimin=0.04:gimin=0.04:bimin=0.04:rimax=0.70:gimax=0.70:bimax=0.70,eq=gamma=1.06",
+    "bot": "colorchannelmixer=rr=1.054:bb=0.911,colorlevels=rimin=0.08:gimin=0.08:bimin=0.08:rimax=0.80:gimax=0.80:bimax=0.80",
 }
+# Then one shared finish so both feeds look like one production.
+FINISH = "curves=master='0/0 0.25/0.225 0.75/0.785 1/1',vibrance=intensity=0.12"
+# Dialogue: rumble cut, light denoise, slow gentle levelling between the two speakers.
+AUDIO = "highpass=f=70,afftdn=nf=-30,dynaudnorm=f=400:g=31:m=4:p=0.9"
+FADE = 0.03  # every join fades 30 ms out and in, so no cut clicks
 X = {"top": 0, "bot": 960}
 
 # Seek the input to just before the first segment (fast), then trim relative to that.
@@ -23,12 +30,13 @@ seek = max(0.0, min(a for a, _ in segs) - 2)
 parts, labels = [], []
 for i, (a, b) in enumerate(segs):
     a, b = a - seek, b - seek
-    parts.append(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS[v{i}];[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS[a{i}]")
+    fades = f"afade=t=in:d={FADE},afade=t=out:st={b - a - FADE:.3f}:d={FADE}"
+    parts.append(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS[v{i}];[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,{fades}[a{i}]")
     labels.append(f"[v{i}][a{i}]")
-graph = ";".join(parts) + f";{''.join(labels)}concat=n={len(segs)}:v=1:a=1[v][a];[v]split=2[vt][vb]"
+graph = ";".join(parts) + f";{''.join(labels)}concat=n={len(segs)}:v=1:a=1[v][ac];[ac]{AUDIO}[a];[v]split=2[vt][vb]"
 for side, tag in (("top", "vt"), ("bot", "vb")):
-    graph += (f";[{tag}]crop=960:853:{X[side]}:{CROP_Y},{CLEAN},{GRADE[side]},"
-              f"scale=1080:960:flags=lanczos,unsharp=5:5:0.7[{side}]")
+    graph += (f";[{tag}]crop=960:853:{X[side]}:{CROP_Y},{CLEAN},{GRADE[side]},{FINISH},"
+              f"scale=1080:960:flags=lanczos,unsharp=5:5:0.45[{side}]")
 
 subprocess.run(
     ["ffmpeg", "-v", "error", "-stats", "-y", "-ss", str(seek), "-i", src, "-filter_complex", graph,
