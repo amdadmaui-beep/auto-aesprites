@@ -4,6 +4,8 @@
 // Whisper medium.en word timings of the cut itself. Jackie = top panel, Laurie = bottom.
 import rummyCaps from "./ep564_rummy.json";
 import checkCaps from "./ep564_check.json";
+import rummyMineCaps from "./ep564_rummy_rummy_mine.json";
+import checkMineCaps from "./ep564_check_check_mine.json";
 
 export type Speaker = "J" | "L";
 export type PodCaption = { t0: number; t1: number; text: string };
@@ -18,6 +20,8 @@ export type PodClip = {
   spells: Spell[];
   // Lime keywords that also get the hand-drawn box (the clip's biggest punchline).
   boxed: string[];
+  // Seconds of cold open (the clip's best line, shown first); the hook starts after it.
+  coldOpen?: number;
   // Gentle punch-ins, only where it's certain who is talking or reacting.
   punches: { who: Speaker; t0: number; t1: number }[];
   // A small tile rack where the game is first named (numbers only, no spelling).
@@ -75,4 +79,33 @@ const check: PodClip = {
   sfx: [], // the game counter on "check." was removed at the client's request (its ramp sounded like a boot-up)
 };
 
-export const CLIPS: Record<string, PodClip> = { rummy, check };
+// "MY CUT" versions: the same edit with a cold open, built by tools/trim_clip.py --as from
+// the clip above (source span `from`-`from + cold` repeated first). Timings outside the
+// captions JSON are shifted here: copies inside the cold open, everything else by +cold.
+const withColdOpen = (base: PodClip, id: string, caps: { captions: PodCaption[]; spells: Spell[] }, from: number, cold: number): PodClip => {
+  const into = (t: number) => t - from;
+  const inCold = (t0: number, t1: number) => t1 > from && t0 < from + cold;
+  return {
+    ...base,
+    id,
+    length: base.length + cold,
+    coldOpen: cold,
+    hookEnd: base.hookEnd + cold,
+    captions: caps.captions,
+    spells: caps.spells,
+    punches: [
+      ...base.punches.filter((p) => inCold(p.t0, p.t1)).map((p) => ({ ...p, t0: Math.max(0, into(p.t0)), t1: Math.min(cold, into(p.t1)) })),
+      ...base.punches.map((p) => ({ ...p, t0: p.t0 + cold, t1: p.t1 + cold })),
+    ],
+    rack: base.rack && { t0: base.rack.t0 + cold, t1: base.rack.t1 + cold },
+    sfx: [
+      ...base.sfx.filter((s) => s.t >= from && s.t < from + cold).map((s) => ({ ...s, t: into(s.t) })),
+      ...base.sfx.map((s) => ({ ...s, t: s.t + cold })),
+    ],
+  };
+};
+
+const rummyMine = withColdOpen(rummy, "rummy_mine", rummyMineCaps, 55.2, 3.75);
+const checkMine = withColdOpen(check, "check_mine", checkMineCaps, 24.88, 3.25);
+
+export const CLIPS: Record<string, PodClip> = { rummy, check, rummy_mine: rummyMine, check_mine: checkMine };

@@ -179,9 +179,10 @@ const Divider: React.FC = () => <div style={{ position: "absolute", top: PANEL_H
 const Hook: React.FC<{ clip: PodClip }> = ({ clip }) => {
   const frame = useCurrentFrame();
   const end = f(clip.hookEnd);
-  if (frame >= end) return null;
+  const start = f(clip.coldOpen ?? 0); // after a cold open, the hook opens the clip proper
+  if (frame < start || frame >= end) return null;
   const total = clip.hook.reduce((n, l) => n + l.text.length, 0);
-  const typed = Math.floor(interpolate(frame, [2, 24], [0, total], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
+  const typed = Math.floor(interpolate(frame, [start + 2, start + 24], [0, total], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
   const opacity = interpolate(frame, [end - 4, end], [1, 0], { extrapolateLeft: "clamp" });
   let used = 0;
   return (
@@ -337,7 +338,10 @@ export const PodcastClip: React.FC<{ clipId: string }> = ({ clipId }) => {
   const clip = CLIPS[clipId]!;
   const frame = useCurrentFrame();
   const endStart = f(clip.length + OUTRO_AFTER);
-  const blur = interpolate(frame, [endStart, endStart + 6], [0, 18], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const cold = f(clip.coldOpen ?? 0);
+  // A quick blur dip marks the jump from the cold open back to the start (no sound).
+  const dip = cold ? interpolate(frame, [cold - 3, cold, cold + 5], [0, 10, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 0;
+  const blur = Math.max(dip, interpolate(frame, [endStart, endStart + 6], [0, 18], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
   const last = f(clip.length) - 1;
   const panels = (
     <>
@@ -359,7 +363,7 @@ export const PodcastClip: React.FC<{ clipId: string }> = ({ clipId }) => {
       {frame < endStart && <Captions clip={clip} />}
       <EndCard start={endStart} />
       {/* Sound design: only on visual events, always under the dialogue. */}
-      <Sfx at={2} file="saas-ui-sfx/01-phone-typing.wav" volume={0.08} />
+      <Sfx at={cold + 2} file="saas-ui-sfx/01-phone-typing.wav" volume={0.08} />
       {clip.spells.flatMap((s, si) =>
         s.letters.map((l, i) => <Sfx key={`${si}-${i}`} at={f(l.t)} file="saas-ui-sfx/03-click-07.wav" volume={0.16} />),
       )}
@@ -376,7 +380,7 @@ export const PodcastClipCompositions: React.FC = () => (
     {Object.values(CLIPS).map((c) => (
       <Composition
         key={c.id}
-        id={`JL564-${c.id}`}
+        id={`JL564-${c.id.replace(/_/g, "-")}`}
         component={PodcastClip}
         durationInFrames={f(c.length + OUTRO_AFTER + END_HOLD)}
         fps={FPS}
