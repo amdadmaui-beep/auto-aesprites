@@ -367,7 +367,6 @@ export const PodcastClip: React.FC<{ clipId: string }> = ({ clipId }) => {
       {clip.sfx.map((s, i) => (
         <Sfx key={`ctx-${i}`} at={f(s.t)} file={s.file} volume={s.volume} />
       ))}
-      <Sfx at={endStart} file="trending-sfx/06-deep-whoosh.wav" volume={0.1} />
     </AbsoluteFill>
   );
 };
