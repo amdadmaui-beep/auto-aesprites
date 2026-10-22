@@ -16,6 +16,8 @@ export type PodClip = {
   hookEnd: number;
   captions: PodCaption[];
   spells: Spell[];
+  // Lime keywords that also get the hand-drawn box (the clip's biggest punchline).
+  boxed: string[];
   // Gentle punch-ins, only where it's certain who is talking or reacting.
   punches: { who: Speaker; t0: number; t1: number }[];
   // A small tile rack where the game is first named (numbers only, no spelling).
@@ -24,6 +26,8 @@ export type PodClip = {
   card?: { t0: number; t1: number; kicker: string; amount: string };
   // Context sound effects (file under public/sfx/), each tied to a visual or a punchline,
   // volume set against the file's own peak so all of them sit well under the voices.
+  // `t` is when the sound's PEAK should land (PodcastClip starts the file early by its
+  // measured peak offset, e.g. the game counter's hit is 1.09 s into the file).
   sfx: { t: number; file: string; volume: number }[];
 };
 
@@ -36,6 +40,7 @@ const rummy: PodClip = {
   hookEnd: 3.8,
   captions: rummyCaps.captions,
   spells: rummyCaps.spells,
+  boxed: ["THROUPLE"],
   punches: [
     { who: "L", t0: 4.29, t1: 7.6 },
     { who: "J", t0: 55.3, t1: 60.6 },
@@ -44,10 +49,10 @@ const rummy: PodClip = {
   ],
   rack: { t0: 2.0, t1: 4.1 },
   sfx: [
-    { t: 27.8, file: "premium-sfx/02-game-counter.wav", volume: 0.16 }, // first spelling done: Laurie scores
-    { t: 57.08, file: "premium-sfx/06-bass-hit.wav", volume: 0.08 }, // "throuple", on the punch-in
+    { t: 27.85, file: "premium-sfx/02-game-counter.wav", volume: 0.16 }, // last letter "B" lands: Laurie scores
+    { t: 57.1, file: "premium-sfx/06-bass-hit.wav", volume: 0.08 }, // on "throuple"
     { t: 70.7, file: "trending-sfx/05-sparkle.wav", volume: 0.2 }, // second spelling done (after the "B")
-    { t: 89.6, file: "meme-sfx/04-bamboo-hit.wav", volume: 0.12 }, // "such a bomb thing to say"
+    { t: 89.6, file: "meme-sfx/04-bamboo-hit.wav", volume: 0.12 }, // on "bomb"
   ],
 };
 
@@ -59,6 +64,7 @@ const check: PodClip = {
   hookEnd: 3.6,
   captions: checkCaps.captions,
   spells: checkCaps.spells,
+  boxed: ["CHECK"],
   punches: [
     { who: "L", t0: 7.8, t1: 10.6 },
     { who: "J", t0: 25.25, t1: 28.3 },
@@ -66,7 +72,7 @@ const check: PodClip = {
   ],
   // No check slip: the client asked for it to be removed.
   sfx: [
-    { t: 32.9, file: "premium-sfx/02-game-counter.wav", volume: 0.14 }, // "...but I want a check."
+    { t: 32.6, file: "premium-sfx/02-game-counter.wav", volume: 0.14 }, // lands on "check."
   ],
 };
 

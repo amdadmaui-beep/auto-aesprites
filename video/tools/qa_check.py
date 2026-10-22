@@ -54,7 +54,7 @@ def norm_words(text):
     return re.findall(r"[a-z0-9$']+", text.lower().replace("-", " "))
 
 
-def check_export(video, caps_path, content_end=None):
+def check_export(video, caps_path, content_end=None, model="medium.en"):
     from faster_whisper import WhisperModel
     caps = json.load(open(caps_path, encoding="utf-8"))
     if isinstance(caps, dict):  # make_captions.py output: {"captions": [...], "spells": [...]}
@@ -63,7 +63,7 @@ def check_export(video, caps_path, content_end=None):
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-ac", "1", "-ar", str(SR), tmp], check=True)
     a = load_wav(tmp)
     dur = len(a) / SR
-    segs, _ = WhisperModel("medium.en", device="cpu", compute_type="int8").transcribe(a, word_timestamps=True, beam_size=5)
+    segs, _ = WhisperModel(model, device="cpu", compute_type="int8").transcribe(a, word_timestamps=True, beam_size=5)
     words = [{"w": w.word.strip(), "s": w.start, "e": w.end} for s in segs for w in s.words]
     problems = []
     # 1. every spoken word is on screen until it has been said
@@ -109,4 +109,6 @@ if __name__ == "__main__":
         segs = [tuple(float(x) for x in s.split("-")) for s in sys.argv[4:]]
         sys.exit(0 if check_cuts(sys.argv[2], sys.argv[3], segs) else 1)
     ce = float(sys.argv[sys.argv.index("--content-end") + 1]) if "--content-end" in sys.argv else None
-    check_export(sys.argv[1], sys.argv[2], ce)
+    # --model small.en: about 3x faster, for re-checks where only visuals or SFX changed.
+    model = sys.argv[sys.argv.index("--model") + 1] if "--model" in sys.argv else "medium.en"
+    check_export(sys.argv[1], sys.argv[2], ce, model)

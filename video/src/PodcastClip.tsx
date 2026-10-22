@@ -12,6 +12,7 @@ import {
   OffthreadVideo,
   Sequence,
   interpolate,
+  random,
   spring,
   staticFile,
   useCurrentFrame,
@@ -81,6 +82,21 @@ const Panel: React.FC<{ clip: PodClip; who: Speaker; top: number }> = ({ clip, w
   );
 };
 
+// Hand-drawn lime box that "boils" (redraws with new wobble every 3 frames) and draws on,
+// as in the Jackie stand-up edit.
+const DrawnBox: React.FC<{ start: number; seed: string }> = ({ start, seed }) => {
+  const frame = useCurrentFrame();
+  const step = Math.floor(frame / 3);
+  const j = (n: number) => (random(`${seed}-${step}-${n}`) - 0.5) * 3;
+  const d = `M ${2 + j(1)} ${4 + j(2)} L ${98 + j(3)} ${2 + j(4)} L ${97 + j(5)} ${97 + j(6)} L ${3 + j(7)} ${96 + j(8)} Z`;
+  const draw = interpolate(frame, [start, start + 6], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" style={{ position: "absolute", left: -2, top: -4, width: "calc(100% + 4px)", height: "calc(100% + 4px)", overflow: "visible" }}>
+      <path d={d} pathLength={1} fill="none" stroke={LIME} strokeWidth={5} vectorEffect="non-scaling-stroke" strokeDasharray="1" strokeDashoffset={draw} strokeLinejoin="round" />
+    </svg>
+  );
+};
+
 // One caption at a time on the divider, in the brand caption style.
 const Captions: React.FC<{ clip: PodClip }> = ({ clip }) => {
   const frame = useCurrentFrame();
@@ -91,20 +107,68 @@ const Captions: React.FC<{ clip: PodClip }> = ({ clip }) => {
   if (!cap || spelling) return null;
   const from = f(cap.t0);
   const opacity = fade(frame, from, f(cap.t1));
-  const y = interpolate(frame, [from, from + 4], [6, 0], { extrapolateRight: "clamp" });
+  // Light typography in the Jackie style: white words ease in one after another; a caption's
+  // lime keyword gets its own bigger line (gentle pop), and the clip's top punchline is boxed.
+  const toks = cap.text.split(/(\*[^*]+\*)/).filter((t) => t.trim());
+  const lines: { text: string; lime: boolean }[] = [];
+  for (const t of toks) {
+    const lime = t.startsWith("*");
+    const text = (lime ? t.slice(1, -1) : t).trim();
+    if (!lime && lines.length && !lines[lines.length - 1]!.lime) lines[lines.length - 1]!.text += " " + text;
+    else lines.push({ text, lime });
+  }
+  // Trailing punctuation after a keyword ("THROUPLE." ) joins the keyword line.
+  for (let i = 1; i < lines.length; i++) {
+    if (lines[i - 1]!.lime && !lines[i]!.lime && /^[.,?!"']+$/.test(lines[i]!.text)) {
+      lines[i - 1]!.text += lines[i]!.text;
+      lines.splice(i, 1);
+    }
+  }
+  let k = 0; // running word index for the stagger
   return (
-    <div style={{ position: "absolute", top: PANEL_H, left: 0, width: "100%", transform: `translateY(-50%) translateY(${y}px)`, opacity, textAlign: "center" }}>
-      <div style={{ display: "inline-block", fontFamily: BEBAS, fontSize: 86, lineHeight: "88px", color: "#fff", letterSpacing: 1, textShadow: SHADOW, maxWidth: 980 }}>
-        {cap.text.split(/(\*[^*]+\*)/).map((tok, i) =>
-          tok.startsWith("*") ? (
-            <span key={i} style={{ color: LIME }}>
-              {tok.slice(1, -1)}
-            </span>
-          ) : (
-            <span key={i}>{tok}</span>
-          ),
-        )}
-      </div>
+    <div style={{ position: "absolute", top: PANEL_H, left: 0, width: "100%", transform: "translateY(-50%)", opacity, display: "flex", flexDirection: "column", alignItems: "center" }}>
+      {lines.map((line, li) => {
+        const words = line.text.split(" ");
+        const bigSize = Math.min(132, Math.floor(900 / (0.42 * Math.max(4, line.text.length))));
+        const s0 = from + k;
+        const pop = spring({ frame: frame - s0, fps: FPS, config: { damping: 12, stiffness: 200 } });
+        const boxed = line.lime && clip.boxed.includes(line.text.replace(/[.,?!"']/g, ""));
+        const el = (
+          <div
+            key={li}
+            style={{
+              position: "relative",
+              fontFamily: BEBAS,
+              fontSize: line.lime ? bigSize : 86,
+              lineHeight: line.lime ? `${Math.round(bigSize * 0.98)}px` : "88px",
+              color: line.lime ? LIME : "#fff",
+              letterSpacing: line.lime ? 2 : 1,
+              textShadow: SHADOW,
+              maxWidth: 980,
+              textAlign: "center",
+              padding: boxed ? "0 14px" : 0,
+              transform: line.lime ? `scale(${0.86 + 0.14 * pop})` : undefined,
+              opacity: line.lime ? Math.min(1, pop * 1.4) : 1,
+            }}
+          >
+            {line.lime
+              ? line.text
+              : words.map((w, wi) => {
+                  const s = from + k + wi;
+                  const o = interpolate(frame, [s, s + 3], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+                  const y = interpolate(frame, [s, s + 4], [10, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+                  return (
+                    <span key={wi} style={{ display: "inline-block", opacity: o, transform: `translateY(${y}px)`, marginRight: wi < words.length - 1 ? "0.22em" : 0 }}>
+                      {w}
+                    </span>
+                  );
+                })}
+            {boxed && <DrawnBox start={s0 + 3} seed={`${clip.id}-${li}`} />}
+          </div>
+        );
+        k += words.length;
+        return el;
+      })}
     </div>
   );
 };
@@ -193,7 +257,7 @@ const Rack: React.FC<{ clip: PodClip }> = ({ clip }) => {
   if (!r || frame < f(r.t0) || frame >= f(r.t1)) return null;
   const nums = ["7", "8", "9", "10", "11"];
   return (
-    <div style={{ position: "absolute", top: 790, width: "100%", display: "flex", justifyContent: "center", opacity: fade(frame, f(r.t0), f(r.t1)) }}>
+    <div style={{ position: "absolute", top: 640, width: "100%", display: "flex", justifyContent: "center", opacity: fade(frame, f(r.t0), f(r.t1)) }}>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
         <div style={{ display: "flex", gap: 6, paddingBottom: 6 }}>
           {nums.map((n, i) => (
@@ -251,8 +315,20 @@ const EndCard: React.FC<{ start: number }> = ({ start }) => {
   );
 };
 
+// Seconds from a file's start to its main hit, measured on the waveform: a sound is started
+// this much early so its hit lands on the frame it is placed at.
+const SFX_PEAK: Record<string, number> = {
+  "premium-sfx/02-game-counter.wav": 1.09,
+  "premium-sfx/06-bass-hit.wav": 0.24,
+  "trending-sfx/05-sparkle.wav": 0.53,
+  "meme-sfx/04-bamboo-hit.wav": 0.06,
+  "saas-ui-sfx/03-click-07.wav": 0.03,
+  "saas-ui-sfx/05-click-09-10.wav": 0.03,
+  "trending-sfx/06-deep-whoosh.wav": 0.16,
+};
+
 const Sfx: React.FC<{ at: number; file: string; volume: number }> = ({ at, file, volume }) => (
-  <Sequence from={at} durationInFrames={f(2)} layout="none">
+  <Sequence from={Math.max(0, at - f(SFX_PEAK[file] ?? 0))} durationInFrames={f(2)} layout="none">
     <Html5Audio src={staticFile(`sfx/${file}`)} volume={volume} />
   </Sequence>
 );

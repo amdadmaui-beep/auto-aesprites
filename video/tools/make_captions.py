@@ -108,6 +108,10 @@ for a, b in zip(caps, caps[1:]):
         b["t0"] = a["t1"]
 for c in caps:
     del c["end"]
+# Word starts vary ~0.2 s between transcripts: after a pause, show the caption a little early
+# rather than risk it arriving after the first word.
+for k, c in enumerate(caps):
+    c["t0"] = round(max(caps[k - 1]["t1"] if k else 0.0, c["t0"] - 0.2), 2)
 # Emphasis: wrap the phrase in *...* in the caption on screen at that time (red in the edit).
 for t, phrase in emph:
     c = next((c for c in caps if c["t0"] <= t < c["t1"]), None)
