@@ -64,9 +64,8 @@ const check: PodClip = {
     { who: "J", t0: 25.25, t1: 28.3 },
     { who: "L", t0: 28.3, t1: 29.9 },
   ],
-  card: { t0: 18.3, t1: 21.4, kicker: "PAY TO THE ORDER OF", amount: "$2,000.00" },
+  // No check slip: the client asked for it to be removed.
   sfx: [
-    { t: 18.3, file: "typography-sfx/02-pop.wav", volume: 0.14 }, // the check lands
     { t: 32.9, file: "premium-sfx/02-game-counter.wav", volume: 0.14 }, // "...but I want a check."
   ],
 };

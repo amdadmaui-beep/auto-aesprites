@@ -17,14 +17,17 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { loadFont as loadPoppins } from "@remotion/google-fonts/Poppins";
+import { loadFont as loadBebas } from "@remotion/google-fonts/BebasNeue";
+import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
 import { CLIPS, PodClip, Speaker } from "./jackie/ep564";
 
-const { fontFamily: POPPINS } = loadPoppins("normal", { weights: ["500", "600", "700", "800"], subsets: ["latin"] });
+// The brand look (as in the first cut): Bebas Neue ALL CAPS, white, soft shadow, lime accents.
+const { fontFamily: BEBAS } = loadBebas();
+const { fontFamily: INTER } = loadInter("normal", { weights: ["600", "800"], subsets: ["latin"] });
 
 const FPS = 24;
 const LIME = "#C8F82C"; // Jackie / AVE brand colour: divider, hook, end card and caption emphasis
-const SHADOW = "0 2px 4px rgba(0,0,0,0.45), 0 4px 16px rgba(0,0,0,0.45)";
+const SHADOW = "0 3px 6px rgba(0,0,0,0.5), 0 6px 22px rgba(0,0,0,0.6)";
 const PANEL_H = 960;
 const OUTRO_AFTER = 0.2; // the cut already ends ~1 s after the last laugh; the outro follows
 const END_HOLD = 2.4;
@@ -61,15 +64,15 @@ const Panel: React.FC<{ clip: PodClip; who: Speaker; top: number }> = ({ clip, w
           position: "absolute",
           left: 36,
           [who === "J" ? "top" : "bottom"]: 36,
-          fontFamily: POPPINS,
-          fontWeight: 600,
-          fontSize: 24,
-          letterSpacing: 3,
-          padding: "6px 14px 6px 12px",
+          fontFamily: BEBAS,
+          fontSize: 36,
+          letterSpacing: 4,
+          lineHeight: "42px",
+          padding: "2px 14px 0 16px",
           color: "#fff",
           background: "rgba(0,0,0,0.38)",
-          borderLeft: `4px solid ${LIME}`,
-          borderRadius: 4,
+          borderLeft: `5px solid ${LIME}`,
+          textShadow: SHADOW,
         }}
       >
         {who === "J" ? "JACKIE" : "LAURIE"}
@@ -78,7 +81,7 @@ const Panel: React.FC<{ clip: PodClip; who: Speaker; top: number }> = ({ clip, w
   );
 };
 
-// One caption at a time on the divider, on a soft dark backing so it reads over any face.
+// One caption at a time on the divider, in the brand caption style.
 const Captions: React.FC<{ clip: PodClip }> = ({ clip }) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
@@ -90,22 +93,8 @@ const Captions: React.FC<{ clip: PodClip }> = ({ clip }) => {
   const opacity = fade(frame, from, f(cap.t1));
   const y = interpolate(frame, [from, from + 4], [6, 0], { extrapolateRight: "clamp" });
   return (
-    <div style={{ position: "absolute", top: PANEL_H, left: 0, width: "100%", display: "flex", justifyContent: "center", transform: `translateY(-50%) translateY(${y}px)`, opacity }}>
-      <div
-        style={{
-          maxWidth: 900,
-          padding: "10px 28px 12px",
-          borderRadius: 18,
-          background: "rgba(8,10,12,0.55)",
-          fontFamily: POPPINS,
-          fontWeight: 700,
-          fontSize: 58,
-          lineHeight: "68px",
-          color: "#fff",
-          textAlign: "center",
-          textShadow: SHADOW,
-        }}
-      >
+    <div style={{ position: "absolute", top: PANEL_H, left: 0, width: "100%", transform: `translateY(-50%) translateY(${y}px)`, opacity, textAlign: "center" }}>
+      <div style={{ display: "inline-block", fontFamily: BEBAS, fontSize: 86, lineHeight: "88px", color: "#fff", letterSpacing: 1, textShadow: SHADOW, maxWidth: 980 }}>
         {cap.text.split(/(\*[^*]+\*)/).map((tok, i) =>
           tok.startsWith("*") ? (
             <span key={i} style={{ color: LIME }}>
@@ -132,17 +121,17 @@ const Hook: React.FC<{ clip: PodClip }> = ({ clip }) => {
   const opacity = interpolate(frame, [end - 4, end], [1, 0], { extrapolateLeft: "clamp" });
   let used = 0;
   return (
-    <div style={{ position: "absolute", left: 52, top: 120, opacity }}>
-      <div style={{ fontFamily: POPPINS, fontWeight: 600, fontSize: 22, letterSpacing: 6, color: "#fff", textShadow: SHADOW, marginBottom: 10 }}>THE JACKIE AND LAURIE SHOW</div>
+    <div style={{ position: "absolute", left: 56, top: 120, opacity }}>
+      <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 24, letterSpacing: 8, color: "#fff", textShadow: SHADOW, marginBottom: 12 }}>THE JACKIE AND LAURIE SHOW</div>
       {clip.hook.map((l) => {
         const shown = l.text.slice(0, Math.max(0, typed - used));
         const typing = typed > used && typed < used + l.text.length;
         used += l.text.length;
         const big = l.lime;
         return (
-          <div key={l.text} style={{ fontFamily: POPPINS, fontWeight: 800, fontSize: big ? 104 : 72, lineHeight: big ? "112px" : "84px", height: big ? 112 : 84, color: big ? LIME : "#fff", textShadow: SHADOW, letterSpacing: -1 }}>
+          <div key={l.text} style={{ fontFamily: BEBAS, fontSize: big ? 148 : 100, lineHeight: big ? "134px" : "96px", height: big ? 134 : 96, color: big ? LIME : "#fff", textShadow: SHADOW }}>
             {shown}
-            {typing && <span style={{ display: "inline-block", width: 12, height: "0.7em", background: LIME, marginLeft: 6 }} />}
+            {typing && <span style={{ display: "inline-block", width: 16, height: "0.7em", background: LIME, marginLeft: 6 }} />}
           </div>
         );
       })}
@@ -174,7 +163,7 @@ const Tile: React.FC<{ ch: string; at: number; idx: number; small?: boolean }> =
         opacity: Math.min(1, drop * 1.5),
       }}
     >
-      <div style={{ fontFamily: POPPINS, fontWeight: 800, fontSize: small ? 34 : 60, lineHeight: 1, color: TILE_COLORS[idx % 4] }}>{ch}</div>
+      <div style={{ fontFamily: BEBAS, fontSize: small ? 40 : 72, lineHeight: 1, color: TILE_COLORS[idx % 4] }}>{ch}</div>
       <div style={{ width: small ? 8 : 12, height: small ? 8 : 12, borderRadius: "50%", background: TILE_COLORS[idx % 4], opacity: 0.85, marginTop: small ? 4 : 8 }} />
     </div>
   );
@@ -230,10 +219,10 @@ const CheckCard: React.FC<{ clip: PodClip }> = ({ clip }) => {
     // Laurie's empty lower-left corner, clear of her face.
     <div style={{ position: "absolute", top: 1655, left: 36, opacity: fade(frame, s, f(c.t1)) }}>
       <div style={{ width: 470, padding: "14px 22px", border: `2px solid rgba(255,255,255,0.75)`, borderRadius: 12, background: "rgba(10,12,14,0.62)", transform: `scale(${0.92 + 0.08 * pop})`, boxShadow: "0 8px 24px rgba(0,0,0,0.5)" }}>
-        <div style={{ fontFamily: POPPINS, fontWeight: 600, fontSize: 16, letterSpacing: 4, color: "rgba(255,255,255,0.8)" }}>{c.kicker}</div>
+        <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 16, letterSpacing: 4, color: "rgba(255,255,255,0.8)" }}>{c.kicker}</div>
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginTop: 6 }}>
           <div style={{ flex: 1, height: 2, background: "rgba(255,255,255,0.5)", marginRight: 22, marginBottom: 16 }} />
-          <div style={{ fontFamily: POPPINS, fontWeight: 800, fontSize: 52, lineHeight: "58px", color: "#fff", textShadow: SHADOW }}>{c.amount}</div>
+          <div style={{ fontFamily: BEBAS, fontSize: 64, lineHeight: "64px", color: "#fff", textShadow: SHADOW }}>{c.amount}</div>
         </div>
         <svg width="220" height="32" viewBox="0 0 220 32" style={{ display: "block", marginTop: 4 }}>
           <path d="M4 22 C 30 4, 44 32, 70 16 S 110 6, 128 20 S 170 28, 214 10" fill="none" stroke={LIME} strokeWidth={3} strokeLinecap="round" pathLength={1} strokeDasharray="1" strokeDashoffset={1 - sign} />
@@ -252,11 +241,11 @@ const EndCard: React.FC<{ start: number }> = ({ start }) => {
   return (
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", opacity: o, background: "rgba(0,0,0,0.35)" }}>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-        <div style={{ fontFamily: POPPINS, fontWeight: 600, fontSize: 22, letterSpacing: 6, color: LIME, textShadow: SHADOW, marginBottom: 14 }}>THE JACKIE AND LAURIE SHOW · EP. 564</div>
-        <div style={{ fontFamily: POPPINS, fontWeight: 800, fontSize: 76, lineHeight: "90px", color: "#fff", textShadow: SHADOW }}>@jackiekashian</div>
-        <div style={{ fontFamily: POPPINS, fontWeight: 800, fontSize: 76, lineHeight: "90px", color: "#fff", textShadow: SHADOW }}>@anylaurie16</div>
-        <div style={{ height: 5, width: 520 * line, background: LIME, marginTop: 12, borderRadius: 3 }} />
-        <div style={{ fontFamily: POPPINS, fontWeight: 600, fontSize: 22, letterSpacing: 5, color: "#fff", marginTop: 22, textShadow: SHADOW }}>FULL EPISODE · MAXIMUM FUN</div>
+        <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 24, letterSpacing: 8, color: LIME, textShadow: SHADOW, marginBottom: 14 }}>THE JACKIE AND LAURIE SHOW · EP. 564</div>
+        <div style={{ fontFamily: BEBAS, fontSize: 104, lineHeight: "104px", color: "#fff", letterSpacing: 2, textShadow: SHADOW }}>@JACKIEKASHIAN</div>
+        <div style={{ fontFamily: BEBAS, fontSize: 104, lineHeight: "104px", color: "#fff", letterSpacing: 2, textShadow: SHADOW }}>@ANYLAURIE16</div>
+        <div style={{ height: 5, width: 560 * line, background: LIME, marginTop: 10 }} />
+        <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 22, letterSpacing: 7, color: "#fff", marginTop: 22, textShadow: SHADOW }}>FULL EPISODE · MAXIMUM FUN</div>
       </div>
     </AbsoluteFill>
   );

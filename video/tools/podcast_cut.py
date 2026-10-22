@@ -1,11 +1,16 @@
 # Cuts a side-by-side video-call podcast into a stacked 9:16 clip's parts:
 #   <name>_top.mp4 (left caller), <name>_bot.mp4 (right caller), 1080x960 each,
 #   colour-corrected per side, and <name>.wav, all joined from the kept segments.
-# Usage: python -I podcast_cut.py <source.mp4> <out_dir> <name> <in-out> [<in-out> ...]
+# Usage: python -I podcast_cut.py [--no-grade] <source.mp4> <out_dir> <name> <in-out> [<in-out> ...]
 #   segments in source seconds, e.g. 3084.10-3087.62 3106.60-3162.60
+#   --no-grade keeps the cameras' original look: no colour, denoise or sharpening (the client's
+#   choice for The Jackie and Laurie Show); audio clean-up still applies.
 import subprocess, sys
 
-src, out, name, *segs = sys.argv[1:]
+args = sys.argv[1:]
+graded = "--no-grade" not in args
+args = [a for a in args if a != "--no-grade"]
+src, out, name, *segs = args
 segs = [tuple(float(x) for x in s.split("-")) for s in segs]
 
 # Each half is 960x1080; a 960x853 window scales to the 1080x960 panel (only 1.125x).
@@ -35,8 +40,9 @@ for i, (a, b) in enumerate(segs):
     labels.append(f"[v{i}][a{i}]")
 graph = ";".join(parts) + f";{''.join(labels)}concat=n={len(segs)}:v=1:a=1[v][ac];[ac]{AUDIO}[a];[v]split=2[vt][vb]"
 for side, tag in (("top", "vt"), ("bot", "vb")):
-    graph += (f";[{tag}]crop=960:853:{X[side]}:{CROP_Y},{CLEAN},{GRADE[side]},{FINISH},"
-              f"scale=1080:960:flags=lanczos,unsharp=5:5:0.45[{side}]")
+    look = f"{CLEAN},{GRADE[side]},{FINISH}," if graded else ""
+    sharpen = ",unsharp=5:5:0.45" if graded else ""
+    graph += f";[{tag}]crop=960:853:{X[side]}:{CROP_Y},{look}scale=1080:960:flags=lanczos{sharpen}[{side}]"
 
 subprocess.run(
     ["ffmpeg", "-v", "error", "-stats", "-y", "-ss", str(seek), "-i", src, "-filter_complex", graph,
