@@ -35,7 +35,9 @@ export type PodClip = {
 //   3084.13-3087.78  3106.60-3164.20  3179.00-3203.00  3205.30-3215.25
 const rummy: PodClip = {
   id: "rummy",
-  length: 95.2,
+  // Tightened with tools/trim_clip.py: clip 61.20-78.87 removed ("not English" stretch and the
+  // second spelling), so everything after 61.20 moved -17.67 s.
+  length: 77.53,
   hook: [{ text: "IS IT" }, { text: "RUMMY CUB", lime: true }, { text: "OR RUMMY CUBE?" }],
   hookEnd: 3.8,
   captions: rummyCaps.captions,
@@ -44,15 +46,14 @@ const rummy: PodClip = {
   punches: [
     { who: "L", t0: 4.29, t1: 7.6 },
     { who: "J", t0: 55.3, t1: 60.6 },
-    { who: "L", t0: 78.9, t1: 84.6 },
-    { who: "J", t0: 86.3, t1: 93.6 },
+    { who: "L", t0: 61.23, t1: 66.93 },
+    { who: "J", t0: 68.63, t1: 75.93 },
   ],
   rack: { t0: 2.0, t1: 4.1 },
   sfx: [
     { t: 27.85, file: "premium-sfx/02-game-counter.wav", volume: 0.16 }, // last letter "B" lands: Laurie scores
     { t: 57.1, file: "premium-sfx/06-bass-hit.wav", volume: 0.08 }, // on "throuple"
-    { t: 70.7, file: "trending-sfx/05-sparkle.wav", volume: 0.2 }, // second spelling done (after the "B")
-    { t: 89.6, file: "meme-sfx/04-bamboo-hit.wav", volume: 0.12 }, // on "bomb"
+    { t: 71.93, file: "meme-sfx/04-bamboo-hit.wav", volume: 0.12 }, // on "bomb"
   ],
 };
 

@@ -1,7 +1,7 @@
 {
  "captions": [
   {
-   "t0": 0,
+   "t0": 0.0,
    "text": "AND SO I JUST STARTED GOING,",
    "t1": 1.66
   },
@@ -216,119 +216,49 @@
    "t1": 57.87
   },
   {
-   "t0": 61.07,
-   "text": "RIGHT, I DON'T KNOW",
-   "t1": 62.2
+   "t0": 61.24,
+   "text": "I JUST WANTED",
+   "t1": 61.79
   },
   {
-   "t0": 62.2,
-   "text": "IF YOU KNOW THIS ABOUT ENGLISH.",
-   "t1": 63.33
+   "t0": 61.79,
+   "text": "TO SAVE YOU SOME EMBARRASSMENT.",
+   "t1": 64.06
   },
   {
-   "t0": 63.33,
-   "text": "IT GETS, IT GETS DODGY.",
-   "t1": 64.95
+   "t0": 64.14,
+   "text": "BUT YOU HAVE *NO EMBARRASSMENT*.",
+   "t1": 66.14
   },
   {
-   "t0": 64.95,
-   "text": "IT'S NOT ENGLISH.",
-   "t1": 66.11
+   "t0": 68.18,
+   "text": "I NEED,",
+   "t1": 70.2
   },
   {
-   "t0": 66.11,
-   "text": "IT'S A DIFFERENT LANGUAGE.",
-   "t1": 67.87
+   "t0": 70.4,
+   "text": "WOW.",
+   "t1": 71.34
   },
   {
-   "t0": 67.87,
-   "text": "IT'S …",
-   "t1": 71.11
-  },
-  {
-   "t0": 71.37,
-   "text": "RUMMIKUB.",
+   "t0": 71.34,
+   "text": "THAT IS SUCH A *BOMB* THING",
    "t1": 72.45
   },
   {
    "t0": 72.45,
-   "text": "YEAH, IT'S NOT,",
-   "t1": 73.41
-  },
-  {
-   "t0": 73.41,
-   "text": "IT'S NOT A REAL WORD.",
-   "t1": 74.79
-  },
-  {
-   "t0": 74.79,
-   "text": "OH MY GOD.",
-   "t1": 75.65
-  },
-  {
-   "t0": 75.65,
-   "text": "ANYONE CAN PRONOUNCE IT",
-   "t1": 76.34
-  },
-  {
-   "t0": 76.34,
-   "text": "HOWEVER THEY WANT.",
-   "t1": 77.08
-  },
-  {
-   "t0": 77.08,
-   "text": "ALL RIGHT.",
-   "t1": 77.53
-  },
-  {
-   "t0": 77.53,
-   "text": "IT CAN'T POSSIBLY MATTER.",
-   "t1": 78.91
-  },
-  {
-   "t0": 78.91,
-   "text": "I JUST WANTED",
-   "t1": 79.46
-  },
-  {
-   "t0": 79.46,
-   "text": "TO SAVE YOU SOME EMBARRASSMENT.",
-   "t1": 81.73
-  },
-  {
-   "t0": 81.81,
-   "text": "BUT YOU HAVE *NO EMBARRASSMENT*.",
-   "t1": 83.81
-  },
-  {
-   "t0": 85.85,
-   "text": "I NEED,",
-   "t1": 87.87
-  },
-  {
-   "t0": 88.07,
-   "text": "WOW.",
-   "t1": 89.01
-  },
-  {
-   "t0": 89.01,
-   "text": "THAT IS SUCH A *BOMB* THING",
-   "t1": 90.12
-  },
-  {
-   "t0": 90.12,
    "text": "TO SAY.",
-   "t1": 90.89
+   "t1": 73.22
   },
   {
-   "t0": 90.89,
+   "t0": 73.22,
    "text": "I JUST WANTED",
-   "t1": 91.58
+   "t1": 73.91
   },
   {
-   "t0": 91.58,
+   "t0": 73.91,
    "text": "TO SAVE YOU SOME EMBARRASSMENT.",
-   "t1": 94.03
+   "t1": 76.36
   }
  ],
  "spells": [
@@ -368,45 +298,6 @@
     {
      "ch": "B",
      "t": 27.52
-    }
-   ]
-  },
-  {
-   "t0": 68.2,
-   "t1": 71.96,
-   "word": "RUMMIKUB",
-   "letters": [
-    {
-     "ch": "R",
-     "t": 68.2
-    },
-    {
-     "ch": "U",
-     "t": 68.4
-    },
-    {
-     "ch": "M",
-     "t": 68.6
-    },
-    {
-     "ch": "M",
-     "t": 68.88
-    },
-    {
-     "ch": "I",
-     "t": 69.04
-    },
-    {
-     "ch": "K",
-     "t": 69.28
-    },
-    {
-     "ch": "U",
-     "t": 69.54
-    },
-    {
-     "ch": "B",
-     "t": 69.8
     }
    ]
   }
