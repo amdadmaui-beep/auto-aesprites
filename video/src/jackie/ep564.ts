@@ -57,7 +57,7 @@ const rummy: PodClip = {
   sfx: [
     { t: 27.85, file: "premium-sfx/02-game-counter.wav", volume: 0.16 }, // last letter "B" lands: Laurie scores
     { t: 57.1, file: "premium-sfx/06-bass-hit.wav", volume: 0.08 }, // on "throuple"
-    { t: 71.93, file: "meme-sfx/04-bamboo-hit.wav", volume: 0.12 }, // on "bomb"
+    { t: 71.93, file: "meme-sfx/04-bamboo-hit.wav", volume: 0.12 }, // on "mom" (Jackie: "such a MOM thing to say")
   ],
 };
 
