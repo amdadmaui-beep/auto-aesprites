@@ -15,6 +15,9 @@ This repo is private; keep it that way, since several of these come from third-p
 | `accessibility-review`, `design-critique`, `design-handoff`, `design-system`, `research-synthesis`, `user-research`, `ux-copy` | Anthropic Design plugin | — |
 | `socialrobot-post-scheduling` | SocialRobot plugin, https://github.com/socialrobot-io/socialrobot-mcp | MIT |
 | `postiz` | Postiz plugin, https://github.com/gitroomhq/postiz-agent | AGPL-3.0 |
+| `earshot`, `real-sound` | earshot by Leon Lin, https://github.com/Leonxlnx/earshot | MIT (`LICENSE.earshot`) |
+| `find-skills` | Vercel skills CLI, https://github.com/vercel-labs/skills | MIT (`LICENSE.vercel`) |
+| `reel-effects` | our own, rebuilt from the "16 video effects" reference reel | — |
 
 Skills that call an outside service (Postiz, SocialRobot, design connectors) still need that
 plugin/connector installed and signed in on the account; see `MIGRATION.md`.
