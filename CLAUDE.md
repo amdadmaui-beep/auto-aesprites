@@ -34,6 +34,7 @@ See `.claude/skills/README.md` for sources and licenses. The repo is private; ke
 Plugins that need a service sign-in are listed in `MIGRATION.md`.
 "Jackie style" / "Jackie editing style" means the `jackie-edit-style` skill: the user's signature
 style for vertical stand-up clips.
+"Brenda style" means the `brenda-edit-style` skill: animated stand-up clips with cartoon characters and motion cards.
 
 ## Sound effects
 
