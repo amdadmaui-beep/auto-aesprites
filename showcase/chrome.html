@@ -1,0 +1,59 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:B7;src:url(fonts/barlow700.woff2)}
+@font-face{font-family:BSC;font-weight:200;src:url(fonts/bsc200.woff2)}
+@font-face{font-family:BSC;font-weight:300;src:url(fonts/bsc300.woff2)}
+html,body{margin:0;width:720px;height:1280px;overflow:hidden;background:transparent}
+.a{position:absolute;box-sizing:border-box}
+/* measured from the reference at 720x1280 */
+#bg{inset:0;background:
+  radial-gradient(60% 30% at 0% 0%,#10203a 0%,transparent 70%),
+  radial-gradient(70% 35% at 100% 100%,#0e1b2e 0%,transparent 70%),
+  linear-gradient(180deg,#0c1422 0%,#0b111e 12%,#0a121e 50%,#0a121e 100%)}
+.win{border-radius:40px}
+#topWin{left:27px;top:331px;width:666px;height:374px}
+#botWin{left:163px;top:771px;width:394px;height:242px;border-radius:30px}
+.shadow{box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(40,70,120,.25)}
+.rim{border:1px solid rgba(120,150,200,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+#prod{left:50px;top:208px;width:296px;height:81px;border-radius:17px;
+  background:linear-gradient(100deg,#131c2e 0%,#18243a 50%,#22324a 100%);
+  border:1px solid rgba(110,140,185,.28);border-bottom-color:rgba(90,170,90,.45);border-left-color:rgba(90,150,110,.35);
+  box-shadow:0 10px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Liberation Sans',Arial,sans-serif;font-weight:700;font-size:24.5px;letter-spacing:-.25px;color:#fff;text-shadow:0 2px 3px rgba(0,0,0,.55)}
+.pill{border-radius:999px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:Inter;font-weight:300;
+  background:linear-gradient(180deg,rgba(40,44,52,.55) 0%,rgba(14,16,22,.62) 55%,rgba(70,74,84,.5) 100%);
+  border:1.5px solid rgba(190,195,205,.55);
+  box-shadow:0 8px 18px rgba(0,0,0,.5),inset 0 2px 2px rgba(255,255,255,.28),inset 0 -3px 6px rgba(255,255,255,.12);
+  text-shadow:0 1px 2px rgba(0,0,0,.5)}
+#final{left:278px;top:303px;width:164px;height:61px;font-size:41px;letter-spacing:-.3px}
+#noedit{left:297px;top:740px;width:125px;height:57px;font-size:31px;font-weight:400;letter-spacing:-.6px}
+#studio{left:0;width:720px;top:1077px;text-align:center;font-family:BSC;font-weight:200;font-size:38px;color:#cfd3dc;letter-spacing:.3px}
+</style></head><body>
+<div id="L"></div>
+<script>
+const layer=new URLSearchParams(location.search).get('layer')||'all';
+const L=document.getElementById('L');
+const T=window.TEXT||{tag:'BRAND, IN MOTION',studio:'AVE STUDIO'};
+const add=h=>L.insertAdjacentHTML('beforeend',h);
+if(layer==='bg'||layer==='all'){
+  add('<div class="a" id="bg"></div>');
+  add('<div class="a win shadow" id="topWin" style="background:#000"></div>');
+  add('<div class="a win shadow" id="botWin" style="background:#000"></div>');
+}
+if(layer==='maskTop') add('<div class="a win" id="topWin" style="background:#fff"></div>');
+if(layer==='maskBot') add('<div class="a win" id="botWin" style="background:#fff"></div>');
+if(layer==='maskPills'){ add('<div class="a pill" id="final" style="background:#fff;border:0;box-shadow:none"></div>'); add('<div class="a pill" id="noedit" style="background:#fff;border:0;box-shadow:none"></div>'); }
+if(layer==='fg'||layer==='all'){
+  add('<div class="a win rim" id="topWin"></div>');
+  add('<div class="a win rim" id="botWin" style="border-radius:30px"></div>');
+  add(`<div class="a" id="prod">${T.tag}</div>`);
+  add('<div class="a pill" id="final">FINAL</div>');
+  add('<div class="a pill" id="noedit">NO Edit</div>');
+  add(`<div class="a" id="studio">${T.studio}</div>`);
+}
+if(layer.startsWith('mask')) document.body.style.background='#000';
+window.ready=document.fonts.ready;
+</script>
+</body></html>
