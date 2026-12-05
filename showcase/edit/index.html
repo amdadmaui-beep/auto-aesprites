@@ -1,0 +1,217 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:666px;height:374px;overflow:hidden;background:#000}
+*{box-sizing:border-box}
+.a{position:absolute}
+#stage{position:absolute;inset:0;overflow:hidden;font-family:Inter,'Liberation Sans',sans-serif}
+.cam{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;max-width:none}
+/* intro title, right-aligned at x=524 (measured) */
+.tt{position:absolute;right:142px;white-space:nowrap;line-height:1}
+#t1{top:101px;font-size:25px;font-weight:300;color:#efebe0;letter-spacing:-.4px;text-shadow:0 2px 6px rgba(0,0,0,.35)}
+#t2{top:108px;font-size:60px;font-weight:800;letter-spacing:-1.6px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+.gB{background:linear-gradient(180deg,#fffdf6 0%,#f3ecd9 55%,#cfc3a0 100%);-webkit-background-clip:text;color:transparent}
+#t3{top:163px;font-size:25px;font-weight:300;color:#efebe0;letter-spacing:-.4px;text-shadow:0 2px 6px rgba(0,0,0,.35)}
+#t4{top:181px;font-size:56px;font-weight:800;letter-spacing:-1px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.45))}
+.gM{background:linear-gradient(180deg,#fff0a0 0%,#f3cf45 50%,#c8901c 100%);-webkit-background-clip:text;color:transparent}
+#bar{left:350px;top:118px;width:316px;height:40px;transform-origin:100% 50%;
+  background:linear-gradient(90deg,rgba(200,160,40,0) 0%,#c9a32c 7%,#d9b842 45%,#c7a133 80%,#b58d22 100%);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+/* cream world */
+#cream{inset:0;background:#fdfaf2;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(28px)}
+#grp{left:0;top:0;width:666px;height:374px;transform-origin:315px 187px}
+#card{left:58px;top:87px;width:200px;height:200px;border-radius:12px;overflow:hidden;background:#777;
+  box-shadow:0 0 0 2.5px #f1c95c,0 0 16px 3px rgba(242,192,70,.75),0 8px 20px rgba(120,90,20,.25)}
+.sc{position:absolute;left:0;top:0;width:666px;height:374px}
+.ln{position:absolute;white-space:nowrap;line-height:1}
+.w{display:inline-block;white-space:pre}
+.l{font-weight:300}.b{font-weight:700}.xb{font-weight:800}
+.dark{color:#1f2d16}.mid{color:#2a3320}
+.win{background:linear-gradient(180deg,#fff6b4 0%,#f4dc5a 55%,#e4c435 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 6px rgba(244,214,80,.55))}
+.gold{background:linear-gradient(180deg,#8f6c12 0%,#6f5208 60%,#5b4306 100%);-webkit-background-clip:text;color:transparent}
+.sc .ln{scale:1.12;transform-origin:0 78%}
+.panel{position:absolute;border-radius:10px;background:linear-gradient(180deg,rgba(255,252,240,.85),rgba(250,243,222,.75));box-shadow:0 4px 14px rgba(200,160,60,.12)}
+.ic{position:absolute;transform-origin:50% 60%}
+</style></head><body>
+<div id="stage">
+  <!-- full-frame camera -->
+  <div id="full" class="a" style="inset:0;overflow:hidden"><img id="camF" class="cam" src="cam/0001.jpg"></div>
+  <div id="bar" class="a"></div>
+  <div id="t1" class="tt"></div><div id="t2" class="tt"></div><div id="t3" class="tt"></div><div id="t4" class="tt"></div>
+  <div id="flash" class="a" style="inset:0;background:#fffdf5;opacity:0;pointer-events:none"></div>
+  <div id="builtTxt" class="tt" style="left:168px;right:auto;top:280px;font-size:38px;font-weight:800;letter-spacing:-.8px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))"></div>
+  <div id="hereTxt" class="tt" style="left:168px;right:auto;top:240px;font-size:39px;font-weight:300;color:#f3efe4;letter-spacing:-.8px;text-shadow:0 2px 8px rgba(0,0,0,.4)"></div>
+
+  <!-- cream world -->
+  <div id="cream" class="a" style="visibility:hidden">
+    <div class="blob" style="left:560px;top:-60px;width:230px;height:260px;background:#f7e3a2"></div>
+    <div class="blob" style="left:520px;top:200px;width:260px;height:240px;background:#f6df98"></div>
+    <div class="blob" style="left:300px;top:320px;width:300px;height:150px;background:#f8e9b6"></div>
+    <div class="blob" style="left:-80px;top:300px;width:220px;height:140px;background:#faefcc"></div>
+    <div id="grp" class="a">
+      <div id="card" class="a"><img id="camC" class="cam" src="cam/0001.jpg"></div>
+
+      <!-- A: and I built / Win Payment / for my own / business before (layout at group scale 1) -->
+      <div id="scA" class="sc">
+        <div class="ln l mid" style="left:282px;top:112px;font-size:19px" id="a1"></div>
+        <div class="ln xb" style="left:280px;top:133px;font-size:39px;letter-spacing:-.8px" id="a2"></div>
+        <div class="ln b dark" style="left:282px;top:170px;font-size:24px;letter-spacing:-.5px" id="a3"></div>
+        <div class="ln xb dark" style="left:281px;top:190px;font-size:33px;letter-spacing:-.9px" id="a4"></div>
+        <div id="icShop" class="ic" style="left:473px;top:66px;width:86px;height:61px">
+          <div style="position:absolute;inset:0;border-radius:9px;background:#f8f3e6;box-shadow:0 4px 12px rgba(150,120,50,.22)"></div>
+          <svg width="38" height="34" viewBox="0 0 38 34" style="position:absolute;left:6px;top:5px">
+            <rect x="5" y="14" width="28" height="18" rx="2" fill="#f4efe3" stroke="#3b3326" stroke-width="2"/>
+            <path d="M2 14 L8 4 H30 L36 14 Z" fill="#e7b638" stroke="#3b3326" stroke-width="2"/>
+            <path d="M8 4 v10 M14 4 v10 M20 4 v10 M26 4 v10 M32 4 v10" stroke="#3b3326" stroke-width="1.2"/>
+            <rect x="15" y="20" width="8" height="12" fill="#3b3326"/></svg>
+          <div style="position:absolute;left:44px;top:15px;font:300 13px Inter;color:#2a2a20">my</div>
+          <div style="position:absolute;left:12px;top:39px;font:400 15px Inter;color:#2a2a20;letter-spacing:-.3px">business</div>
+        </div>
+      </div>
+
+      <!-- B: it was ever a product -->
+      <div id="scB" class="sc">
+        <div class="ln l mid" style="left:280px;top:188px;font-size:32px;letter-spacing:-.9px" id="b1"></div>
+        <div id="icDoc" class="ic" style="left:433px;top:75px;width:152px;height:107px">
+          <svg width="152" height="107" viewBox="0 0 152 107">
+            <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3d27a"/><stop offset="1" stop-color="#b98522"/></linearGradient></defs>
+            <g transform="rotate(-14 50 45)"><rect x="12" y="8" width="72" height="68" rx="4" fill="#3a2f22"/><rect x="16" y="12" width="64" height="60" rx="3" fill="#e7cf98"/>
+              <rect x="24" y="22" width="34" height="22" rx="2" fill="none" stroke="#3a2f22" stroke-width="2.5"/><path d="M28 36 l8-8 6 5 10-9" stroke="#3a2f22" stroke-width="2" fill="none"/>
+              <rect x="6" y="70" width="84" height="10" rx="5" fill="url(#gg)"/></g>
+            <rect x="52" y="44" width="86" height="60" rx="6" fill="#f6efdf" stroke="#c99a3a" stroke-width="1.5"/>
+            <rect x="52" y="44" width="86" height="12" rx="6" fill="#e8d6a8"/><circle cx="60" cy="50" r="2" fill="#b98522"/><circle cx="67" cy="50" r="2" fill="#b98522"/>
+            <rect x="60" y="64" width="26" height="4" rx="2" fill="#d9b45a"/><rect x="60" y="73" width="20" height="4" rx="2" fill="#d9b45a"/><rect x="60" y="88" width="60" height="4" rx="2" fill="#e7d3a3"/>
+            <circle cx="108" cy="73" r="10" fill="none" stroke="#c98a1c" stroke-width="5" stroke-dasharray="4 3"/><circle cx="108" cy="73" r="5" fill="#c98a1c"/>
+            <circle cx="133" cy="40" r="15" fill="#2f2a22"/><path d="M128 37 a5 5 0 1 1 10 0 c0 3 -3 4 -3 7 h-4 c0-3 -3-4 -3-7z" fill="#f2c84b"/><rect x="131" y="45" width="4" height="3" fill="#f2c84b"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- C: In the next couple minutes / I'll show you / exactly how it works + icon row -->
+      <div id="scC" class="sc">
+        <div class="ln mid" style="left:286px;top:110px;font-size:23px;letter-spacing:-.7px" id="c1"></div>
+        <div class="ln l mid" style="left:286px;top:136px;font-size:24px;letter-spacing:-.7px" id="c2"></div>
+        <div class="ln b dark" style="left:286px;top:158px;font-size:28px;letter-spacing:-.8px" id="c3"></div>
+        <div id="pC" class="panel" style="left:285px;top:206px;width:308px;height:68px"></div>
+        <svg id="ic1" class="ic" width="46" height="46" viewBox="0 0 46 46" style="left:292px;top:216px"><g transform="rotate(-40 23 23)"><rect x="4" y="15" width="22" height="16" rx="8" fill="none" stroke="#2f3a44" stroke-width="5"/><rect x="20" y="15" width="22" height="16" rx="8" fill="none" stroke="#e2b23c" stroke-width="5"/></g></svg>
+        <svg id="ic2" class="ic" width="42" height="46" viewBox="0 0 42 46" style="left:373px;top:216px"><rect x="7" y="3" width="28" height="38" rx="3" fill="#f4e7c4" stroke="#b4914a" stroke-width="1.5"/><rect x="3" y="38" width="36" height="6" rx="3" fill="#d9b860"/><path d="M12 12h10M12 18h8M12 24h10" stroke="#8b6f3a" stroke-width="2"/><text x="25" y="28" font-family="Inter" font-weight="800" font-size="13" fill="#2f2a22">$</text></svg>
+        <svg id="ic3" class="ic" width="52" height="44" viewBox="0 0 52 44" style="left:448px;top:218px"><g transform="rotate(-10 26 22)"><rect x="6" y="2" width="40" height="26" rx="4" fill="#3a3229"/><rect x="2" y="12" width="44" height="28" rx="4" fill="#f2cf74"/><rect x="2" y="17" width="44" height="6" fill="#d9a53c"/><rect x="7" y="27" width="10" height="7" rx="1.5" fill="#fff5d6"/><rect x="21" y="29" width="18" height="3" rx="1.5" fill="#c4902c"/></g></svg>
+        <svg id="ic4" class="ic" width="54" height="42" viewBox="0 0 54 42" style="left:529px;top:219px"><rect x="8" y="4" width="38" height="27" rx="3" fill="#2f3036"/><rect x="11" y="7" width="32" height="21" fill="#f6efe0"/><rect x="16" y="20" width="5" height="6" fill="#e2b23c"/><rect x="24" y="15" width="5" height="11" fill="#e2b23c"/><rect x="32" y="11" width="5" height="15" fill="#d18f1c"/><path d="M3 33h48l-4 5H7z" fill="#3a3b42"/></svg>
+      </div>
+
+      <!-- D: what it costs / and who it's not for / small line + icons -->
+      <div id="scD" class="sc">
+        <div class="ln b" style="left:316px;top:118px;font-size:29px;letter-spacing:-.6px" id="d1"></div>
+        <div class="ln b" style="left:316px;top:148px;font-size:29px;letter-spacing:-.6px" id="d2"></div>
+        <div class="ln l" style="left:307px;top:191px;font-size:15.5px;color:#3a3a2e;letter-spacing:-.2px" id="d3"></div>
+        <div id="pD" class="panel" style="left:305px;top:213px;width:268px;height:66px"></div>
+        <div id="icCost" class="ic" style="left:322px;top:222px;width:78px;height:50px;border-radius:8px;background:linear-gradient(180deg,#3d3427,#211c15);box-shadow:inset 0 0 0 2px #c79a3a,0 4px 10px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font:800 33px Inter;letter-spacing:-1px">
+          <span style="background:linear-gradient(180deg,#ffe58a,#e0a92c);-webkit-background-clip:text;color:transparent">$=</span></div>
+        <svg id="icU1" class="ic" width="50" height="52" viewBox="0 0 50 52" style="left:455px;top:222px"><circle cx="21" cy="14" r="11" fill="#e9b544"/><path d="M2 46c0-12 9-19 19-19s19 7 19 19z" fill="#e9b544"/><circle cx="21" cy="14" r="11" fill="url(#none)" opacity=".2"/><circle cx="38" cy="38" r="10" fill="#2b261e"/><path d="M33 38l4 4 7-8" stroke="#f2c84b" stroke-width="3" fill="none"/></svg>
+        <div id="sepU" class="ic" style="left:509px;top:228px;width:1.5px;height:40px;background:#d8b45c"></div>
+        <svg id="icU2" class="ic" width="50" height="52" viewBox="0 0 50 52" style="left:516px;top:222px"><circle cx="21" cy="14" r="11" fill="#e9b544"/><path d="M2 46c0-12 9-19 19-19s19 7 19 19z" fill="#e9b544"/><circle cx="38" cy="38" r="10" fill="#2b261e"/><circle cx="38" cy="38" r="5.5" fill="none" stroke="#f2c84b" stroke-width="2.5"/><path d="M34 42l8-8" stroke="#f2c84b" stroke-width="2.5"/></svg>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="gsap.min.js"></script>
+<script>
+const $=s=>document.querySelector(s); const tl=gsap.timeline({paused:true});
+window.DUR=15.0;
+const cr=(p0,p1,p2,p3,u)=>.5*((2*p1)+(-p0+p2)*u+(2*p0-5*p1+4*p2-p3)*u*u+(-p0+3*p1-3*p2+p3)*u*u*u);
+const interp=(K,T)=>{ if(T<=K[0][0]) return K[0][1]; if(T>=K[K.length-1][0]) return K[K.length-1][1];
+  const i=K.findIndex((k,j)=>T>=k[0]&&T<=K[j+1][0]); const p=K[Math.max(0,i-1)],a=K[i],b=K[i+1],q=K[Math.min(K.length-1,i+2)]; return cr(p[1],a[1],b[1],q[1],(T-a[0])/(b[0]-a[0])); };
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const eo=u=>1-Math.pow(1-u,3);
+
+/* measured card size (px, in the 666 frame) -> group scale = size/200 */
+const ZOOM=[[2.53,207],[2.6,184],[2.67,190],[2.87,220],[3.07,237],[3.27,225],[3.47,216],[3.67,212],[3.87,210],[4.07,206],[4.27,204],[4.47,202],[4.87,201],[5.07,200],[6.07,200],
+  [6.27,203],[6.47,207],[6.67,210],[6.87,211],[7.27,213],[8.07,214],[9.67,214],[9.87,203],[10.07,191],[10.27,185],[10.47,181],[10.67,179],[11.07,176],[11.27,177],
+  [11.47,179],[11.67,182],[11.87,188],[12.07,194],[12.27,200],[12.47,203],[12.67,206],[12.87,209],[13.07,210],[13.27,212],[13.47,213],[13.67,214],[14.0,214]];
+
+/* camera framings: crop rect in the 1920x1080 source */
+const FULL=[746,140,880,495], CARDC=[812,96,450,450], WIDE=[430,20,1560,878];
+const GDX=[[2.53,-36],[2.67,-63],[2.87,-18],[3.07,9],[3.27,3],[3.47,0],[20,0]], GDY=[[2.53,-19.5],[2.67,-16],[2.87,-5],[3.07,2.5],[3.27,0],[20,0]];
+
+/* word builder: each word fades in from blur, measured start times */
+function build(id,words){ const el=document.getElementById(id); el.innerHTML='';
+  for(const [txt,t0,cls,extra] of words){ const s=document.createElement('span'); s.className='w '+(cls||''); s.textContent=txt; if(extra) s.style.cssText=extra; s.dataset.t=t0; el.appendChild(s); } }
+build('t1',[['my ',0.2],['name ',0.27],['is',0.33]]);
+build('t2',[['Byron',0.47,'gB']]);
+build('t3',[['I ',1.33],['run ',1.4],['an',1.47]]);
+build('t4',[['MSP',1.53,'gM']]);
+build('hereTxt',[["Here's ",14.27],['the ',14.4],['problem',14.53]]);
+build('builtTxt',[['I ',14.8,'gM'],['built ',14.83,'gM'],['it',14.9,'gM']]);
+build('a1',[['and ',2.53],['I ',2.6],['built',2.67]]);
+build('a2',[['Win ',2.55,'win'],['Payment',2.67,'win']]);
+build('a3',[['for ',3.0],['my ',3.07],['own',3.2]]);
+build('a4',[['business ',3.33],['before',3.47]]);
+build('b1',[['it ',4.53],['was ',4.6],['ever ',4.73],['a ',4.87],['product',5.0]]);
+build('c1',[['In ',6.4,'l'],['the ',6.53,'l'],['next ',6.6,'b dark'],['couple ',6.67,'b dark'],['minutes',6.93,'b dark']]);
+build('c2',[["I'll ",7.73],['show ',7.8],['you',7.87]]);
+build('c3',[['exactly ',8.0],['how ',8.27],['it ',8.4],['works',8.53]]);
+build('d1',[['what ',9.6,'gold'],['it ',9.73,'gold'],['costs',9.87,'gold']]);
+build('d2',[['and ',10.4,'gold'],['who ',10.47,'gold'],["it's ",10.6,'gold'],['not ',10.67,'gold'],['for',10.8,'gold']]);
+build('d3',[['so ',12.07],['you ',12.13],['can ',12.2],['decide ',12.27],['if ',12.4],["it's ",12.47],['worth ',12.53],['a ',12.6],['trial',12.67]]);
+const WORDS=[...document.querySelectorAll('.w')];
+
+/* icon pops: [id, t0, fromRot] */
+const ICONS=[['icShop',3.13,-12],['icDoc',4.8,-20],['ic1',6.13,-30],['pC',6.3,0],['ic2',6.4,0],['ic3',6.93,-15],['ic4',7.2,0],
+  ['icCost',9.6,0],['pD',9.55,0],['icU1',11.4,0],['sepU',11.47,0],['icU2',11.53,0]];
+/* scene windows: [id, in, out] (exit = quick blur-fade, as measured) */
+const SCN=[['scA',2.5,4.47],['scB',4.5,6.0],['scC',6.05,9.27],['scD',9.35,99]];
+
+function render(T){
+  // ---- full-frame camera and the morph into the card
+  const fr=String(Math.min(478,Math.max(1,Math.round(T*30)+1))).padStart(4,'0');
+  const uOut=clamp((T-13.97)/.12), mo=uOut*uOut;
+  $('#cream').style.visibility=T>=2.33?'visible':'hidden';
+  // 0-2.27: full frame, slow push-in; 2.27-2.33 white flash; 14.0+: full frame slides back in from the right
+  const push=1+0.035*clamp(T/2.2); setCam('#camF',fr,FULL,666,374,push);
+  const fl=T<2.27?0:T<2.30?(T-2.27)/.03:T<2.33?1-(T-2.30)/.03*.4:0;
+  $('#full').style.visibility=(T<2.33||T>=14.07)?'visible':'hidden';
+  if(T>=14.07){ const z=eo(clamp((T-14.07)/.3)); const MED=[610,15,1160,652], TIGHT=[880,420,600,338]; setCam('#camF',fr,TIGHT.map((v,c)=>v+(MED[c]-v)*z),666,374,1); }
+  $('#full').style.transform='none';
+  $('#full').style.filter=T>=14.07?`blur(${(16*(1-eo(clamp((T-14.07)/.25)))).toFixed(1)}px)`:fl>0?`brightness(${(1+1.6*fl).toFixed(2)}) blur(${(fl*3).toFixed(1)}px)`:'none';
+  $('#flash').style.opacity=(fl*.8).toFixed(3);
+  // cream world; exits to the left at 14.0
+  const cx=T<13.97?0:-mo*666, cb=T<13.97?0:20*uOut;
+  $('#cream').style.transform=`translateX(${cx.toFixed(1)}px)`; $('#cream').style.filter=cb>.2?`blur(${cb.toFixed(1)}px)`:'none';
+  // group zoom about (315,187) + measured settle offsets
+  const s=interp(ZOOM,Math.max(T,2.53))/200, gdx=interp(GDX,Math.max(T,2.53)), gdy=interp(GDY,Math.max(T,2.53));
+  $('#grp').style.transform=`translate(${gdx.toFixed(2)}px,${gdy.toFixed(2)}px) scale(${s.toFixed(4)})`;
+  // card: 2.33-2.53 the wide blurred shot shrinks (anchored top-left) into the card (measured rects)
+  const card=$('#card'); let L=58,Tp=87,W=200,H=200,crop=CARDC,blur=0,rad=12;
+  if(T<2.53){ const u=clamp((T-2.33)/.2), e=1-Math.pow(1-u,1.4);
+    const sr=[0+13*e,0+64*e,666+(207-666)*e,374+(216-374)*e]; // screen rect
+    L=315+(sr[0]-315-gdx)/s; Tp=187+(sr[1]-187-gdy)/s; W=sr[2]/s; H=sr[3]/s;
+    crop=WIDE.map((v,c)=>v+(CARDC[c]-v)*e); blur=T<2.5?14*(1-.5*e):14*(1-e)*2; rad=12*e; }
+  card.style.left=L.toFixed(2)+'px'; card.style.top=Tp.toFixed(2)+'px'; card.style.width=W.toFixed(2)+'px'; card.style.height=H.toFixed(2)+'px';
+  card.style.borderRadius=rad.toFixed(1)+'px'; card.style.filter=blur>.2?`blur(${blur.toFixed(1)}px)`:'none';
+  setCam('#camC',fr,crop,W,H,1);
+  // ---- intro title
+  const bu=eo(clamp((T-0.33)/.3)); $('#bar').style.transform=`scaleX(${bu.toFixed(3)})`;
+  const titleOut=clamp((T-2.25)/.1); for(const id of ['#t1','#t2','#t3','#t4','#bar']){ const e=$(id); e.style.opacity=(1-titleOut).toFixed(3); if(id!=='#bar') e.style.filter=(id==='#t2'||id==='#t4')?`drop-shadow(0 3px 4px rgba(0,0,0,.45)) blur(${(titleOut*6).toFixed(1)}px)`:`blur(${(titleOut*6).toFixed(1)}px)`; }
+  // ---- words
+  for(const w of WORDS){ const t0=+w.dataset.t, u=clamp((T-t0)/.24), e=eo(u);
+    w.style.opacity=e.toFixed(3); w.style.filter=u<1?`blur(${((1-e)*5).toFixed(2)}px)`:'none';
+    w.style.transform=`translateX(${((1-e)*6).toFixed(2)}px)`; }
+  // Byron / MSP land with a small scale settle
+  const by=eo(clamp((T-0.47)/.3)); $('#t2').style.transform=`translateX(${((1-by)*22).toFixed(1)}px) scale(${(1+.12*(1-by)).toFixed(3)})`; $('#t2').style.transformOrigin='100% 60%';
+  const ms=eo(clamp((T-1.53)/.25)); $('#t4').style.transform=`scale(${(.82+.18*ms).toFixed(3)})`; $('#t4').style.transformOrigin='100% 60%';
+  // ---- icons
+  for(const [id,t0,r0] of ICONS){ const e=$('#'+id), u=clamp((T-t0)/.3), q=u<1?1-Math.pow(1-u,3)*(1-2.2*u*(1-u)):1; // ease-out-back-ish
+    e.style.opacity=clamp(u*2.2).toFixed(3); e.style.transform=`scale(${(.55+.45*q).toFixed(3)}) rotate(${(r0*(1-q)).toFixed(1)}deg)`; e.style.filter=u<1?`blur(${((1-eo(u))*4).toFixed(1)}px)`:'none'; }
+  // ---- scene in/out
+  for(const [id,tin,tout] of SCN){ const e=$('#'+id), o=clamp((T-tout)/.1); e.style.visibility=(T>=tin&&T<tout+.12)?'visible':'hidden';
+    e.style.opacity=(1-o).toFixed(3); e.style.filter=o>0?`blur(${(o*8).toFixed(1)}px)`:'none'; e.style.transform=o>0?`scale(${(1+.03*o).toFixed(3)})`:''; }
+  // ---- after the whip back to full frame
+  // white fade-in at the very start (measured 0 - 0.07)
+  $('#stage').style.filter=T<0.08?`brightness(${(1+2.2*(1-T/0.08)).toFixed(2)}) contrast(${(1-.5*(1-T/0.08)).toFixed(2)})`:'none';
+}
+function setCam(sel,fr,crop,w,h,zoom){ const img=$(sel); const src='cam/'+fr+'.jpg'; if(!img.src.endsWith(src)) img.src=src;
+  const [x,y,cw,ch]=crop; const sc=Math.max(w/cw,h/ch)*zoom; const ox=x+cw/2, oy=y+ch/2;
+  img.style.transform=`translate(${(w/2-ox*sc).toFixed(2)}px,${(h/2-oy*sc).toFixed(2)}px) scale(${sc.toFixed(5)})`; }
+window.seek=async T=>{ tl.seek(T,false); render(T); await Promise.all([...document.querySelectorAll('img.cam')].map(i=>i.decode().catch(()=>{}))); };
+window.ready=document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))));
+</script></body></html>
