@@ -11,16 +11,16 @@
 @font-face{font-family:"JetBrains Mono";font-weight:500;src:url(fonts/JetBrainsMono-normal-500.woff2)}
 :root{--ink:#0e0e0e;--paper:#f3f2ee;--lime:#c8ff2e;--raised-d:#1c1b19;--raised-l:#e9e6df;--muted-d:#8a877f;--muted-l:#6f6b64;
   --line-l:#d6d4cd;--g300:#d6d4cd;--g500:#8a877f;--g700:#3a3936;--shadow-l:0 14px 32px rgba(14,14,14,.18);--shadow-d:0 18px 40px rgba(0,0,0,.55)}
-html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:var(--ink)}
+html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:#000}
 *{box-sizing:border-box}
-#stage{position:absolute;left:0;top:0;width:720px;height:720px;zoom:1.5;overflow:hidden;background:var(--ink);font-family:"Inter Display",sans-serif}
+#stage{position:absolute;left:0;top:0;width:720px;height:720px;zoom:1.5;overflow:hidden;background:#000;font-family:"Inter Display",sans-serif}
 .a{position:absolute}
 .sc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
 .cam{position:absolute;left:0;top:0;width:720px;height:720px;transform-origin:0 0}
 .w{display:inline-block;white-space:pre;position:relative}
 .ln{position:absolute;white-space:nowrap;line-height:1}
 .blk{position:absolute;border-radius:2px}
-.pill{position:absolute;background:var(--paper);border-radius:999px;box-shadow:var(--shadow-l),0 0 0 1px rgba(14,14,14,.06)}
+.pill{position:absolute;background:#fff;border-radius:999px;box-shadow:var(--shadow-l),0 0 0 1px rgba(14,14,14,.06)}
 .chip{position:absolute;height:32px;padding:0 13px;border-radius:999px;display:flex;align-items:center;font:500 14px "JetBrains Mono";letter-spacing:.12em;color:var(--ink);background:var(--raised-l);box-shadow:0 4px 10px rgba(14,14,14,.10)}
 .card{position:absolute;border-radius:16px;overflow:hidden;box-shadow:var(--shadow-l)}
 .card img{width:100%;height:100%;object-fit:cover;display:block}
@@ -32,7 +32,7 @@ html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:var(--i
 
 <!-- S1  eyes -> blocks -> "Still looking / for an editor?" -->
 <div id="s1" class="sc">
-  <div id="glow" class="a" style="inset:0;background:radial-gradient(75% 30% at 50% 100%,rgba(200,255,46,.13) 0%,rgba(200,255,46,.05) 45%,transparent 100%)"></div>
+  <div id="glow" class="a" style="inset:0;background:radial-gradient(95% 34% at 50% 100%,rgba(22,44,235,.62) 0%,rgba(14,30,190,.26) 45%,transparent 100%)"></div>
   <div id="eyeL" class="a"></div><div id="eyeR" class="a"></div>
   <div id="t1grp" class="a" style="left:0;top:0;width:720px;height:720px;transform-origin:570px 380px">
     <div id="l1" class="ln" style="left:252px;top:322px;font-size:41px;font-weight:500;color:var(--paper);letter-spacing:-.4px"></div>
@@ -63,9 +63,9 @@ html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:var(--i
 
 <!-- S3  profile -->
 <div id="s3" class="sc" style="background:var(--paper)">
-  <div id="pglow" class="a" style="left:-60px;top:-160px;width:840px;height:800px;background:radial-gradient(closest-side,rgba(111,107,100,.95),rgba(200,255,46,.34) 28%,rgba(111,107,100,.68) 50%,rgba(111,107,100,.28) 75%,transparent 97%)"></div>
+  <div id="pglow" class="a" style="left:-60px;top:-160px;width:840px;height:800px;background:radial-gradient(closest-side,rgba(118,78,226,.92),rgba(140,104,238,.62) 30%,rgba(170,150,244,.34) 60%,rgba(200,190,246,.12) 80%,transparent 97%)"></div>
   <div id="cam3" class="cam">
-    <div id="av" class="a" style="background:var(--raised-l);overflow:hidden;box-shadow:var(--shadow-l)">
+    <div id="av" class="a" style="background:#fff;overflow:hidden;box-shadow:var(--shadow-l)">
       <img id="avCat" src="img/cat_confident_f.png" class="a" style="max-width:none">
       <div id="avRing" class="a" style="inset:0;border-radius:50%;box-shadow:inset 0 0 0 4px var(--paper)"></div>
     </div>
@@ -85,8 +85,8 @@ html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:var(--i
 </div>
 
 <!-- S4  dark: tilted stack, "Get edits that hit." -->
-<div id="s4" class="sc" style="background:var(--ink)">
-  <div id="dglow" class="a" style="inset:0;background:radial-gradient(42% 30% at 50% 66%,rgba(200,255,46,.10),rgba(200,255,46,.03) 55%,transparent 80%)"></div>
+<div id="s4" class="sc" style="background:#000">
+  <div id="dglow" class="a" style="inset:0;background:radial-gradient(48% 34% at 50% 64%,rgba(40,60,235,.26),rgba(30,45,200,.08) 55%,transparent 80%)"></div>
   <div id="gq" class="a" style="left:150px;top:206px;width:440px;height:60px;transform-origin:210px 22px">
     <div id="gqT" class="ln" style="left:0;top:0;font-size:43px;font-weight:800;color:var(--paper);letter-spacing:-1px"></div>
     <div id="gqB"></div>
@@ -112,7 +112,7 @@ html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:var(--i
 </div>
 
 <!-- S6 bubble backdrop -->
-<div id="s6" class="sc" style="background:var(--paper)"></div>
+<div id="s6" class="sc" style="background:rgb(230,236,244)"></div>
 
 <!-- the hero: mid card -> logo card -> 45deg rect -> pill -> speech bubble -->
 <div id="hero" class="a" style="visibility:hidden;z-index:5">
@@ -126,7 +126,7 @@ html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:var(--i
 <svg id="arrow" class="a" width="16" height="20" viewBox="0 0 16 20" style="left:388px;top:250px;visibility:hidden;z-index:7"><path d="M2 2 L14 11 L8 12 L5 18 Z" fill="var(--ink)" stroke="var(--paper)" stroke-width="1.2"/></svg>
 
 <!-- S7 end card -->
-<div id="s7" class="sc" style="background:var(--ink);z-index:6">
+<div id="s7" class="sc" style="background:#000;z-index:6">
   <div id="wmWrap" class="a" style="left:0;top:0;width:720px;height:720px">
     <div id="wmSlices"></div>
     <div id="wmBlock" class="a" style="background:var(--paper)"></div>
@@ -156,8 +156,29 @@ function track(name,keys){ const arr=Array.isArray(keys[0][1]); const n=arr?keys
   const nm=arr?[...Array(n)].map((_,j)=>name+'_'+j):[name]; nm.forEach((k,j)=>S[k]=arr?keys[0][1][j]:keys[0][1]);
   for(let i=1;i<keys.length;i++){ const [t0,v0]=keys[i-1],[t1,v1,e='io']=keys[i]; const from={},to={duration:Math.max(1e-4,t1-t0),ease:EASE[e]||e,immediateRender:false};
     nm.forEach((k,j)=>{from[k]=arr?v0[j]:v0; to[k]=arr?v1[j]:v1;}); tl.fromTo(S,from,to,t0); }
-  return arr?()=>nm.map(k=>S[k]):()=>S[name]; }
+  const g=arr?()=>nm.map(k=>S[k]):()=>S[name];
+  // Runs of linear keys (dense measured keys) get a monotone cubic through the same keys: same value at
+  // every key, but velocity is continuous instead of snapping at each key (the snap read as stiff).
+  const T=keys.map(k=>k[0]), V=keys.map(k=>arr?k[1]:[k[1]]), L=keys.map((k,i)=>i>0&&k[2]==='l');
+  if(!L.some(Boolean)) return g;
+  const last=T.length-1;
+  const M=V.map((_,i)=>V[0].map((_,j)=>{
+    const sl=i>0?(V[i][j]-V[i-1][j])/(T[i]-T[i-1]):0, sr=i<last?(V[i+1][j]-V[i][j])/(T[i+1]-T[i]):0;
+    const inL=i>0&&L[i], outL=i<last&&L[i+1];
+    if(inL&&outL){ if(sl*sr<=0) return 0; const h0=T[i]-T[i-1],h1=T[i+1]-T[i], w1=2*h1+h0, w2=h1+2*h0; return (w1+w2)/(w1/sl+w2/sr); }
+    if(inL) return i===last?sl*.5:sl; if(outL) return sr; return 0; }));
+  return ()=>{ const t=tl.time(); let i=1; while(i<last&&t>T[i]) i++;
+    if(!L[i]||t<T[i-1]||t>T[i]) return g();
+    const h=T[i]-T[i-1], s=(t-T[i-1])/h, s2=s*s, s3=s2*s;
+    const o=V[i].map((_,j)=>(2*s3-3*s2+1)*V[i-1][j]+(s3-2*s2+s)*h*M[i-1][j]+(-2*s3+3*s2)*V[i][j]+(s3-s2)*h*M[i][j]);
+    return arr?o:o[0]; }; }
+const backOut=(u,c=1.25)=>{ const x=u-1; return 1+(c+1)*x*x*x+c*x*x; };
 const f=x=>x/FPS; // frame -> seconds
+const lerp3=(a,b,u)=>a.map((x,i)=>Math.round(x+(b[i]-x)*u));
+const sm=u=>u*u*(3-2*u);
+// bloom / end backdrop colour: white -> pale blue (f285-294) -> settle (f296-310), as in the reference
+const bloomCol=F=>{ const W=[252,252,253],B=[212,225,246],E=[230,236,244];
+  return (F<294?lerp3(W,B,sm(clamp((F-285)/9))):lerp3(B,E,sm(clamp((F-296)/14)))).join(','); };
 
 /* horizontal blur filters (SVG) */
 { let h=''; for(let i=1;i<=24;i++) h+=`<filter id="hb${i}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="${i} ${(i*.12).toFixed(2)}"/></filter>`; $('#hblurs').innerHTML=h; }
@@ -234,7 +255,7 @@ const G_heroBlur=track('heroBlur',[[f(288),0],[f(291),3,'l'],[f(296),2,'l'],[f(2
 /* ================= S5 bar + bloom ================= */
 const G_barRise=track('barRise',[[f(262),0],[f(268),1,'si']]);
 // bloom radius (% of frame) -> brightness 18 -> 208, steepest f261-267; shrinks back to a glow f276-284
-const G_bloom=track('bloom',[[f(258),0],[f(261),26,'i2'],[f(264),44,'l'],[f(267),63,'l'],[f(270),77,'l'],[f(271),81,'l'],[f(272),83.5,'l'],[f(273),86,'l'],[f(274),88,'l'],[f(275),89.5,'l'],[f(276),90,'l'],[f(279),87,'si'],[f(282),85,'si'],[f(284),86,'si'],[f(287),89,'si'],[f(292),88,'si'],[f(297),92,'l'],[f(300),104,'l'],[f(304),140,'o2']]);
+const G_bloom=track('bloom',[[f(258),0],[f(261),26,'i2'],[f(264),44,'l'],[f(267),63,'l'],[f(270),80,'l'],[f(273),102,'l'],[f(276),122,'l'],[f(280),134,'o2'],[f(304),140]]);
 const G_tb=track('tb',[[f(284),360],[f(286),345,'l'],[f(288),194,'l'],[f(290),173,'l'],[f(292),180,'l'],[f(294),122,'l'],[f(296),86,'l'],[f(298),50,'l'],[f(300),25,'l'],[f(302),0,'l']]);
 const G_bt=track('bt',[[f(284),360],[f(286),430,'l'],[f(288),504,'l'],[f(290),540,'l'],[f(292),562,'l'],[f(294),576,'l'],[f(296),648,'l'],[f(298),670,'l'],[f(300),690,'l'],[f(302),700,'l'],[f(304),722,'l']]);
 const G_cta=track('cta',[[f(259),0],[f(262),1,'o']]);
@@ -311,7 +332,7 @@ function paint(T){
   if(F>=68&&F<168.6){
     const bb=G_bg2(); // paper <-> a cooler step toward grey-300 (241 -> 227 -> 240)
     const mix=(a,b,u)=>a.map((x,i)=>Math.round(x+(b[i]-x)*u));
-    $('#s2').style.background=`rgb(${mix([243,242,238],[224,225,226],bb).join(',')})`;
+    $('#s2').style.background=`rgb(${mix([239,239,243],[210,229,247],bb).join(',')})`;
     const c=G_cam2(), p=push(T,f(68),.02);
     $('#cam2').style.transform=`translate(${(c[1]*p-360*(p-1)).toFixed(2)}px,${(c[2]*p-360*(p-1)).toFixed(2)}px) scale(${(c[0]*p).toFixed(4)})`;
     $('#cam2').style.filter=G_bar2blur()>.1?`blur(${G_bar2blur().toFixed(1)}px)`:'none';
@@ -339,7 +360,7 @@ function paint(T){
   /* ===== S3 ===== */
   show('#s3',F>=168&&F<232);
   if(F>=168&&F<232){
-    $('#s3').style.background=F<176?'rgb(224,225,226)':'var(--paper)';
+    { const k=clamp((F-174)/11); $('#s3').style.background=`rgb(${[208+31*k,225+14*k,247-4*k].map(Math.round).join(',')})`; }
     $('#pglow').style.opacity=G_pglow();
     const c=G_cam3(), p=push(T,f(172),.02);
     $('#cam3').style.transform=`translate(${(c[1]*p-360*(p-1)).toFixed(2)}px,${(c[2]*p-360*(p-1)).toFixed(2)}px) scale(${(c[0]*p).toFixed(4)})`;
@@ -347,21 +368,21 @@ function paint(T){
     const r=G_av(), av=$('#av'); av.style.left=r[0]+'px'; av.style.top=r[1]+'px'; av.style.width=r[2]+'px'; av.style.height=r[3]+'px'; av.style.borderRadius=Math.min(r[2],r[3])/2+'px';
     av.style.filter=G_avBlur()>.1?`blur(${G_avBlur().toFixed(1)}px)`:'none';
     // cat: uniform scale, face + bandana centred in the circle
-    const cs=Math.min(r[2],r[3])*1.36/684, cat=$('#avCat'); cat.style.width=(684*cs)+'px'; cat.style.left=(r[2]/2-342*cs)+'px'; cat.style.top=(r[3]/2-440*cs)+'px'; cat.style.opacity=G_avIn();
+    const cs=Math.min(r[2],r[3])*1.02/600, cat=$('#avCat'); cat.style.width=(684*cs)+'px'; cat.style.left=(r[2]/2-338*cs)+'px'; cat.style.top=(r[3]/2-318*cs)+'px'; cat.style.opacity=G_avIn();
     $('#avRing').style.borderRadius=Math.min(r[2],r[3])/2+'px'; $('#avRing').style.opacity=clamp((F-172)/4);
     const nmS='AVE Studio', n1=Math.round(clamp((F-178)/10)*nmS.length); $('#nm').textContent=nmS.slice(0,n1);
     const sbS='We make pictures move', n2=Math.round(clamp((F-188)/10)*sbS.length); $('#sub').textContent=sbS.slice(0,n2);
-    for(const [id,f0] of CH){ const u=clamp((F-f0)/7), e=1-Math.pow(1-u,5), el=$(id); el.style.opacity=clamp(u*3);
-      el.style.transform=`translateY(${((1-e)*16).toFixed(1)}px) scale(${(.6+.4*(u<1?1+.03*Math.sin(Math.PI*u)*(u>.6?1:0):1)*e/ (u<1?1:1)).toFixed(3)})`; el.style.filter=u<1?`blur(${((1-e)*4).toFixed(1)}px)`:'none'; }
+    for(const [id,f0] of CH){ const u=clamp((F-f0)/10), e=backOut(u), el=$(id); el.style.opacity=clamp(u*3);
+      el.style.transform=`translateY(${((1-e)*16).toFixed(1)}px) scale(${(.6+.4*(u<1?1+.03*Math.sin(Math.PI*u)*(u>.6?1:0):1)*e/ (u<1?1:1)).toFixed(3)})`; el.style.filter=u<1?`blur(${Math.max(0,(1-e)*4).toFixed(1)}px)`:'none'; }
     const bt='Behind the cuts', n3=Math.round(clamp((F-198)/6)*bt.length); $('#btc').textContent=bt.slice(0,n3);
-    for(const [id,f0] of CARDS){ const u=clamp((F-f0)/9), e=1-Math.pow(1-u,5), el=$(id);
-      el.style.opacity=clamp(u*3); el.style.transform=`translateY(${((1-e)*110).toFixed(1)}px) scale(${(.8+.2*e).toFixed(3)})`; el.style.filter=u<1?`blur(${((1-e)*6).toFixed(1)}px)`:'none'; }
+    for(const [id,f0] of CARDS){ const u=clamp((F-f0)/12), e=backOut(u,1.05), el=$(id);
+      el.style.opacity=clamp(u*3); el.style.transform=`translateY(${((1-e)*110).toFixed(1)}px) scale(${(.8+.2*e).toFixed(3)})`; el.style.filter=u<1?`blur(${Math.max(0,(1-e)*6).toFixed(1)}px)`:'none'; }
     const ol=G_outline(); $('#cd2').style.boxShadow=`var(--shadow-l),0 0 0 ${(ol*2.5).toFixed(2)}px var(--lime)`;
     $('#cd2').style.transform+=` scale(${G_click().toFixed(3)})`;
   }
   /* iris: black vignette closes in from the corners */
   const ir=G_iris(); const irisOn=F>=227&&F<233;
-  $('#iris').style.background=irisOn?`radial-gradient(circle at 52% 60%, transparent ${(70-70*ir).toFixed(1)}%, var(--ink) ${(95-62*ir).toFixed(1)}%)`:'none';
+  $('#iris').style.background=irisOn?`radial-gradient(circle at 52% 60%, transparent ${(70-70*ir).toFixed(1)}%, #000 ${(95-62*ir).toFixed(1)}%)`:'none';
 
   /* ===== S4 ===== */
   show('#s4',F>=231.6&&F<278);
@@ -413,7 +434,7 @@ function paint(T){
   show('#s5',F>=255&&F<304);
   if(F>=255&&F<304){
     const rb=G_bloom(); // paper bloom from the centre over ink; after f283 the outside darkens slightly (soft glow round the card)
-    $('#bloom').style.background=`radial-gradient(circle at 50% 49%, var(--paper) ${(rb*.8).toFixed(1)}%, rgba(243,242,238,0) ${(rb*1.1+1).toFixed(1)}%)`;
+    const bc=bloomCol(F); $('#bloom').style.background=`radial-gradient(circle at 50% 49%, rgb(${bc}) ${(rb*.8).toFixed(1)}%, rgba(${bc},0) ${(rb*1.1+1).toFixed(1)}%)`;
     $('#s5').style.background='transparent';
     const sp=push(T,f(262),.035); $('#s5').style.transform=`scale(${sp.toFixed(4)})`;
     const rise=G_barRise(); const tb=G_tb(), bt=G_bt();
@@ -424,7 +445,7 @@ function paint(T){
     $('#cta').style.opacity=G_cta()*clamp((292-F)/4); $('#cta').style.transform=`translateY(${G_ctaDrop().toFixed(1)}px)`;
   }
   show('#s6',F>=300&&F<347.6);
-  if(F>=300&&F<347.6){ $('#s6').style.background=F<304?`rgba(243,242,238,${clamp((F-300)/4)})`:'var(--paper)'; }
+  if(F>=300&&F<347.6){ $('#s6').style.background=`rgb(${bloomCol(F)})`; }
 
   /* ===== hand ===== */
   const handOn=F>=218&&F<256.5; show('#hand',handOn);
