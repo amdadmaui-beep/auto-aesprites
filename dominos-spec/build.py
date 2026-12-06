@@ -138,8 +138,25 @@ def rmask(w, h, r, ss=3):
 
 
 # ---- our drawings ----------------------------------------------------------------------------
+PHOTOS = None   # folder of openly licensed pizza photo cutouts (pepperoni.png, veggie.png, pepperoni2.png)
+PHOTO_MAP = {"pepperoni": ("pepperoni2", 0), "veggie": ("veggie", 0), "bbq": ("pepperoni", 40),
+             "hawaiian": ("pepperoni2", 130), "margarita": ("pepperoni", 200)}
+
+
 @lru_cache(None)
 def pizza(kind="pepperoni", size=560, seed=3):
+    if PHOTOS and kind in PHOTO_MAP:
+        name, rot = PHOTO_MAP[kind]
+        rot = (rot + seed * 37) % 360
+        p = os.path.join(PHOTOS, name + ".png")
+        if os.path.exists(p):
+            im = Image.open(p).convert("RGBA").rotate(rot, resample=Image.BICUBIC).resize((size, size), Image.LANCZOS)
+            return shadowed(im, 30, 0.30, 24)
+    return pizza_drawn(kind, size, seed)
+
+
+@lru_cache(None)
+def pizza_drawn(kind="pepperoni", size=560, seed=3):
     """Top-down vector pizza with lighting, drawn at 2x."""
     S = 2
     R = size * S // 2
@@ -371,12 +388,21 @@ class Ad:
         im = bg_dark(0.5, 0.5).copy()
         a = T["c1"]
         # a slice swings in on a pendulum spring
-        sl = self.slice_img()
+        em = self.emoji_img()
         sw = spring(t - a, 9, 0.38)
-        place(im, sl, W / 2, 520, rot=(1 - sw) * 70, scale=0.6 + 0.4 * clamp(sw, 0, 1.1), alpha=clamp(sw * 2), anchor="c")
+        place(im, em, W / 2, 470, rot=(1 - sw) * 40, scale=(0.7 + 0.3 * clamp(sw, 0, 1.1)) * (1.08 - 0.08 * ease_io(prog(t, a, 1.2))),
+              alpha=clamp(sw * 2) * 0.62, blur=1.2, anchor="c")
         ws = self.words_between(T["crave"], T["dom"])
         self.line(im, t, ws, W / 2, 790, "xb", 96, WHITE, center=True)
         return im
+
+    @lru_cache(None)
+    def emoji_img(self):
+        f = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", 109)
+        im = Image.new("RGBA", (160, 160), (0, 0, 0, 0))
+        ImageDraw.Draw(im).text((8, 8), "\U0001F924", font=f, embedded_color=True)
+        im = im.crop(im.getbbox())
+        return im.resize((im.width * 6, im.height * 6), Image.LANCZOS)
 
     @lru_cache(None)
     def slice_img(self):
@@ -607,8 +633,9 @@ A = None
 
 
 def _init(work):
-    global A, POP
+    global A, POP, PHOTOS
     POP = os.path.join(work, "fonts")
+    PHOTOS = os.path.join(work, "pizza")
     A = Ad(work)
 
 
