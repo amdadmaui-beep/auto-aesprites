@@ -1,0 +1,74 @@
+{
+ "frames": 369,
+ "motion_corr": 0.9794,
+ "brightness_mae": 5.3,
+ "peaks": {
+  "A wipe-up": {
+   "ref": 68,
+   "ours": 68,
+   "target": "f67-68",
+   "pass": true
+  },
+  "B iris": {
+   "ref": 232,
+   "ours": 232,
+   "target": "f229-232",
+   "pass": true
+  },
+  "C bloom": {
+   "ref": 267,
+   "ours": 267,
+   "target": "f266-267",
+   "pass": true
+  },
+  "hard cut": {
+   "ref": 348,
+   "ours": 348,
+   "target": "f348-348",
+   "pass": true
+  }
+ },
+ "shapes": {
+  "dark->light f63-69": {
+   "ref_delta": 220.4,
+   "ours_delta": 217.1,
+   "pass": true
+  },
+  "light->dark f226-233": {
+   "ref_delta": -173.3,
+   "ours_delta": -179.2,
+   "pass": true
+  },
+  "dark->bloom f258-270": {
+   "ref_delta": 149.5,
+   "ours_delta": 148.2,
+   "pass": true
+  },
+  "cut f348": {
+   "ref_delta": -187.0,
+   "ours_delta": -203.5,
+   "pass": true
+  }
+ },
+ "worst_ranges": [
+  {
+   "frames": "f349-358",
+   "score": 15.5,
+   "bright_err": 13.4,
+   "motion_err": 2.2
+  },
+  {
+   "frames": "f359-368",
+   "score": 12.8,
+   "bright_err": 12.6,
+   "motion_err": 0.1
+  },
+  {
+   "frames": "f23-32",
+   "score": 12.6,
+   "bright_err": 12.3,
+   "motion_err": 0.3
+  }
+ ],
+ "pass_all": true
+}
