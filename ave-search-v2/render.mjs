@@ -17,7 +17,8 @@ fs.mkdirSync(path.dirname(OUT), { recursive: true });
 const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(FPS * SUB), '-i', '-',
   '-vf', `tmix=frames=${SUB}:weights=${Array(SUB).fill(1).join(' ')},select='eq(mod(n\\,${SUB})\\,${SUB - 1})',setpts=N/${FPS}/TB`,
   '-r', String(FPS), '-c:v', 'libx264', '-crf', '16', '-preset', 'medium', '-pix_fmt', 'yuv420p', OUT], { stdio: ['pipe', 'inherit', 'inherit'] });
-for (let fr = 0; fr < N; fr++) {
+const F0 = +arg('start', 0), F1 = +arg('end', N - 1);
+for (let fr = F0; fr <= F1; fr++) {
   for (let s = SUB - 1; s >= 0; s--) { const t = Math.max(0, (fr - s * 0.5 / SUB) / FPS); const buf = await shot(t);
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r)); }
   if (fr % 60 === 0) console.log(`frame ${fr}/${N}`);
