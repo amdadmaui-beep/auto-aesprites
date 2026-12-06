@@ -21,7 +21,7 @@ html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:var(--i
 .ln{position:absolute;white-space:nowrap;line-height:1}
 .blk{position:absolute;border-radius:2px}
 .pill{position:absolute;background:var(--paper);border-radius:999px;box-shadow:var(--shadow-l),0 0 0 1px rgba(14,14,14,.06)}
-.chip{position:absolute;height:28px;padding:0 12px;border-radius:999px;display:flex;align-items:center;font:500 11.5px "JetBrains Mono";letter-spacing:.12em;color:var(--ink);background:var(--raised-l);box-shadow:0 4px 10px rgba(14,14,14,.10)}
+.chip{position:absolute;height:32px;padding:0 13px;border-radius:999px;display:flex;align-items:center;font:500 14px "JetBrains Mono";letter-spacing:.12em;color:var(--ink);background:var(--raised-l);box-shadow:0 4px 10px rgba(14,14,14,.10)}
 .card{position:absolute;border-radius:16px;overflow:hidden;box-shadow:var(--shadow-l)}
 .card img{width:100%;height:100%;object-fit:cover;display:block}
 .serif{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
@@ -71,10 +71,12 @@ html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:var(--i
     </div>
     <div id="nm" class="a" style="left:0;width:736px;text-align:center;top:336px;font:800 31px 'Inter Display';color:var(--ink);letter-spacing:-.6px;white-space:pre"></div>
     <div id="sub" class="a" style="left:0;width:736px;text-align:center;top:374px;font:500 16.5px 'Inter Display';color:var(--muted-l);white-space:pre"></div>
-    <div id="ch1" class="chip" style="left:186px;top:402px;background:var(--lime)">PODCASTS</div>
-    <div id="ch2" class="chip" style="left:279px;top:402px">COMEDY</div>
-    <div id="ch3" class="chip" style="left:362px;top:402px">BRANDS</div>
-    <div id="ch4" class="chip" style="left:445px;top:402px">REAL ESTATE</div>
+    <div id="chips" class="a" style="left:0;width:736px;top:400px;display:flex;justify-content:center;gap:8px">
+      <div id="ch1" class="chip" style="position:relative;background:var(--lime)">PODCASTS</div>
+      <div id="ch2" class="chip" style="position:relative">COMEDY</div>
+      <div id="ch3" class="chip" style="position:relative">BRANDS</div>
+      <div id="ch4" class="chip" style="position:relative">REAL ESTATE</div>
+    </div>
     <div id="btc" class="a" style="left:117px;top:474px;font:700 25px 'Inter Display';color:var(--ink);letter-spacing:-.4px;white-space:pre"></div>
     <div id="cd1" class="card" style="left:117px;top:511px;width:93px;height:93px"><img src="img/card1.jpg"></div>
     <div id="cd2" class="card" style="left:220px;top:511px;width:92px;height:92px"><img src="img/card2.jpg"></div>
@@ -104,8 +106,8 @@ html,body{margin:0;width:1080px;height:1080px;overflow:hidden;background:var(--i
   <div id="barB" class="a" style="left:241px;top:0;width:238px;height:720px;background:linear-gradient(90deg,var(--lime) 0 var(--split),var(--ink) var(--split) 100%)"></div>
   <div id="cta" class="a" style="left:241px;top:0;width:238px;height:720px">
     <!-- the text is split at the bar's two tones: ink on lime, paper on ink -->
-    <div id="ctaL" class="a" style="inset:0;clip-path:inset(0 50% 0 0)"><div class="a mono" style="left:0;width:238px;text-align:center;top:440px;font-size:22px;color:var(--ink)">DM</div><div class="a" style="left:0;width:238px;text-align:center;top:466px;font:800 52px 'Inter Display';letter-spacing:-1px;color:var(--ink)">SAMPLE</div></div>
-    <div id="ctaR" class="a" style="inset:0;clip-path:inset(0 0 0 50%)"><div class="a mono" style="left:0;width:238px;text-align:center;top:440px;font-size:22px;color:var(--paper)">DM</div><div class="a" style="left:0;width:238px;text-align:center;top:466px;font:800 52px 'Inter Display';letter-spacing:-1px;color:var(--paper)">SAMPLE</div></div>
+    <div id="ctaL" class="a" style="inset:0;clip-path:inset(0 50% 0 0)"><div class="a mono" style="left:0;width:238px;text-align:center;top:434px;font-size:28px;color:var(--ink)">DM</div><div class="a" style="left:0;width:238px;text-align:center;top:466px;font:800 52px 'Inter Display';letter-spacing:-1px;color:var(--ink)">SAMPLE</div></div>
+    <div id="ctaR" class="a" style="inset:0;clip-path:inset(0 0 0 50%)"><div class="a mono" style="left:0;width:238px;text-align:center;top:434px;font-size:28px;color:var(--paper)">DM</div><div class="a" style="left:0;width:238px;text-align:center;top:466px;font:800 52px 'Inter Display';letter-spacing:-1px;color:var(--paper)">SAMPLE</div></div>
   </div>
 </div>
 
@@ -260,7 +262,7 @@ const HAND_OPEN='M16 26V6a3.5 3.5 0 0 1 7 0v14 M23 20v-3a3.5 3.5 0 0 1 7 0v5 M30
 const HAND_GRAB='M10 22c0-6 3-9 8-9h12c4 0 7 3 7 8v6c0 9-5 16-14 16h-2c-7 0-11-5-11-12z M14 13v-3M20 13v-4M26 13v-4M32 14v-3';
 
 /* ---------------- paint: state -> DOM ---------------- */
-const show=(id,on)=>{ $(id).style.visibility=on?'visible':'hidden'; };
+const show=(id,on)=>{ $(id).style.visibility=on?'inherit':'hidden'; };  // 'inherit', so a child never outlives its hidden scene
 const push=(t,t0,rate=.025)=>1+rate*Math.max(0,t-t0);   // the always-on slow push-in
 function letterPaint(T,ls,blurMax=12,dur=6){ const F=T*FPS; for(const s of ls){ const u=clamp((F-s.dataset.f)/dur), e=1-Math.pow(1-u,4);
   s.style.opacity=F>=+s.dataset.f?Math.min(1,.35+e):0; s.style.filter=u<1?hblur(blurMax*(1-e)):''; s.style.transform=`translateX(${((1-e)*10).toFixed(1)}px)`; } }
