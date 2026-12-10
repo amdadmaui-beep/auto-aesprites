@@ -86,3 +86,15 @@ Music sits under any voice and stops or dips on the line that matters.
   exported file (not the timeline) before delivering. Say plainly which checks were not possible.
 - Run long jobs (downloads, transcription, renders, encodes) through `video/tools/track.py --label "..." [--total SECONDS] -- <cmd>`
   so the user's progress-bar mod shows a live bar. Pass `--total` for ffmpeg and Whisper output.
+- When something is blocked and you can't do it yourself (a missing file, font, login, network
+  access, a setting), stop and tell the user exactly what to set up and how. Don't guess or fake it.
+
+## Past projects (each on its own branch)
+
+| Project | Branch | What's there |
+|---|---|---|
+| AVE Studio mascot promo (V1–V3) | `claude/practical-faraday-7a7049` | `ave-promo/`: film source, renders, VO; source footage is in the "AVE Studio Showcase" Google Drive folder (`ave-promo/tools/extract_clips.sh`) |
+| Motion graphics showreel (25 s) | `claude/elegant-keller-nekcgv` | `showreel/`: code-driven film, synth score, `reel.mp4` |
+| Shot Social reels | `claude/tender-clarke-32xjjk` | `video/src/ShotSocial.tsx`, `video/tools/shotsocial/` caption/cut tools |
+
+To continue one, check out its branch. Don't merge these into `main` without asking.
