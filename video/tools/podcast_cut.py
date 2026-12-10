@@ -1,15 +1,23 @@
 # Cuts a side-by-side video-call podcast into a stacked 9:16 clip's parts:
 #   <name>_top.mp4 (left caller), <name>_bot.mp4 (right caller), 1080x960 each,
 #   colour-corrected per side, and <name>.wav, all joined from the kept segments.
-# Usage: python -I podcast_cut.py [--no-grade] <source.mp4> <out_dir> <name> <in-out> [<in-out> ...]
+# Usage: python -I podcast_cut.py [--no-grade] [--swap] <source.mp4> <out_dir> <name> <in-out> [<in-out> ...]
 #   segments in source seconds, e.g. 3084.10-3087.62 3106.60-3162.60
 #   --no-grade keeps the cameras' original look: no colour, denoise or sharpening (the client's
 #   choice for The Jackie and Laurie Show); audio clean-up still applies.
+#   --swap puts the right caller on top (ep. #565 has Jackie on the right; she stays the top panel).
+#   --look dork896 / dork894: The Dork Forest (720p Zoom, Jackie right, logo top centre, name
+#   tags at the bottom): crops that skip the logo and tags; no colour grade, just a clean, sharp
+#   upscale. Implies --swap.
 import subprocess, sys
 
 args = sys.argv[1:]
 graded = "--no-grade" not in args
-args = [a for a in args if a != "--no-grade"]
+dork = None
+if "--look" in args:
+    i = args.index("--look"); dork = args[i + 1]; del args[i:i + 2]
+swap = "--swap" in args or dork
+args = [a for a in args if a not in ("--no-grade", "--swap")]
 src, out, name, *segs = args
 segs = [tuple(float(x) for x in s.split("-")) for s in segs]
 
@@ -28,7 +36,18 @@ FINISH = "curves=master='0/0 0.25/0.225 0.75/0.785 1/1',vibrance=intensity=0.12"
 # Dialogue: rumble cut, light denoise, slow gentle levelling between the two speakers.
 AUDIO = "highpass=f=70,afftdn=nf=-30,dynaudnorm=f=400:g=31:m=4:p=0.9"
 FADE = 0.03  # every join fades 30 ms out and in, so no cut clicks
-X = {"top": 0, "bot": 960}
+X = {"top": 960, "bot": 0} if swap else {"top": 0, "bot": 960}
+# Crop window (x, y, w, h) per panel, 1080:960 shaped.
+BOX = {side: (X[side], CROP_Y, 960, 853) for side in X}
+if dork:
+    # Dork Forest, measured on 1280x720 frames: Jackie's panel 642-1280 with the logo to x 707 /
+    # y 143 (so her window starts below it) and her tag from y 655; the guest window stops at x 572,
+    # left of the logo.
+    BOX = {"top": (642, 145, 572, 508), "bot": (0, 60, 572, 508)}
+    # No colour grade (the user found one ugly): the cameras' own colours, and the effort goes
+    # into the upscale from 720p instead: light denoise, lanczos, a little more sharpening.
+    GRADE = {"top": "null", "bot": "null"}
+    FINISH = "null"
 
 # Seek the input to just before the first segment (fast), then trim relative to that.
 seek = max(0.0, min(a for a, _ in segs) - 2)
@@ -41,8 +60,9 @@ for i, (a, b) in enumerate(segs):
 graph = ";".join(parts) + f";{''.join(labels)}concat=n={len(segs)}:v=1:a=1[v][ac];[ac]{AUDIO}[a];[v]split=2[vt][vb]"
 for side, tag in (("top", "vt"), ("bot", "vb")):
     look = f"{CLEAN},{GRADE[side]},{FINISH}," if graded else ""
-    sharpen = ",unsharp=5:5:0.45" if graded else ""
-    graph += f";[{tag}]crop=960:853:{X[side]}:{CROP_Y},{look}scale=1080:960:flags=lanczos{sharpen}[{side}]"
+    sharpen = (",unsharp=5:5:0.7:3:3:0.0" if dork else ",unsharp=5:5:0.45") if graded else ""
+    x, y, w, h = BOX[side]
+    graph += f";[{tag}]crop={w}:{h}:{x}:{y},{look}scale=1080:960:flags=lanczos{sharpen}[{side}]"
 
 subprocess.run(
     ["ffmpeg", "-v", "error", "-stats", "-y", "-ss", str(seek), "-i", src, "-filter_complex", graph,

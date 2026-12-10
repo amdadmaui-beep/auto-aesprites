@@ -20,7 +20,9 @@ import {
 } from "remotion";
 import { loadFont as loadBebas } from "@remotion/google-fonts/BebasNeue";
 import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
-import { CLIPS, PodClip, Speaker } from "./jackie/ep564";
+import { CLIPS as EP564, PodClip, Speaker } from "./jackie/ep564";
+import { EP565 } from "./jackie/ep565";
+import { DORK } from "./jackie/dork";
 
 // The brand look (as in the first cut): Bebas Neue ALL CAPS, white, soft shadow, lime accents.
 const { fontFamily: BEBAS } = loadBebas();
@@ -33,6 +35,8 @@ const PANEL_H = 960;
 const OUTRO_AFTER = 0.2; // the cut already ends ~1 s after the last laugh; the outro follows
 const END_HOLD = 2.4;
 const f = (s: number) => Math.round(s * FPS);
+const CLIPS: Record<string, PodClip> = { ...EP564, ...EP565, ...DORK };
+const dir = (clip: PodClip) => clip.show?.dir ?? `jackie/ep${clip.ep ?? 564}`;
 
 const fade = (frame: number, from: number, to: number) =>
   interpolate(frame, [from, from + 3, to - 2, to], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -56,7 +60,7 @@ const usePunch = (clip: PodClip, who: Speaker) => {
 // Name tags stay steady: automatic who-is-talking guesses on a video call are too unreliable to light up.
 const Panel: React.FC<{ clip: PodClip; who: Speaker; top: number }> = ({ clip, who, top }) => {
   const scale = usePunch(clip, who);
-  const file = `jackie/ep564/${clip.id}_${who === "J" ? "top" : "bot"}.mp4`;
+  const file = `${dir(clip)}/${clip.id}_${who === "J" ? "top" : "bot"}.mp4`;
   return (
     <div style={{ position: "absolute", top, width: 1080, height: PANEL_H, overflow: "hidden" }}>
       <OffthreadVideo src={staticFile(file)} muted style={{ width: "100%", height: "100%", transform: `scale(${scale})`, transformOrigin: "50% 40%" }} />
@@ -76,7 +80,7 @@ const Panel: React.FC<{ clip: PodClip; who: Speaker; top: number }> = ({ clip, w
           textShadow: SHADOW,
         }}
       >
-        {who === "J" ? "JACKIE" : "LAURIE"}
+        {who === "J" ? "JACKIE" : clip.show?.guest ?? "LAURIE"}
       </div>
     </div>
   );
@@ -130,7 +134,9 @@ const Captions: React.FC<{ clip: PodClip }> = ({ clip }) => {
       {lines.map((line, li) => {
         const words = line.text.split(" ");
         const bigSize = Math.min(132, Math.floor(900 / (0.42 * Math.max(4, line.text.length))));
-        const s0 = from + k;
+        // A word appears when it is said (cap.ws), or else one frame after the previous one.
+        const at = (i: number) => (cap.ws?.[i] !== undefined ? f(cap.ws[i]!) : from + i);
+        const s0 = at(k);
         const pop = spring({ frame: frame - s0, fps: FPS, config: { damping: 12, stiffness: 200 } });
         const boxed = line.lime && clip.boxed.includes(line.text.replace(/[.,?!"']/g, ""));
         const el = (
@@ -154,7 +160,7 @@ const Captions: React.FC<{ clip: PodClip }> = ({ clip }) => {
             {line.lime
               ? line.text
               : words.map((w, wi) => {
-                  const s = from + k + wi;
+                  const s = at(k + wi);
                   const o = interpolate(frame, [s, s + 3], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
                   const y = interpolate(frame, [s, s + 4], [10, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
                   return (
@@ -187,7 +193,7 @@ const Hook: React.FC<{ clip: PodClip }> = ({ clip }) => {
   let used = 0;
   return (
     <div style={{ position: "absolute", left: 56, top: 120, opacity }}>
-      <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 24, letterSpacing: 8, color: "#fff", textShadow: SHADOW, marginBottom: 12 }}>THE JACKIE AND LAURIE SHOW</div>
+      <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 24, letterSpacing: 8, color: "#fff", textShadow: SHADOW, marginBottom: 12 }}>{clip.show?.name ?? "THE JACKIE AND LAURIE SHOW"}</div>
       {clip.hook.map((l) => {
         const shown = l.text.slice(0, Math.max(0, typed - used));
         const typing = typed > used && typed < used + l.text.length;
@@ -297,7 +303,7 @@ const CheckCard: React.FC<{ clip: PodClip }> = ({ clip }) => {
   );
 };
 
-const EndCard: React.FC<{ start: number }> = ({ start }) => {
+const EndCard: React.FC<{ start: number; clip: PodClip }> = ({ start, clip }) => {
   const frame = useCurrentFrame();
   if (frame < start) return null;
   const t = frame - start;
@@ -306,11 +312,13 @@ const EndCard: React.FC<{ start: number }> = ({ start }) => {
   return (
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", opacity: o, background: "rgba(0,0,0,0.35)" }}>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-        <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 24, letterSpacing: 8, color: LIME, textShadow: SHADOW, marginBottom: 14 }}>THE JACKIE AND LAURIE SHOW · EP. 564</div>
-        <div style={{ fontFamily: BEBAS, fontSize: 104, lineHeight: "104px", color: "#fff", letterSpacing: 2, textShadow: SHADOW }}>@JACKIEKASHIAN</div>
-        <div style={{ fontFamily: BEBAS, fontSize: 104, lineHeight: "104px", color: "#fff", letterSpacing: 2, textShadow: SHADOW }}>@ANYLAURIE16</div>
+        <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 24, letterSpacing: 8, color: LIME, textShadow: SHADOW, marginBottom: 14 }}>{clip.show?.name ?? "THE JACKIE AND LAURIE SHOW"} · EP. {clip.ep ?? 564}</div>
+        {(clip.show?.handles ?? ["@JACKIEKASHIAN", "@ANYLAURIE16"]).map((h) => (
+          <div key={h} style={{ fontFamily: BEBAS, fontSize: 104, lineHeight: "104px", color: "#fff", letterSpacing: 2, textShadow: SHADOW }}>{h}</div>
+        ))}
         <div style={{ height: 5, width: 560 * line, background: LIME, marginTop: 10 }} />
-        <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 22, letterSpacing: 7, color: "#fff", marginTop: 22, textShadow: SHADOW }}>FULL EPISODE · MAXIMUM FUN</div>
+        <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 22, letterSpacing: 7, color: "#fff", marginTop: 22, textShadow: SHADOW }}>{clip.show?.full ?? "FULL EPISODE · MAXIMUM FUN"}</div>
+        {clip.link && <div style={{ fontFamily: INTER, fontWeight: 800, fontSize: 30, letterSpacing: 3, color: LIME, marginTop: 14, textShadow: SHADOW }}>{clip.link}</div>}
       </div>
     </AbsoluteFill>
   );
@@ -355,13 +363,13 @@ export const PodcastClip: React.FC<{ clipId: string }> = ({ clipId }) => {
         {frame <= last ? panels : <Freeze frame={last}>{panels}</Freeze>}
         <Divider />
       </AbsoluteFill>
-      <Html5Audio src={staticFile(`jackie/ep564/${clip.id}.wav`)} />
+      <Html5Audio src={staticFile(`${dir(clip)}/${clip.id}.wav`)} />
       <Hook clip={clip} />
       <Rack clip={clip} />
       <Spelling clip={clip} />
       <CheckCard clip={clip} />
       {frame < endStart && <Captions clip={clip} />}
-      <EndCard start={endStart} />
+      <EndCard start={endStart} clip={clip} />
       {/* Sound design: only on visual events, always under the dialogue. */}
       <Sfx at={cold + 2} file="saas-ui-sfx/01-phone-typing.wav" volume={0.08} />
       {clip.spells.flatMap((s, si) =>
@@ -380,7 +388,7 @@ export const PodcastClipCompositions: React.FC = () => (
     {Object.values(CLIPS).map((c) => (
       <Composition
         key={c.id}
-        id={`JL564-${c.id.replace(/_/g, "-")}`}
+        id={`${c.show?.prefix ?? "JL"}${c.ep ?? 564}-${c.id.replace(/_/g, "-")}`}
         component={PodcastClip}
         durationInFrames={f(c.length + OUTRO_AFTER + END_HOLD)}
         fps={FPS}

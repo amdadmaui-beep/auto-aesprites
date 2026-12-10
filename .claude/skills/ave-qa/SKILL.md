@@ -24,6 +24,11 @@ Priority order: dialogue integrity → comedic timing → colour quality → cap
    If the outro weakens the payoff, shorten or drop it.
 6. Captions: each one stays up until its last word has finished being spoken
    (`t1 >= last word end + 0.12 s`), at most about 6 words or 2 lines, no premature transitions.
+   A caption line must never appear before its first word is said (a two-line caption shows
+   its second line, usually the punchline, only when that line starts being spoken).
+   Every caption line must fit inside the frame: run `video/tools/caption_fit_check.py
+   <captions.json>` before rendering (it measures each line with the real Bebas font); the
+   Jackie templates (JackieBit2, JackieDad) shrink a long line to fit, never let it run off.
 7. Spelled-out words, typed text and every animation must complete on screen and stay
    readable (at least about 1 s after completing) before they leave.
 8. Fade the last 0.1–0.2 s of audio so the file never ends with a click.

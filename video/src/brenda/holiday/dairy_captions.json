@@ -1,0 +1,2355 @@
+{
+ "captions": [
+  {
+   "t0": 0.0,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I, UM, I GREW UP,",
+     "words": [
+      {
+       "w": "I,",
+       "t": 0.0,
+       "e": 0.22
+      },
+      {
+       "w": "UM,",
+       "t": 0.22,
+       "e": 0.52
+      },
+      {
+       "w": "I",
+       "t": 0.64,
+       "e": 1.3
+      },
+      {
+       "w": "GREW",
+       "t": 1.3,
+       "e": 1.46
+      },
+      {
+       "w": "UP,",
+       "t": 1.46,
+       "e": 1.8
+      }
+     ],
+     "t": 0.0
+    },
+    {
+     "kind": "small",
+     "text": "I'M THE PRODUCT OF",
+     "words": [
+      {
+       "w": "I'M",
+       "t": 1.8,
+       "e": 1.98
+      },
+      {
+       "w": "THE",
+       "t": 1.98,
+       "e": 2.1
+      },
+      {
+       "w": "PRODUCT",
+       "t": 2.1,
+       "e": 2.66
+      },
+      {
+       "w": "OF",
+       "t": 2.66,
+       "e": 2.86
+      }
+     ],
+     "t": 1.8
+    },
+    {
+     "kind": "big",
+     "text": "DAIRY FARMERS,",
+     "words": [
+      {
+       "w": "DAIRY",
+       "t": 2.86,
+       "e": 3.06
+      },
+      {
+       "w": "FARMERS,",
+       "t": 3.06,
+       "e": 3.48
+      }
+     ],
+     "t": 2.86
+    }
+   ],
+   "t1": 3.78,
+   "text": "I, UM, I GREW UP, I'M THE PRODUCT OF *DAIRY FARMERS,*"
+  },
+  {
+   "t0": 3.78,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "UH, YES, MY GREAT-GRANDPARENTS",
+     "words": [
+      {
+       "w": "UH,",
+       "t": 3.78,
+       "e": 3.96
+      },
+      {
+       "w": "YES,",
+       "t": 4.22,
+       "e": 4.48
+      },
+      {
+       "w": "MY",
+       "t": 4.52,
+       "e": 4.66
+      },
+      {
+       "w": "GREAT-GRANDPARENTS",
+       "t": 4.66,
+       "e": 5.5
+      }
+     ],
+     "t": 3.78
+    },
+    {
+     "kind": "small",
+     "text": "AND MY GRANDPARENTS AND MY,",
+     "words": [
+      {
+       "w": "AND",
+       "t": 5.5,
+       "e": 5.64
+      },
+      {
+       "w": "MY",
+       "t": 5.64,
+       "e": 5.74
+      },
+      {
+       "w": "GRANDPARENTS",
+       "t": 5.74,
+       "e": 6.02
+      },
+      {
+       "w": "AND",
+       "t": 6.02,
+       "e": 6.34
+      },
+      {
+       "w": "MY,",
+       "t": 6.34,
+       "e": 6.44
+      }
+     ],
+     "t": 5.5
+    },
+    {
+     "kind": "small",
+     "text": "EVERYBODY HAD A DAIRY FARM,",
+     "words": [
+      {
+       "w": "EVERYBODY",
+       "t": 6.5,
+       "e": 6.76
+      },
+      {
+       "w": "HAD",
+       "t": 6.76,
+       "e": 7.0
+      },
+      {
+       "w": "A",
+       "t": 7.0,
+       "e": 7.12
+      },
+      {
+       "w": "DAIRY",
+       "t": 7.12,
+       "e": 7.38
+      },
+      {
+       "w": "FARM,",
+       "t": 7.38,
+       "e": 7.66
+      }
+     ],
+     "t": 6.5
+    }
+   ],
+   "t1": 7.82,
+   "text": "UH, YES, MY GREAT-GRANDPARENTS AND MY GRANDPARENTS AND MY, EVERYBODY HAD A DAIRY FARM,"
+  },
+  {
+   "t0": 7.82,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND, UH, IT'S, UH, YOU KNOW,",
+     "words": [
+      {
+       "w": "AND,",
+       "t": 7.82,
+       "e": 8.06
+      },
+      {
+       "w": "UH,",
+       "t": 8.14,
+       "e": 8.26
+      },
+      {
+       "w": "IT'S,",
+       "t": 8.46,
+       "e": 9.54
+      },
+      {
+       "w": "UH,",
+       "t": 9.54,
+       "e": 9.82
+      },
+      {
+       "w": "YOU",
+       "t": 9.92,
+       "e": 10.34
+      },
+      {
+       "w": "KNOW,",
+       "t": 10.34,
+       "e": 10.56
+      }
+     ],
+     "t": 7.82
+    },
+    {
+     "kind": "small",
+     "text": "IT'S NOT THE KIND OF UPBRINGING",
+     "words": [
+      {
+       "w": "IT'S",
+       "t": 10.6,
+       "e": 10.9
+      },
+      {
+       "w": "NOT",
+       "t": 10.9,
+       "e": 11.06
+      },
+      {
+       "w": "THE",
+       "t": 11.06,
+       "e": 11.18
+      },
+      {
+       "w": "KIND",
+       "t": 11.18,
+       "e": 11.32
+      },
+      {
+       "w": "OF",
+       "t": 11.32,
+       "e": 11.44
+      },
+      {
+       "w": "UPBRINGING",
+       "t": 11.44,
+       "e": 11.72
+      }
+     ],
+     "t": 10.6
+    }
+   ],
+   "t1": 11.72,
+   "text": "AND, UH, IT'S, UH, YOU KNOW, IT'S NOT THE KIND OF UPBRINGING"
+  },
+  {
+   "t0": 11.72,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "THAT, YOU KNOW, WARRANTS",
+     "words": [
+      {
+       "w": "THAT,",
+       "t": 11.72,
+       "e": 12.08
+      },
+      {
+       "w": "YOU",
+       "t": 12.1,
+       "e": 12.26
+      },
+      {
+       "w": "KNOW,",
+       "t": 12.26,
+       "e": 12.44
+      },
+      {
+       "w": "WARRANTS",
+       "t": 12.46,
+       "e": 13.66
+      }
+     ],
+     "t": 11.72
+    },
+    {
+     "kind": "small",
+     "text": "GOING TO A BIG CITY AND STUFF.",
+     "words": [
+      {
+       "w": "GOING",
+       "t": 13.66,
+       "e": 13.8
+      },
+      {
+       "w": "TO",
+       "t": 13.8,
+       "e": 14.04
+      },
+      {
+       "w": "A",
+       "t": 14.04,
+       "e": 14.1
+      },
+      {
+       "w": "BIG",
+       "t": 14.1,
+       "e": 14.24
+      },
+      {
+       "w": "CITY",
+       "t": 14.24,
+       "e": 14.44
+      },
+      {
+       "w": "AND",
+       "t": 14.44,
+       "e": 14.58
+      },
+      {
+       "w": "STUFF.",
+       "t": 14.58,
+       "e": 14.82
+      }
+     ],
+     "t": 13.66
+    }
+   ],
+   "t1": 14.98,
+   "text": "THAT, YOU KNOW, WARRANTS GOING TO A BIG CITY AND STUFF."
+  },
+  {
+   "t0": 14.98,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "UM, MY GRAMMY WOULD ALWAYS",
+     "words": [
+      {
+       "w": "UM,",
+       "t": 14.98,
+       "e": 15.2
+      },
+      {
+       "w": "MY",
+       "t": 15.22,
+       "e": 15.84
+      },
+      {
+       "w": "GRAMMY",
+       "t": 15.84,
+       "e": 16.18
+      },
+      {
+       "w": "WOULD",
+       "t": 16.18,
+       "e": 16.38
+      },
+      {
+       "w": "ALWAYS",
+       "t": 16.38,
+       "e": 16.56
+      }
+     ],
+     "t": 14.98
+    },
+    {
+     "kind": "small",
+     "text": "TELL ME STORIES ABOUT THE FARM,",
+     "words": [
+      {
+       "w": "TELL",
+       "t": 16.56,
+       "e": 16.8
+      },
+      {
+       "w": "ME",
+       "t": 16.8,
+       "e": 16.88
+      },
+      {
+       "w": "STORIES",
+       "t": 16.88,
+       "e": 17.06
+      },
+      {
+       "w": "ABOUT",
+       "t": 17.06,
+       "e": 17.44
+      },
+      {
+       "w": "THE",
+       "t": 17.44,
+       "e": 17.62
+      },
+      {
+       "w": "FARM,",
+       "t": 17.62,
+       "e": 17.96
+      }
+     ],
+     "t": 16.56
+    }
+   ],
+   "t1": 18.06,
+   "text": "UM, MY GRAMMY WOULD ALWAYS TELL ME STORIES ABOUT THE FARM,"
+  },
+  {
+   "t0": 18.06,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND ONE OF HER",
+     "words": [
+      {
+       "w": "AND",
+       "t": 18.06,
+       "e": 18.22
+      },
+      {
+       "w": "ONE",
+       "t": 18.22,
+       "e": 18.46
+      },
+      {
+       "w": "OF",
+       "t": 18.46,
+       "e": 18.54
+      },
+      {
+       "w": "HER",
+       "t": 18.54,
+       "e": 18.62
+      }
+     ],
+     "t": 18.06
+    },
+    {
+     "kind": "small",
+     "text": "FAVORITE STORIES WAS",
+     "words": [
+      {
+       "w": "FAVORITE",
+       "t": 18.62,
+       "e": 18.84
+      },
+      {
+       "w": "STORIES",
+       "t": 18.84,
+       "e": 19.08
+      },
+      {
+       "w": "WAS",
+       "t": 19.08,
+       "e": 19.44
+      }
+     ],
+     "t": 18.62
+    },
+    {
+     "kind": "small",
+     "text": "ABOUT MY GREAT-GRANDMOTHER,",
+     "words": [
+      {
+       "w": "ABOUT",
+       "t": 19.44,
+       "e": 19.64
+      },
+      {
+       "w": "MY",
+       "t": 19.64,
+       "e": 19.82
+      },
+      {
+       "w": "GREAT-GRANDMOTHER,",
+       "t": 19.82,
+       "e": 20.76
+      }
+     ],
+     "t": 19.44
+    }
+   ],
+   "t1": 20.76,
+   "text": "AND ONE OF HER FAVORITE STORIES WAS ABOUT MY GREAT-GRANDMOTHER,"
+  },
+  {
+   "t0": 20.76,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "WHO HAD IT REALLY BAD.",
+     "words": [
+      {
+       "w": "WHO",
+       "t": 20.76,
+       "e": 21.22
+      },
+      {
+       "w": "HAD",
+       "t": 21.22,
+       "e": 21.38
+      },
+      {
+       "w": "IT",
+       "t": 21.38,
+       "e": 21.5
+      },
+      {
+       "w": "REALLY",
+       "t": 21.5,
+       "e": 21.66
+      },
+      {
+       "w": "BAD.",
+       "t": 21.66,
+       "e": 21.98
+      }
+     ],
+     "t": 20.76
+    },
+    {
+     "kind": "small",
+     "text": "AT THREE O'CLOCK IN THE MORNING",
+     "words": [
+      {
+       "w": "AT",
+       "t": 21.98,
+       "e": 22.24
+      },
+      {
+       "w": "THREE",
+       "t": 22.24,
+       "e": 22.7
+      },
+      {
+       "w": "O'CLOCK",
+       "t": 22.7,
+       "e": 22.98
+      },
+      {
+       "w": "IN",
+       "t": 22.98,
+       "e": 23.12
+      },
+      {
+       "w": "THE",
+       "t": 23.12,
+       "e": 23.14
+      },
+      {
+       "w": "MORNING",
+       "t": 23.14,
+       "e": 23.38
+      }
+     ],
+     "t": 21.98
+    }
+   ],
+   "t1": 23.38,
+   "text": "WHO HAD IT REALLY BAD. AT THREE O'CLOCK IN THE MORNING"
+  },
+  {
+   "t0": 23.38,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "SHE WOULD HAVE TO",
+     "words": [
+      {
+       "w": "SHE",
+       "t": 23.38,
+       "e": 23.54
+      },
+      {
+       "w": "WOULD",
+       "t": 23.54,
+       "e": 23.66
+      },
+      {
+       "w": "HAVE",
+       "t": 23.66,
+       "e": 23.78
+      },
+      {
+       "w": "TO",
+       "t": 23.78,
+       "e": 23.92
+      }
+     ],
+     "t": 23.38
+    },
+    {
+     "kind": "small",
+     "text": "GET UP AND WALK TO THE BARN",
+     "words": [
+      {
+       "w": "GET",
+       "t": 23.92,
+       "e": 24.04
+      },
+      {
+       "w": "UP",
+       "t": 24.04,
+       "e": 24.26
+      },
+      {
+       "w": "AND",
+       "t": 24.26,
+       "e": 24.5
+      },
+      {
+       "w": "WALK",
+       "t": 24.5,
+       "e": 25.0
+      },
+      {
+       "w": "TO",
+       "t": 25.0,
+       "e": 25.18
+      },
+      {
+       "w": "THE",
+       "t": 25.18,
+       "e": 25.34
+      },
+      {
+       "w": "BARN",
+       "t": 25.34,
+       "e": 25.64
+      }
+     ],
+     "t": 23.92
+    },
+    {
+     "kind": "small",
+     "text": "WITH THIS OIL LANTERN",
+     "words": [
+      {
+       "w": "WITH",
+       "t": 25.64,
+       "e": 25.86
+      },
+      {
+       "w": "THIS",
+       "t": 25.86,
+       "e": 26.02
+      },
+      {
+       "w": "OIL",
+       "t": 26.02,
+       "e": 26.22
+      },
+      {
+       "w": "LANTERN",
+       "t": 26.22,
+       "e": 26.6
+      }
+     ],
+     "t": 25.64
+    }
+   ],
+   "t1": 26.6,
+   "text": "SHE WOULD HAVE TO GET UP AND WALK TO THE BARN WITH THIS OIL LANTERN"
+  },
+  {
+   "t0": 26.6,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "TO WAKE UP THE",
+     "words": [
+      {
+       "w": "TO",
+       "t": 26.6,
+       "e": 27.6
+      },
+      {
+       "w": "WAKE",
+       "t": 27.6,
+       "e": 27.82
+      },
+      {
+       "w": "UP",
+       "t": 27.82,
+       "e": 28.04
+      },
+      {
+       "w": "THE",
+       "t": 28.04,
+       "e": 28.2
+      }
+     ],
+     "t": 26.6
+    },
+    {
+     "kind": "big",
+     "text": "LAZY ROOSTER",
+     "words": [
+      {
+       "w": "LAZY",
+       "t": 28.2,
+       "e": 28.46
+      },
+      {
+       "w": "ROOSTER",
+       "t": 28.46,
+       "e": 29.2
+      }
+     ],
+     "t": 28.2
+    }
+   ],
+   "t1": 29.2,
+   "text": "TO WAKE UP THE *LAZY ROOSTER*"
+  },
+  {
+   "t0": 29.2,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "WHO NEEDED TO WAKE UP",
+     "words": [
+      {
+       "w": "WHO",
+       "t": 29.2,
+       "e": 29.86
+      },
+      {
+       "w": "NEEDED",
+       "t": 29.86,
+       "e": 30.08
+      },
+      {
+       "w": "TO",
+       "t": 30.08,
+       "e": 30.22
+      },
+      {
+       "w": "WAKE",
+       "t": 30.22,
+       "e": 30.38
+      },
+      {
+       "w": "UP",
+       "t": 30.38,
+       "e": 30.56
+      }
+     ],
+     "t": 29.2
+    },
+    {
+     "kind": "small",
+     "text": "THE OTHER FARMHANDS",
+     "words": [
+      {
+       "w": "THE",
+       "t": 30.56,
+       "e": 30.66
+      },
+      {
+       "w": "OTHER",
+       "t": 30.66,
+       "e": 30.78
+      },
+      {
+       "w": "FARMHANDS",
+       "t": 30.78,
+       "e": 31.5
+      }
+     ],
+     "t": 30.56
+    }
+   ],
+   "t1": 31.5,
+   "text": "WHO NEEDED TO WAKE UP THE OTHER FARMHANDS"
+  },
+  {
+   "t0": 31.5,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND THEN SHE WOULD",
+     "words": [
+      {
+       "w": "AND",
+       "t": 31.5,
+       "e": 32.6
+      },
+      {
+       "w": "THEN",
+       "t": 32.6,
+       "e": 32.72
+      },
+      {
+       "w": "SHE",
+       "t": 32.72,
+       "e": 32.88
+      },
+      {
+       "w": "WOULD",
+       "t": 32.88,
+       "e": 33.0
+      }
+     ],
+     "t": 31.5
+    },
+    {
+     "kind": "small",
+     "text": "WALK BACK A MILE",
+     "words": [
+      {
+       "w": "WALK",
+       "t": 33.0,
+       "e": 33.16
+      },
+      {
+       "w": "BACK",
+       "t": 33.16,
+       "e": 33.4
+      },
+      {
+       "w": "A",
+       "t": 33.4,
+       "e": 33.58
+      },
+      {
+       "w": "MILE",
+       "t": 33.58,
+       "e": 33.8
+      }
+     ],
+     "t": 33.0
+    },
+    {
+     "kind": "small",
+     "text": "WITH THIS OIL LANTERN",
+     "words": [
+      {
+       "w": "WITH",
+       "t": 33.8,
+       "e": 34.02
+      },
+      {
+       "w": "THIS",
+       "t": 34.02,
+       "e": 34.18
+      },
+      {
+       "w": "OIL",
+       "t": 34.18,
+       "e": 34.4
+      },
+      {
+       "w": "LANTERN",
+       "t": 34.4,
+       "e": 34.76
+      }
+     ],
+     "t": 33.8
+    }
+   ],
+   "t1": 34.76,
+   "text": "AND THEN SHE WOULD WALK BACK A MILE WITH THIS OIL LANTERN"
+  },
+  {
+   "t0": 34.76,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "ALL P*SSED OFF.",
+     "words": [
+      {
+       "w": "ALL",
+       "t": 34.76,
+       "e": 35.02
+      },
+      {
+       "w": "P*SSED",
+       "t": 35.02,
+       "e": 35.3
+      },
+      {
+       "w": "OFF.",
+       "t": 35.3,
+       "e": 35.68
+      }
+     ],
+     "t": 34.76
+    }
+   ],
+   "t1": 35.68,
+   "text": "ALL P*SSED OFF."
+  },
+  {
+   "t0": 35.68,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "\"EVER SINCE THE",
+     "words": [
+      {
+       "w": "\"EVER",
+       "t": 35.68,
+       "e": 36.56
+      },
+      {
+       "w": "SINCE",
+       "t": 36.56,
+       "e": 36.84
+      },
+      {
+       "w": "THE",
+       "t": 36.84,
+       "e": 37.1
+      }
+     ],
+     "t": 35.68
+    },
+    {
+     "kind": "lime",
+     "text": "POULTRY PLAGUE OF 1888,",
+     "words": [
+      {
+       "w": "POULTRY",
+       "t": 37.1,
+       "e": 37.48
+      },
+      {
+       "w": "PLAGUE",
+       "t": 37.48,
+       "e": 37.82
+      },
+      {
+       "w": "OF",
+       "t": 37.82,
+       "e": 38.02
+      },
+      {
+       "w": "1888,",
+       "t": 38.02,
+       "e": 38.62
+      }
+     ],
+     "t": 37.1
+    }
+   ],
+   "t1": 38.62,
+   "text": "\"EVER SINCE THE *POULTRY PLAGUE OF 1888,*"
+  },
+  {
+   "t0": 38.62,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "YOU JUST CAN'T",
+     "words": [
+      {
+       "w": "YOU",
+       "t": 38.62,
+       "e": 38.94
+      },
+      {
+       "w": "JUST",
+       "t": 38.94,
+       "e": 39.18
+      },
+      {
+       "w": "CAN'T",
+       "t": 39.18,
+       "e": 39.52
+      }
+     ],
+     "t": 38.62
+    },
+    {
+     "kind": "punch",
+     "text": "GET GOOD C*CK.\"",
+     "words": [
+      {
+       "w": "GET",
+       "t": 39.52,
+       "e": 39.7
+      },
+      {
+       "w": "GOOD",
+       "t": 39.7,
+       "e": 39.92
+      },
+      {
+       "w": "C*CK.\"",
+       "t": 40.12,
+       "e": 40.7
+      }
+     ],
+     "t": 39.52
+    }
+   ],
+   "t1": 41.4,
+   "text": "YOU JUST CAN'T *GET GOOD C*CK.\"*"
+  },
+  {
+   "t0": 43.84,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I'M LIKE, GRAMMY,",
+     "words": [
+      {
+       "w": "I'M",
+       "t": 44.14,
+       "e": 44.6
+      },
+      {
+       "w": "LIKE,",
+       "t": 44.6,
+       "e": 44.72
+      },
+      {
+       "w": "GRAMMY,",
+       "t": 45.1,
+       "e": 45.12
+      }
+     ],
+     "t": 44.14
+    },
+    {
+     "kind": "small",
+     "text": "I DON'T THINK YOU SHOULD BE",
+     "words": [
+      {
+       "w": "I",
+       "t": 45.38,
+       "e": 45.48
+      },
+      {
+       "w": "DON'T",
+       "t": 45.48,
+       "e": 45.66
+      },
+      {
+       "w": "THINK",
+       "t": 45.66,
+       "e": 45.88
+      },
+      {
+       "w": "YOU",
+       "t": 45.88,
+       "e": 46.02
+      },
+      {
+       "w": "SHOULD",
+       "t": 46.02,
+       "e": 46.14
+      },
+      {
+       "w": "BE",
+       "t": 46.14,
+       "e": 46.3
+      }
+     ],
+     "t": 45.38
+    },
+    {
+     "kind": "small",
+     "text": "TELLING THAT STORY IN PUBLIC.",
+     "words": [
+      {
+       "w": "TELLING",
+       "t": 46.3,
+       "e": 46.5
+      },
+      {
+       "w": "THAT",
+       "t": 46.5,
+       "e": 46.7
+      },
+      {
+       "w": "STORY",
+       "t": 46.7,
+       "e": 47.02
+      },
+      {
+       "w": "IN",
+       "t": 47.02,
+       "e": 47.26
+      },
+      {
+       "w": "PUBLIC.",
+       "t": 47.26,
+       "e": 47.7
+      }
+     ],
+     "t": 46.3
+    }
+   ],
+   "t1": 48.4,
+   "text": "I'M LIKE, GRAMMY, I DON'T THINK YOU SHOULD BE TELLING THAT STORY IN PUBLIC."
+  },
+  {
+   "t0": 49.2,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "OH, GOSH,",
+     "words": [
+      {
+       "w": "OH,",
+       "t": 49.5,
+       "e": 49.96
+      },
+      {
+       "w": "GOSH,",
+       "t": 49.96,
+       "e": 50.42
+      }
+     ],
+     "t": 49.5
+    },
+    {
+     "kind": "small",
+     "text": "SHE WAS A GREAT LADY.",
+     "words": [
+      {
+       "w": "SHE",
+       "t": 51.02,
+       "e": 51.54
+      },
+      {
+       "w": "WAS",
+       "t": 51.54,
+       "e": 51.98
+      },
+      {
+       "w": "A",
+       "t": 51.98,
+       "e": 52.12
+      },
+      {
+       "w": "GREAT",
+       "t": 52.12,
+       "e": 52.3
+      },
+      {
+       "w": "LADY.",
+       "t": 52.3,
+       "e": 52.56
+      }
+     ],
+     "t": 51.02
+    }
+   ],
+   "t1": 52.8,
+   "text": "OH, GOSH, SHE WAS A GREAT LADY."
+  },
+  {
+   "t0": 52.8,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I SAW HER CHANGE CLOTHES",
+     "words": [
+      {
+       "w": "I",
+       "t": 52.8,
+       "e": 52.8
+      },
+      {
+       "w": "SAW",
+       "t": 52.8,
+       "e": 53.62
+      },
+      {
+       "w": "HER",
+       "t": 53.62,
+       "e": 53.84
+      },
+      {
+       "w": "CHANGE",
+       "t": 53.84,
+       "e": 54.24
+      },
+      {
+       "w": "CLOTHES",
+       "t": 54.24,
+       "e": 54.84
+      }
+     ],
+     "t": 52.8
+    },
+    {
+     "kind": "small",
+     "text": "WHEN I WAS 13 YEARS OLD,",
+     "words": [
+      {
+       "w": "WHEN",
+       "t": 54.84,
+       "e": 55.1
+      },
+      {
+       "w": "I",
+       "t": 55.1,
+       "e": 55.18
+      },
+      {
+       "w": "WAS",
+       "t": 55.18,
+       "e": 55.36
+      },
+      {
+       "w": "13",
+       "t": 55.36,
+       "e": 55.68
+      },
+      {
+       "w": "YEARS",
+       "t": 55.68,
+       "e": 55.96
+      },
+      {
+       "w": "OLD,",
+       "t": 55.96,
+       "e": 56.42
+      }
+     ],
+     "t": 54.84
+    },
+    {
+     "kind": "small",
+     "text": "AND IT FREAKED ME OUT.",
+     "words": [
+      {
+       "w": "AND",
+       "t": 56.42,
+       "e": 57.0
+      },
+      {
+       "w": "IT",
+       "t": 57.0,
+       "e": 57.26
+      },
+      {
+       "w": "FREAKED",
+       "t": 57.26,
+       "e": 57.48
+      },
+      {
+       "w": "ME",
+       "t": 57.48,
+       "e": 57.66
+      },
+      {
+       "w": "OUT.",
+       "t": 57.66,
+       "e": 58.08
+      }
+     ],
+     "t": 56.42
+    }
+   ],
+   "t1": 58.08,
+   "text": "I SAW HER CHANGE CLOTHES WHEN I WAS 13 YEARS OLD, AND IT FREAKED ME OUT."
+  },
+  {
+   "t0": 58.08,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND I SAID, MOM,",
+     "words": [
+      {
+       "w": "AND",
+       "t": 58.08,
+       "e": 60.04
+      },
+      {
+       "w": "I",
+       "t": 60.04,
+       "e": 60.18
+      },
+      {
+       "w": "SAID,",
+       "t": 60.18,
+       "e": 60.64
+      },
+      {
+       "w": "MOM,",
+       "t": 60.8,
+       "e": 61.1
+      }
+     ],
+     "t": 58.08
+    },
+    {
+     "kind": "small",
+     "text": "HAVE YOU SEEN",
+     "words": [
+      {
+       "w": "HAVE",
+       "t": 61.22,
+       "e": 61.4
+      },
+      {
+       "w": "YOU",
+       "t": 61.4,
+       "e": 61.58
+      },
+      {
+       "w": "SEEN",
+       "t": 61.58,
+       "e": 61.88
+      }
+     ],
+     "t": 61.22
+    },
+    {
+     "kind": "big",
+     "text": "GRAMMY NAKED?",
+     "words": [
+      {
+       "w": "GRAMMY",
+       "t": 61.88,
+       "e": 62.36
+      },
+      {
+       "w": "NAKED?",
+       "t": 62.36,
+       "e": 63.0
+      }
+     ],
+     "t": 61.88
+    }
+   ],
+   "t1": 63.7,
+   "text": "AND I SAID, MOM, HAVE YOU SEEN *GRAMMY NAKED?*"
+  },
+  {
+   "t0": 63.7,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND SHE SAID,",
+     "words": [
+      {
+       "w": "AND",
+       "t": 64.0,
+       "e": 64.12
+      },
+      {
+       "w": "SHE",
+       "t": 64.12,
+       "e": 64.18
+      },
+      {
+       "w": "SAID,",
+       "t": 64.18,
+       "e": 64.36
+      }
+     ],
+     "t": 64.0
+    },
+    {
+     "kind": "small",
+     "text": "\"YES, HONEY. WELL, THIS IS WHAT",
+     "words": [
+      {
+       "w": "\"YES,",
+       "t": 64.4,
+       "e": 64.7
+      },
+      {
+       "w": "HONEY.",
+       "t": 64.74,
+       "e": 64.98
+      },
+      {
+       "w": "WELL,",
+       "t": 65.04,
+       "e": 65.16
+      },
+      {
+       "w": "THIS",
+       "t": 65.18,
+       "e": 65.28
+      },
+      {
+       "w": "IS",
+       "t": 65.28,
+       "e": 65.38
+      },
+      {
+       "w": "WHAT",
+       "t": 65.38,
+       "e": 65.5
+      }
+     ],
+     "t": 64.4
+    },
+    {
+     "kind": "small",
+     "text": "HAPPENS TO PEOPLE WHEN THEY GET OLDER.",
+     "words": [
+      {
+       "w": "HAPPENS",
+       "t": 65.5,
+       "e": 65.8
+      },
+      {
+       "w": "TO",
+       "t": 65.8,
+       "e": 66.0
+      },
+      {
+       "w": "PEOPLE",
+       "t": 66.0,
+       "e": 66.36
+      },
+      {
+       "w": "WHEN",
+       "t": 66.36,
+       "e": 66.6
+      },
+      {
+       "w": "THEY",
+       "t": 66.6,
+       "e": 66.72
+      },
+      {
+       "w": "GET",
+       "t": 66.72,
+       "e": 66.92
+      },
+      {
+       "w": "OLDER.",
+       "t": 66.92,
+       "e": 67.22
+      }
+     ],
+     "t": 65.5
+    }
+   ],
+   "t1": 67.22,
+   "text": "AND SHE SAID, \"YES, HONEY. WELL, THIS IS WHAT HAPPENS TO PEOPLE WHEN THEY GET OLDER."
+  },
+  {
+   "t0": 67.22,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "IT'S CALLED",
+     "words": [
+      {
+       "w": "IT'S",
+       "t": 67.22,
+       "e": 67.44
+      },
+      {
+       "w": "CALLED",
+       "t": 67.44,
+       "e": 67.66
+      }
+     ],
+     "t": 67.22
+    },
+    {
+     "kind": "lime",
+     "text": "GRAVITY.\"",
+     "words": [
+      {
+       "w": "GRAVITY.\"",
+       "t": 67.66,
+       "e": 68.24
+      }
+     ],
+     "t": 67.66
+    }
+   ],
+   "t1": 69.22,
+   "text": "IT'S CALLED *GRAVITY.\"*"
+  },
+  {
+   "t0": 69.22,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND I SAID, WELL,",
+     "words": [
+      {
+       "w": "AND",
+       "t": 69.22,
+       "e": 69.64
+      },
+      {
+       "w": "I",
+       "t": 69.64,
+       "e": 70.06
+      },
+      {
+       "w": "SAID,",
+       "t": 70.06,
+       "e": 70.18
+      },
+      {
+       "w": "WELL,",
+       "t": 70.26,
+       "e": 70.32
+      }
+     ],
+     "t": 69.22
+    },
+    {
+     "kind": "small",
+     "text": "THAT IS NEVER",
+     "words": [
+      {
+       "w": "THAT",
+       "t": 70.34,
+       "e": 70.76
+      },
+      {
+       "w": "IS",
+       "t": 70.76,
+       "e": 71.08
+      },
+      {
+       "w": "NEVER",
+       "t": 71.08,
+       "e": 71.36
+      }
+     ],
+     "t": 70.34
+    },
+    {
+     "kind": "small",
+     "text": "HAPPENING TO ME.",
+     "words": [
+      {
+       "w": "HAPPENING",
+       "t": 71.36,
+       "e": 71.74
+      },
+      {
+       "w": "TO",
+       "t": 71.74,
+       "e": 72.08
+      },
+      {
+       "w": "ME.",
+       "t": 72.08,
+       "e": 72.5
+      }
+     ],
+     "t": 71.36
+    }
+   ],
+   "t1": 73.2,
+   "text": "AND I SAID, WELL, THAT IS NEVER HAPPENING TO ME."
+  },
+  {
+   "t0": 73.34,
+   "lines": [
+    {
+     "kind": "big",
+     "text": "IT'S HAPPENING.",
+     "words": [
+      {
+       "w": "IT'S",
+       "t": 73.64,
+       "e": 74.06
+      },
+      {
+       "w": "HAPPENING.",
+       "t": 74.06,
+       "e": 74.4
+      }
+     ],
+     "t": 73.64
+    }
+   ],
+   "t1": 75.1,
+   "text": "*IT'S HAPPENING.*"
+  },
+  {
+   "t0": 75.22,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "IT'S HAPPENING.",
+     "words": [
+      {
+       "w": "IT'S",
+       "t": 75.52,
+       "e": 75.94
+      },
+      {
+       "w": "HAPPENING.",
+       "t": 75.94,
+       "e": 76.34
+      }
+     ],
+     "t": 75.52
+    }
+   ],
+   "t1": 76.88,
+   "text": "IT'S HAPPENING."
+  },
+  {
+   "t0": 76.88,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "BUT IT'S OKAY.",
+     "words": [
+      {
+       "w": "BUT",
+       "t": 76.88,
+       "e": 77.14
+      },
+      {
+       "w": "IT'S",
+       "t": 77.14,
+       "e": 77.3
+      },
+      {
+       "w": "OKAY.",
+       "t": 77.3,
+       "e": 77.5
+      }
+     ],
+     "t": 76.88
+    },
+    {
+     "kind": "small",
+     "text": "IN THE MORNING, I GET UP,",
+     "words": [
+      {
+       "w": "IN",
+       "t": 77.5,
+       "e": 77.66
+      },
+      {
+       "w": "THE",
+       "t": 77.66,
+       "e": 77.76
+      },
+      {
+       "w": "MORNING,",
+       "t": 77.76,
+       "e": 78.0
+      },
+      {
+       "w": "I",
+       "t": 78.0,
+       "e": 78.18
+      },
+      {
+       "w": "GET",
+       "t": 78.18,
+       "e": 78.32
+      },
+      {
+       "w": "UP,",
+       "t": 78.32,
+       "e": 78.52
+      }
+     ],
+     "t": 77.5
+    },
+    {
+     "kind": "small",
+     "text": "I TAKE MY PJS OFF,",
+     "words": [
+      {
+       "w": "I",
+       "t": 78.62,
+       "e": 78.62
+      },
+      {
+       "w": "TAKE",
+       "t": 78.62,
+       "e": 78.78
+      },
+      {
+       "w": "MY",
+       "t": 78.78,
+       "e": 78.96
+      },
+      {
+       "w": "PJS",
+       "t": 78.96,
+       "e": 79.36
+      },
+      {
+       "w": "OFF,",
+       "t": 79.36,
+       "e": 79.54
+      }
+     ],
+     "t": 78.62
+    }
+   ],
+   "t1": 79.64,
+   "text": "BUT IT'S OKAY. IN THE MORNING, I GET UP, I TAKE MY PJS OFF,"
+  },
+  {
+   "t0": 79.64,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I LOOK IN THE MIRROR",
+     "words": [
+      {
+       "w": "I",
+       "t": 79.64,
+       "e": 79.68
+      },
+      {
+       "w": "LOOK",
+       "t": 79.68,
+       "e": 79.8
+      },
+      {
+       "w": "IN",
+       "t": 79.8,
+       "e": 79.94
+      },
+      {
+       "w": "THE",
+       "t": 79.94,
+       "e": 80.04
+      },
+      {
+       "w": "MIRROR",
+       "t": 80.04,
+       "e": 80.26
+      }
+     ],
+     "t": 79.64
+    },
+    {
+     "kind": "small",
+     "text": "AND I'M LIKE,",
+     "words": [
+      {
+       "w": "AND",
+       "t": 80.26,
+       "e": 80.34
+      },
+      {
+       "w": "I'M",
+       "t": 80.34,
+       "e": 80.48
+      },
+      {
+       "w": "LIKE,",
+       "t": 80.48,
+       "e": 80.64
+      }
+     ],
+     "t": 80.26
+    }
+   ],
+   "t1": 81.0,
+   "text": "I LOOK IN THE MIRROR AND I'M LIKE,"
+  },
+  {
+   "t0": 81.0,
+   "lines": [
+    {
+     "kind": "lime",
+     "text": "GRAMMY, YOU'RE HERE WITH ME.",
+     "words": [
+      {
+       "w": "GRAMMY,",
+       "t": 81.0,
+       "e": 81.42
+      },
+      {
+       "w": "YOU'RE",
+       "t": 81.74,
+       "e": 82.0
+      },
+      {
+       "w": "HERE",
+       "t": 82.0,
+       "e": 82.32
+      },
+      {
+       "w": "WITH",
+       "t": 82.32,
+       "e": 82.62
+      },
+      {
+       "w": "ME.",
+       "t": 82.62,
+       "e": 83.38
+      }
+     ],
+     "t": 81.0
+    }
+   ],
+   "t1": 84.08,
+   "text": "*GRAMMY, YOU'RE HERE WITH ME.*"
+  },
+  {
+   "t0": 85.88,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "YOU'RE NEVER",
+     "words": [
+      {
+       "w": "YOU'RE",
+       "t": 86.18,
+       "e": 86.6
+      },
+      {
+       "w": "NEVER",
+       "t": 86.6,
+       "e": 86.86
+      }
+     ],
+     "t": 86.18
+    },
+    {
+     "kind": "small",
+     "text": "GOING TO LEAVE ME.",
+     "words": [
+      {
+       "w": "GOING",
+       "t": 86.86,
+       "e": 87.06
+      },
+      {
+       "w": "TO",
+       "t": 87.06,
+       "e": 87.2
+      },
+      {
+       "w": "LEAVE",
+       "t": 87.2,
+       "e": 87.44
+      },
+      {
+       "w": "ME.",
+       "t": 87.44,
+       "e": 88.02
+      }
+     ],
+     "t": 86.86
+    }
+   ],
+   "t1": 88.72,
+   "text": "YOU'RE NEVER GOING TO LEAVE ME."
+  },
+  {
+   "t0": 88.92,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "SHE WAS FULL OF WISDOM.",
+     "words": [
+      {
+       "w": "SHE",
+       "t": 89.22,
+       "e": 89.64
+      },
+      {
+       "w": "WAS",
+       "t": 89.64,
+       "e": 89.8
+      },
+      {
+       "w": "FULL",
+       "t": 89.8,
+       "e": 89.96
+      },
+      {
+       "w": "OF",
+       "t": 89.96,
+       "e": 90.22
+      },
+      {
+       "w": "WISDOM.",
+       "t": 90.22,
+       "e": 90.72
+      }
+     ],
+     "t": 89.22
+    }
+   ],
+   "t1": 91.56,
+   "text": "SHE WAS FULL OF WISDOM."
+  },
+  {
+   "t0": 91.56,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "TOLD ME WHEN I STARTED",
+     "words": [
+      {
+       "w": "TOLD",
+       "t": 91.56,
+       "e": 91.78
+      },
+      {
+       "w": "ME",
+       "t": 91.78,
+       "e": 91.88
+      },
+      {
+       "w": "WHEN",
+       "t": 91.88,
+       "e": 91.98
+      },
+      {
+       "w": "I",
+       "t": 91.98,
+       "e": 92.08
+      },
+      {
+       "w": "STARTED",
+       "t": 92.08,
+       "e": 92.3
+      }
+     ],
+     "t": 91.56
+    },
+    {
+     "kind": "small",
+     "text": "DATING, SHE SAID,",
+     "words": [
+      {
+       "w": "DATING,",
+       "t": 92.3,
+       "e": 92.62
+      },
+      {
+       "w": "SHE",
+       "t": 92.8,
+       "e": 92.84
+      },
+      {
+       "w": "SAID,",
+       "t": 92.84,
+       "e": 93.1
+      }
+     ],
+     "t": 92.3
+    }
+   ],
+   "t1": 93.26,
+   "text": "TOLD ME WHEN I STARTED DATING, SHE SAID,"
+  },
+  {
+   "t0": 93.26,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "\"NOW, BRENDA, HONEY,",
+     "words": [
+      {
+       "w": "\"NOW,",
+       "t": 93.26,
+       "e": 93.3
+      },
+      {
+       "w": "BRENDA,",
+       "t": 93.3,
+       "e": 93.58
+      },
+      {
+       "w": "HONEY,",
+       "t": 93.58,
+       "e": 93.9
+      }
+     ],
+     "t": 93.26
+    },
+    {
+     "kind": "small",
+     "text": "REMEMBER A MAN WILL NOT BUY THE COW",
+     "words": [
+      {
+       "w": "REMEMBER",
+       "t": 94.02,
+       "e": 94.28
+      },
+      {
+       "w": "A",
+       "t": 94.28,
+       "e": 94.48
+      },
+      {
+       "w": "MAN",
+       "t": 94.48,
+       "e": 94.82
+      },
+      {
+       "w": "WILL",
+       "t": 94.82,
+       "e": 95.0
+      },
+      {
+       "w": "NOT",
+       "t": 95.0,
+       "e": 95.18
+      },
+      {
+       "w": "BUY",
+       "t": 95.18,
+       "e": 95.38
+      },
+      {
+       "w": "THE",
+       "t": 95.38,
+       "e": 95.54
+      },
+      {
+       "w": "COW",
+       "t": 95.54,
+       "e": 95.84
+      }
+     ],
+     "t": 94.02
+    },
+    {
+     "kind": "small",
+     "text": "IF HE CAN GET THE MILK FOR FREE.\"",
+     "words": [
+      {
+       "w": "IF",
+       "t": 95.84,
+       "e": 96.0
+      },
+      {
+       "w": "HE",
+       "t": 96.0,
+       "e": 96.1
+      },
+      {
+       "w": "CAN",
+       "t": 96.1,
+       "e": 96.2
+      },
+      {
+       "w": "GET",
+       "t": 96.2,
+       "e": 96.34
+      },
+      {
+       "w": "THE",
+       "t": 96.34,
+       "e": 96.46
+      },
+      {
+       "w": "MILK",
+       "t": 96.46,
+       "e": 96.64
+      },
+      {
+       "w": "FOR",
+       "t": 96.64,
+       "e": 96.8
+      },
+      {
+       "w": "FREE.\"",
+       "t": 96.8,
+       "e": 97.2
+      }
+     ],
+     "t": 95.84
+    }
+   ],
+   "t1": 97.94,
+   "text": "\"NOW, BRENDA, HONEY, REMEMBER A MAN WILL NOT BUY THE COW IF HE CAN GET THE MILK FOR FREE.\""
+  },
+  {
+   "t0": 97.94,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "SHE NEVER MENTIONED",
+     "words": [
+      {
+       "w": "SHE",
+       "t": 97.94,
+       "e": 98.02
+      },
+      {
+       "w": "NEVER",
+       "t": 98.02,
+       "e": 98.18
+      },
+      {
+       "w": "MENTIONED",
+       "t": 98.18,
+       "e": 98.44
+      }
+     ],
+     "t": 97.94
+    },
+    {
+     "kind": "small",
+     "text": "THAT THE COW MIGHT",
+     "words": [
+      {
+       "w": "THAT",
+       "t": 98.44,
+       "e": 98.62
+      },
+      {
+       "w": "THE",
+       "t": 98.62,
+       "e": 98.74
+      },
+      {
+       "w": "COW",
+       "t": 98.74,
+       "e": 98.92
+      },
+      {
+       "w": "MIGHT",
+       "t": 98.92,
+       "e": 99.16
+      }
+     ],
+     "t": 98.44
+    },
+    {
+     "kind": "punch",
+     "text": "LIKE GETTING MILKED?",
+     "words": [
+      {
+       "w": "LIKE",
+       "t": 99.16,
+       "e": 99.4
+      },
+      {
+       "w": "GETTING",
+       "t": 99.4,
+       "e": 99.66
+      },
+      {
+       "w": "MILKED?",
+       "t": 99.66,
+       "e": 100.44
+      }
+     ],
+     "t": 99.16
+    }
+   ],
+   "t1": 101.14,
+   "text": "SHE NEVER MENTIONED THAT THE COW MIGHT *LIKE GETTING MILKED?*"
+  },
+  {
+   "t0": 103.06,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "MOO!",
+     "words": [
+      {
+       "w": "MOO!",
+       "t": 103.36,
+       "e": 103.8
+      }
+     ],
+     "t": 103.36
+    }
+   ],
+   "t1": 104.5,
+   "text": "MOO!"
+  },
+  {
+   "t0": 106.14,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "MOO!",
+     "words": [
+      {
+       "w": "MOO!",
+       "t": 106.44,
+       "e": 106.88
+      }
+     ],
+     "t": 106.44
+    }
+   ],
+   "t1": 106.88,
+   "text": "MOO!"
+  },
+  {
+   "t0": 106.88,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "DEPENDS ON WHO'S",
+     "words": [
+      {
+       "w": "DEPENDS",
+       "t": 106.88,
+       "e": 107.24
+      },
+      {
+       "w": "ON",
+       "t": 107.24,
+       "e": 107.4
+      },
+      {
+       "w": "WHO'S",
+       "t": 107.4,
+       "e": 107.62
+      }
+     ],
+     "t": 106.88
+    },
+    {
+     "kind": "small",
+     "text": "MILKING THE COW.",
+     "words": [
+      {
+       "w": "MILKING",
+       "t": 107.62,
+       "e": 107.84
+      },
+      {
+       "w": "THE",
+       "t": 107.84,
+       "e": 107.98
+      },
+      {
+       "w": "COW.",
+       "t": 107.98,
+       "e": 108.26
+      }
+     ],
+     "t": 107.62
+    }
+   ],
+   "t1": 108.44,
+   "text": "DEPENDS ON WHO'S MILKING THE COW."
+  },
+  {
+   "t0": 108.44,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I MEAN, THERE IS",
+     "words": [
+      {
+       "w": "I",
+       "t": 108.44,
+       "e": 108.44
+      },
+      {
+       "w": "MEAN,",
+       "t": 108.44,
+       "e": 108.56
+      },
+      {
+       "w": "THERE",
+       "t": 108.6,
+       "e": 108.66
+      },
+      {
+       "w": "IS",
+       "t": 108.66,
+       "e": 108.8
+      }
+     ],
+     "t": 108.44
+    },
+    {
+     "kind": "lime",
+     "text": "SOME TECHNIQUE TO IT.",
+     "words": [
+      {
+       "w": "SOME",
+       "t": 108.8,
+       "e": 108.98
+      },
+      {
+       "w": "TECHNIQUE",
+       "t": 108.98,
+       "e": 109.38
+      },
+      {
+       "w": "TO",
+       "t": 109.38,
+       "e": 109.78
+      },
+      {
+       "w": "IT.",
+       "t": 109.78,
+       "e": 110.02
+      }
+     ],
+     "t": 108.8
+    }
+   ],
+   "t1": 110.2,
+   "text": "I MEAN, THERE IS *SOME TECHNIQUE TO IT.*"
+  },
+  {
+   "t0": 110.2,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "YOU KNOW WHAT I'M SAYING?",
+     "words": [
+      {
+       "w": "YOU",
+       "t": 110.2,
+       "e": 110.2
+      },
+      {
+       "w": "KNOW",
+       "t": 110.2,
+       "e": 110.36
+      },
+      {
+       "w": "WHAT",
+       "t": 110.36,
+       "e": 110.48
+      },
+      {
+       "w": "I'M",
+       "t": 110.48,
+       "e": 110.62
+      },
+      {
+       "w": "SAYING?",
+       "t": 110.62,
+       "e": 110.96
+      }
+     ],
+     "t": 110.2
+    }
+   ],
+   "t1": 111.66,
+   "text": "YOU KNOW WHAT I'M SAYING?"
+  }
+ ]
+}

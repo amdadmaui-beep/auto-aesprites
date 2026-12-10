@@ -18,14 +18,15 @@ import {
 import { loadFont as loadBebas } from "@remotion/google-fonts/BebasNeue";
 import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
 import { AGE_TAG, BEATS, CAPTIONS, Cap } from "./jackie/captions";
+import { fitSize } from "./jackie/bebasWidths";
 
 const { fontFamily: BEBAS } = loadBebas();
 const { fontFamily: INTER } = loadInter("normal", { weights: ["600", "800"], subsets: ["latin"] });
 
 const FPS = 24000 / 1001;
 const DURATION = 2118; // 88.34 s
-const LIME = "#C8F82C";
-const SHADOW = "0 3px 6px rgba(0,0,0,0.45), 0 6px 22px rgba(0,0,0,0.55)";
+export const LIME = "#C8F82C";
+export const SHADOW = "0 3px 6px rgba(0,0,0,0.45), 0 6px 22px rgba(0,0,0,0.55)";
 const CAP_TOP = 1180; // caption block grows down from here (62-70 % of frame height)
 const f = (s: number) => Math.round(s * FPS);
 
@@ -41,7 +42,7 @@ const useEnter = (from: number, to: number) => {
 };
 
 // Hand-drawn box that "boils" (redraws with new wobble every 3 frames) and draws on.
-const DrawnBox: React.FC<{ start: number; seed: string }> = ({ start, seed }) => {
+export const DrawnBox: React.FC<{ start: number; seed: string }> = ({ start, seed }) => {
   const frame = useCurrentFrame();
   const step = Math.floor(frame / 3);
   const j = (k: number) => (random(`${seed}-${step}-${k}`) - 0.5) * 3;
@@ -56,10 +57,10 @@ const DrawnBox: React.FC<{ start: number; seed: string }> = ({ start, seed }) =>
 
 // Instagram revision (Jackie's request): visual-only censoring in captions; the audio is untouched.
 // Applied after *accent* parsing so the asterisks don't clash with the markup.
-const censor = (s: string) => s.replace(/KILL/g, "K*LL").replace(/\bDIE\b/g, "D*E").replace(/DYING/g, "DY*NG");
+export const censor = (s: string) => s.replace(/KILL/g, "K*LL").replace(/\bDIE\b/g, "D*E").replace(/DYING/g, "DY*NG");
 
 // Dashed lime ring with a small marker around a big word; turns slowly unless `still`.
-const Ring: React.FC<{ start: number; size: number; still?: boolean }> = ({ start, size, still }) => {
+export const Ring: React.FC<{ start: number; size: number; still?: boolean }> = ({ start, size, still }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const s = spring({ frame: frame - start, fps, config: { damping: 14, stiffness: 160 } });
@@ -99,7 +100,7 @@ const renderInline = (text: string, cap: Cap, key: string, base: string, rev: bo
   return out;
 };
 
-const Caption: React.FC<{ cap: Cap; idx: number; rev: boolean }> = ({ cap, idx, rev }) => {
+export const Caption: React.FC<{ cap: Cap; idx: number; rev: boolean }> = ({ cap, idx, rev }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const from = f(cap.t0);
@@ -113,14 +114,18 @@ const Caption: React.FC<{ cap: Cap; idx: number; rev: boolean }> = ({ cap, idx, 
         const isBig = line.startsWith("!");
         // Bebas glyphs are about 0.42 em wide: keep big lines inside ~860 px, clear of the years meter.
         const bigSize = Math.min(188, Math.floor(860 / (0.42 * (line.length - 1))));
+        // Every line is fitted inside the frame (980 px) with the real Bebas widths, so a long line
+        // shrinks instead of running off screen.
+        const plain = (isBig ? line.slice(1) : line).replace(/\*/g, "");
+        const lineSize = fitSize(plain, isBig ? bigSize : 88, 980 - (cap.box && plain.includes(cap.box) ? 20 : 0), isBig ? 2 : 1);
         return (
           <div
             key={li}
             style={{
               position: "relative",
               fontFamily: BEBAS,
-              fontSize: isBig ? bigSize : 88,
-              lineHeight: isBig ? `${Math.round(bigSize * 0.94)}px` : "90px",
+              fontSize: lineSize,
+              lineHeight: isBig ? `${Math.round(lineSize * 0.94)}px` : `${Math.round(lineSize * 1.02)}px`,
               color: isBig ? LIME : "#fff",
               letterSpacing: isBig ? 2 : 1,
               textShadow: SHADOW,

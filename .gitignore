@@ -14,3 +14,20 @@ _deps
 src/
 build/
 *.txt
+# graphify project map (rebuild with: graphify update .)
+graphify-out/
+
+# Client footage and renders: too big for GitHub, moved by folder copy instead
+video/public/amish/
+video/public/ave/
+video/public/battles/
+video/public/brenda/
+video/public/davidsyn/
+video/public/debi/
+video/public/durag/
+video/public/evan/
+video/public/fatcow/
+video/public/patricia/
+video/public/reddoor/
+video/public/wys/
+wys_public/

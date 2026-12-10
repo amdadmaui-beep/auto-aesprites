@@ -3,7 +3,8 @@
 # at most 6 words, breaks at sentence ends and pauses, fillers ("uh", "um") dropped.
 # A run of spelled letters (R -U -M ...) becomes a "spell": the caption holds the lead-in
 # words and each letter gets the time it is spoken, for the tile animation.
-# Usage: python -I make_captions.py <words.json> <out.json> [--emph SECONDS=PHRASE ...]
+# Usage: python -I make_captions.py <words.json> <out.json> [--emph SECONDS=PHRASE ...] [--keep-case]
+#   --keep-case: sentence-case captions (as transcribed) instead of ALL CAPS.
 import json, re, sys
 
 src, out = sys.argv[1], sys.argv[2]
@@ -14,7 +15,7 @@ for k, a in enumerate(args):
         spell_words.append(args[k + 1].upper())
     elif "=" in a and a[0].isdigit():
         t, phrase = a.split("=", 1)
-        emph.append((float(t), phrase.upper()))
+        emph.append((float(t), phrase if "--keep-case" in sys.argv else phrase.upper()))
 
 MAX_WORDS = 6
 HOLD = 0.15       # caption stays this long after its last word ends
@@ -90,7 +91,8 @@ for p in pieces:
 
 caps = []
 for g in groups:
-    text = " ".join(x["w"] for x in g if x["w"]).upper().strip()
+    text = " ".join(x["w"] for x in g if x["w"]).strip()
+    text = text if "--keep-case" in sys.argv else text.upper()
     caps.append({"t0": round(max(0, g[0]["s"] - 0.05), 2), "end": g[-1]["e"], "text": text})
 for k, c in enumerate(caps):
     nxt = caps[k + 1]["t0"] if k + 1 < len(caps) else None

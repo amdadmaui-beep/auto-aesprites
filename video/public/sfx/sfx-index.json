@@ -203,5 +203,134 @@
       "file": "sfx/typography-sfx/05-opacity-flicker.wav",
       "seconds": 0.95
     }
+  ],
+  "cine-sfx": [
+    {
+      "name": "cyber-shift",
+      "file": "sfx/cine-sfx/01-cyber-shift.wav",
+      "seconds": 1.37
+    },
+    {
+      "name": "cine-strike",
+      "file": "sfx/cine-sfx/02-cine-strike.wav",
+      "seconds": 1.23
+    },
+    {
+      "name": "distorting-glitch",
+      "file": "sfx/cine-sfx/03-distorting-glitch.wav",
+      "seconds": 1.58
+    },
+    {
+      "name": "basscrack",
+      "file": "sfx/cine-sfx/04-basscrack.wav",
+      "seconds": 1.2
+    },
+    {
+      "name": "ripple-texture",
+      "file": "sfx/cine-sfx/05-ripple-texture.wav",
+      "seconds": 1.05
+    },
+    {
+      "name": "ripple-texture-2",
+      "file": "sfx/cine-sfx/06-ripple-texture-2.wav",
+      "seconds": 1.35
+    },
+    {
+      "name": "alienated-warps",
+      "file": "sfx/cine-sfx/07-alienated-warps.wav",
+      "seconds": 1.7
+    }
+  ],
+  "ui-saas-sfx-2": [
+    {
+      "name": "ui-01",
+      "file": "sfx/ui-saas-sfx-2/01-ui-01.wav",
+      "seconds": 2.18
+    },
+    {
+      "name": "ui-02",
+      "file": "sfx/ui-saas-sfx-2/02-ui-02.wav",
+      "seconds": 0.88
+    },
+    {
+      "name": "ui-03",
+      "file": "sfx/ui-saas-sfx-2/03-ui-03.wav",
+      "seconds": 0.48
+    },
+    {
+      "name": "ui-04",
+      "file": "sfx/ui-saas-sfx-2/04-ui-04.wav",
+      "seconds": 0.79
+    },
+    {
+      "name": "ui-05",
+      "file": "sfx/ui-saas-sfx-2/05-ui-05.wav",
+      "seconds": 0.26
+    },
+    {
+      "name": "ui-06",
+      "file": "sfx/ui-saas-sfx-2/06-ui-06.wav",
+      "seconds": 1.79
+    }
+  ],
+  "motion-sfx": [
+    {
+      "name": "motion-01",
+      "file": "sfx/motion-sfx/01-motion-01.wav",
+      "seconds": 0.27,
+      "note": "rough: the source reel plays these back to back, so this one runs into the next sound"
+    },
+    {
+      "name": "motion-02",
+      "file": "sfx/motion-sfx/02-motion-02.wav",
+      "seconds": 0.42,
+      "note": "rough: the source reel plays these back to back, so this one runs into the next sound"
+    },
+    {
+      "name": "motion-03",
+      "file": "sfx/motion-sfx/03-motion-03.wav",
+      "seconds": 0.27,
+      "note": "rough: the source reel plays these back to back, so this one runs into the next sound"
+    },
+    {
+      "name": "motion-04",
+      "file": "sfx/motion-sfx/04-motion-04.wav",
+      "seconds": 0.22,
+      "note": "rough: the source reel plays these back to back, so this one runs into the next sound"
+    },
+    {
+      "name": "motion-05",
+      "file": "sfx/motion-sfx/05-motion-05.wav",
+      "seconds": 0.59
+    },
+    {
+      "name": "motion-06",
+      "file": "sfx/motion-sfx/06-motion-06.wav",
+      "seconds": 0.7,
+      "note": "rough: the source reel plays these back to back, so this one runs into the next sound"
+    },
+    {
+      "name": "motion-07",
+      "file": "sfx/motion-sfx/07-motion-07.wav",
+      "seconds": 0.3,
+      "note": "rough: the source reel plays these back to back, so this one runs into the next sound"
+    },
+    {
+      "name": "motion-08",
+      "file": "sfx/motion-sfx/08-motion-08.wav",
+      "seconds": 0.33
+    },
+    {
+      "name": "motion-09",
+      "file": "sfx/motion-sfx/09-motion-09.wav",
+      "seconds": 0.47,
+      "note": "rough: the source reel plays these back to back, so this one runs into the next sound"
+    },
+    {
+      "name": "motion-10",
+      "file": "sfx/motion-sfx/10-motion-10.wav",
+      "seconds": 0.43,
+      "note": "rough: the source reel plays these back to back, so this one runs into the next sound"
+    }
   ]
 }

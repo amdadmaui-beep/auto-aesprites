@@ -1,0 +1,677 @@
+{
+ "captions": [
+  {
+   "t0": 0.0,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I WILL SAY,",
+     "words": [
+      {
+       "w": "I",
+       "t": 0.2,
+       "e": 0.35
+      },
+      {
+       "w": "WILL",
+       "t": 0.22,
+       "e": 0.48
+      },
+      {
+       "w": "SAY,",
+       "t": 0.48,
+       "e": 0.8
+      }
+     ],
+     "t": 0.2
+    },
+    {
+     "kind": "small",
+     "text": "DATING GAY MEN REALLY MADE ME",
+     "words": [
+      {
+       "w": "DATING",
+       "t": 0.8,
+       "e": 1.24
+      },
+      {
+       "w": "GAY",
+       "t": 1.24,
+       "e": 1.62
+      },
+      {
+       "w": "MEN",
+       "t": 1.62,
+       "e": 1.92
+      },
+      {
+       "w": "REALLY",
+       "t": 1.92,
+       "e": 2.98
+      },
+      {
+       "w": "MADE",
+       "t": 2.98,
+       "e": 3.4
+      },
+      {
+       "w": "ME",
+       "t": 3.4,
+       "e": 3.62
+      }
+     ],
+     "t": 0.8
+    },
+    {
+     "kind": "lime",
+     "text": "APPRECIATE SEXUAL HARASSMENT.",
+     "words": [
+      {
+       "w": "APPRECIATE",
+       "t": 3.62,
+       "e": 4.1
+      },
+      {
+       "w": "SEXUAL",
+       "t": 4.1,
+       "e": 4.56
+      },
+      {
+       "w": "HARASSMENT.",
+       "t": 4.56,
+       "e": 5.24
+      }
+     ],
+     "t": 3.62
+    }
+   ],
+   "t1": 5.94,
+   "text": "I WILL SAY, DATING GAY MEN REALLY MADE ME *APPRECIATE SEXUAL HARASSMENT.*"
+  },
+  {
+   "t0": 6.66,
+   "lines": [
+    {
+     "kind": "lime",
+     "text": "YOU DON'T MISS IT",
+     "words": [
+      {
+       "w": "YOU",
+       "t": 6.66,
+       "e": 7.3
+      },
+      {
+       "w": "DON'T",
+       "t": 7.3,
+       "e": 7.5
+      },
+      {
+       "w": "MISS",
+       "t": 7.5,
+       "e": 7.66
+      },
+      {
+       "w": "IT",
+       "t": 7.66,
+       "e": 7.86
+      }
+     ],
+     "t": 6.66
+    },
+    {
+     "kind": "punch",
+     "text": "TILL IT'S GONE.",
+     "words": [
+      {
+       "w": "TILL",
+       "t": 7.86,
+       "e": 8.02
+      },
+      {
+       "w": "IT'S",
+       "t": 8.02,
+       "e": 8.24
+      },
+      {
+       "w": "GONE.",
+       "t": 8.24,
+       "e": 8.54
+      }
+     ],
+     "t": 7.86
+    }
+   ],
+   "t1": 9.24,
+   "text": "*YOU DON'T MISS IT* *TILL IT'S GONE.*"
+  },
+  {
+   "t0": 10.42,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I'M WALKING DOWN THE STREET.",
+     "words": [
+      {
+       "w": "I'M",
+       "t": 10.42,
+       "e": 11.06
+      },
+      {
+       "w": "WALKING",
+       "t": 11.06,
+       "e": 11.26
+      },
+      {
+       "w": "DOWN",
+       "t": 11.26,
+       "e": 11.54
+      },
+      {
+       "w": "THE",
+       "t": 11.54,
+       "e": 11.54
+      },
+      {
+       "w": "STREET.",
+       "t": 11.54,
+       "e": 11.9
+      }
+     ],
+     "t": 10.42
+    }
+   ],
+   "t1": 12.07,
+   "text": "I'M WALKING DOWN THE STREET."
+  },
+  {
+   "t0": 12.07,
+   "lines": [
+    {
+     "kind": "punch",
+     "text": "DAMN, SLUT! YOU GOT THEM FAT TITTIES!",
+     "words": [
+      {
+       "w": "DAMN,",
+       "t": 12.07,
+       "e": 12.47
+      },
+      {
+       "w": "SLUT!",
+       "t": 12.67,
+       "e": 13.02
+      },
+      {
+       "w": "YOU",
+       "t": 13.37,
+       "e": 13.47
+      },
+      {
+       "w": "GOT",
+       "t": 13.52,
+       "e": 13.69
+      },
+      {
+       "w": "THEM",
+       "t": 13.72,
+       "e": 13.87
+      },
+      {
+       "w": "FAT",
+       "t": 14.02,
+       "e": 14.27
+      },
+      {
+       "w": "TITTIES!",
+       "t": 14.42,
+       "e": 15.17
+      }
+     ],
+     "t": 12.07
+    }
+   ],
+   "t1": 16.06,
+   "text": "*DAMN, SLUT! YOU GOT THEM FAT TITTIES!*"
+  },
+  {
+   "t0": 16.06,
+   "lines": [
+    {
+     "kind": "lime",
+     "text": "THANK YOU!",
+     "words": [
+      {
+       "w": "THANK",
+       "t": 16.06,
+       "e": 16.49
+      },
+      {
+       "w": "YOU!",
+       "t": 16.72,
+       "e": 17.19
+      }
+     ],
+     "t": 16.06
+    }
+   ],
+   "t1": 17.66,
+   "text": "*THANK YOU!*"
+  },
+  {
+   "t0": 17.66,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "IF SOMEONE CATCALLED YOU,",
+     "words": [
+      {
+       "w": "IF",
+       "t": 17.66,
+       "e": 17.9
+      },
+      {
+       "w": "SOMEONE",
+       "t": 17.9,
+       "e": 18.34
+      },
+      {
+       "w": "CATCALLED",
+       "t": 18.34,
+       "e": 19.0
+      },
+      {
+       "w": "YOU,",
+       "t": 19.1,
+       "e": 19.4
+      }
+     ],
+     "t": 17.66
+    },
+    {
+     "kind": "small",
+     "text": "WHAT WOULD YOU WANT THEM TO SAY?",
+     "words": [
+      {
+       "w": "WHAT",
+       "t": 19.42,
+       "e": 20.22
+      },
+      {
+       "w": "WOULD",
+       "t": 20.22,
+       "e": 20.38
+      },
+      {
+       "w": "YOU",
+       "t": 20.38,
+       "e": 20.54
+      },
+      {
+       "w": "WANT",
+       "t": 20.54,
+       "e": 20.78
+      },
+      {
+       "w": "THEM",
+       "t": 20.78,
+       "e": 20.96
+      },
+      {
+       "w": "TO",
+       "t": 20.96,
+       "e": 21.14
+      },
+      {
+       "w": "SAY?",
+       "t": 21.14,
+       "e": 21.44
+      }
+     ],
+     "t": 19.42
+    }
+   ],
+   "t1": 22.14,
+   "text": "IF SOMEONE CATCALLED YOU, WHAT WOULD YOU WANT THEM TO SAY?"
+  },
+  {
+   "t0": 25.38,
+   "lines": [
+    {
+     "kind": "dim",
+     "text": "THAT I LOOK NICE.",
+     "words": [
+      {
+       "w": "THAT",
+       "t": 25.38,
+       "e": 25.78
+      },
+      {
+       "w": "I",
+       "t": 25.78,
+       "e": 26.0
+      },
+      {
+       "w": "LOOK",
+       "t": 26.0,
+       "e": 26.2
+      },
+      {
+       "w": "NICE.",
+       "t": 26.2,
+       "e": 26.66
+      }
+     ],
+     "t": 25.38
+    },
+    {
+     "kind": "dim",
+     "text": "AWW!",
+     "words": [
+      {
+       "w": "AWW!",
+       "t": 27.44,
+       "e": 28.42
+      }
+     ],
+     "t": 27.44
+    }
+   ],
+   "t1": 29.12,
+   "text": "*THAT I LOOK NICE.* *AWW!*"
+  },
+  {
+   "t0": 31.24,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "DO YOU WANT TO KNOW",
+     "words": [
+      {
+       "w": "DO",
+       "t": 31.24,
+       "e": 31.7
+      },
+      {
+       "w": "YOU",
+       "t": 31.82,
+       "e": 31.98
+      },
+      {
+       "w": "WANT",
+       "t": 31.98,
+       "e": 32.14
+      },
+      {
+       "w": "TO",
+       "t": 32.14,
+       "e": 32.2
+      },
+      {
+       "w": "KNOW",
+       "t": 32.2,
+       "e": 32.34
+      }
+     ],
+     "t": 31.24
+    },
+    {
+     "kind": "small",
+     "text": "WHAT I WANT THEM TO SAY?",
+     "words": [
+      {
+       "w": "WHAT",
+       "t": 32.34,
+       "e": 32.48
+      },
+      {
+       "w": "I",
+       "t": 32.48,
+       "e": 32.6
+      },
+      {
+       "w": "WANT",
+       "t": 32.6,
+       "e": 32.84
+      },
+      {
+       "w": "THEM",
+       "t": 32.84,
+       "e": 33.0
+      },
+      {
+       "w": "TO",
+       "t": 33.0,
+       "e": 33.12
+      },
+      {
+       "w": "SAY?",
+       "t": 33.12,
+       "e": 33.36
+      }
+     ],
+     "t": 32.34
+    }
+   ],
+   "t1": 34.06,
+   "text": "DO YOU WANT TO KNOW WHAT I WANT THEM TO SAY?"
+  },
+  {
+   "t0": 36.9,
+   "lines": [
+    {
+     "kind": "punch",
+     "text": "HELLO, STRUMPET!",
+     "words": [
+      {
+       "w": "HELLO,",
+       "t": 36.9,
+       "e": 38.1
+      },
+      {
+       "w": "STRUMPET!",
+       "t": 38.1,
+       "e": 38.66
+      }
+     ],
+     "t": 36.9
+    }
+   ],
+   "t1": 39.36,
+   "text": "*HELLO, STRUMPET!*"
+  },
+  {
+   "t0": 40.9,
+   "lines": [
+    {
+     "kind": "punch",
+     "text": "IF I WAS YOUR GENT, I WOULD NEVER COMBINE YOUR BIRTHDAY AND CHRISTMAS PRESENT.",
+     "words": [
+      {
+       "w": "IF",
+       "t": 40.9,
+       "e": 41.46
+      },
+      {
+       "w": "I",
+       "t": 41.46,
+       "e": 42.02
+      },
+      {
+       "w": "WAS",
+       "t": 42.02,
+       "e": 42.24
+      },
+      {
+       "w": "YOUR",
+       "t": 42.24,
+       "e": 42.42
+      },
+      {
+       "w": "GENT,",
+       "t": 42.42,
+       "e": 42.8
+      },
+      {
+       "w": "I",
+       "t": 42.98,
+       "e": 43.56
+      },
+      {
+       "w": "WOULD",
+       "t": 43.56,
+       "e": 43.8
+      },
+      {
+       "w": "NEVER",
+       "t": 43.8,
+       "e": 44.08
+      },
+      {
+       "w": "COMBINE",
+       "t": 44.08,
+       "e": 44.56
+      },
+      {
+       "w": "YOUR",
+       "t": 44.56,
+       "e": 44.86
+      },
+      {
+       "w": "BIRTHDAY",
+       "t": 44.86,
+       "e": 45.28
+      },
+      {
+       "w": "AND",
+       "t": 45.28,
+       "e": 45.58
+      },
+      {
+       "w": "CHRISTMAS",
+       "t": 45.58,
+       "e": 45.86
+      },
+      {
+       "w": "PRESENT.",
+       "t": 45.86,
+       "e": 46.48
+      }
+     ],
+     "t": 40.9
+    }
+   ],
+   "t1": 47.18,
+   "text": "*IF I WAS YOUR GENT, I WOULD NEVER COMBINE YOUR BIRTHDAY AND CHRISTMAS PRESENT.*"
+  },
+  {
+   "t0": 48.72,
+   "lines": [
+    {
+     "kind": "punch",
+     "text": "THAT'S JUST LAZY.",
+     "words": [
+      {
+       "w": "THAT'S",
+       "t": 48.72,
+       "e": 49.28
+      },
+      {
+       "w": "JUST",
+       "t": 49.28,
+       "e": 49.42
+      },
+      {
+       "w": "LAZY.",
+       "t": 49.42,
+       "e": 49.86
+      }
+     ],
+     "t": 48.72
+    }
+   ],
+   "t1": 50.8,
+   "text": "*THAT'S JUST LAZY.*"
+  },
+  {
+   "t0": 50.8,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND ALSO,",
+     "words": [
+      {
+       "w": "AND",
+       "t": 50.8,
+       "e": 51.36
+      },
+      {
+       "w": "ALSO,",
+       "t": 51.36,
+       "e": 51.82
+      }
+     ],
+     "t": 50.8
+    },
+    {
+     "kind": "lime",
+     "text": "YOU'VE GOT THEM",
+     "words": [
+      {
+       "w": "YOU'VE",
+       "t": 52.62,
+       "e": 53.18
+      },
+      {
+       "w": "GOT",
+       "t": 53.18,
+       "e": 53.34
+      },
+      {
+       "w": "THEM",
+       "t": 53.34,
+       "e": 53.56
+      }
+     ],
+     "t": 52.62
+    },
+    {
+     "kind": "punch",
+     "text": "FAT TITTIES!",
+     "words": [
+      {
+       "w": "FAT",
+       "t": 53.56,
+       "e": 53.84
+      },
+      {
+       "w": "TITTIES!",
+       "t": 53.84,
+       "e": 54.44
+      }
+     ],
+     "t": 53.56
+    }
+   ],
+   "t1": 54.64,
+   "text": "AND ALSO, *YOU'VE GOT THEM* *FAT TITTIES!*"
+  },
+  {
+   "t0": 54.64,
+   "lines": [
+    {
+     "kind": "dim",
+     "text": "RIGHT.",
+     "words": [
+      {
+       "w": "RIGHT.",
+       "t": 54.64,
+       "e": 55.1
+      }
+     ],
+     "t": 54.64
+    }
+   ],
+   "t1": 55.8,
+   "text": "*RIGHT.*"
+  }
+ ]
+}

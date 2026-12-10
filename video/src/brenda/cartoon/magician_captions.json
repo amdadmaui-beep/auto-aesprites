@@ -1,0 +1,1240 @@
+{
+ "captions": [
+  {
+   "t0": 0.0,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "BUT, UH, YEAH, I, UM,",
+     "words": [
+      {
+       "w": "BUT,",
+       "t": 0.0,
+       "e": 0.26
+      },
+      {
+       "w": "UH,",
+       "t": 0.4,
+       "e": 0.54
+      },
+      {
+       "w": "YEAH,",
+       "t": 0.84,
+       "e": 1.46
+      },
+      {
+       "w": "I,",
+       "t": 1.58,
+       "e": 1.78
+      },
+      {
+       "w": "UM,",
+       "t": 1.86,
+       "e": 2.22
+      }
+     ],
+     "t": 0.0
+    },
+    {
+     "kind": "small",
+     "text": "I DATED A",
+     "words": [
+      {
+       "w": "I",
+       "t": 2.24,
+       "e": 2.74
+      },
+      {
+       "w": "DATED",
+       "t": 2.74,
+       "e": 2.92
+      },
+      {
+       "w": "A",
+       "t": 2.92,
+       "e": 3.1
+      }
+     ],
+     "t": 2.24
+    },
+    {
+     "kind": "big",
+     "text": "MAGICIAN FOR A WHILE.",
+     "words": [
+      {
+       "w": "MAGICIAN",
+       "t": 3.1,
+       "e": 3.42
+      },
+      {
+       "w": "FOR",
+       "t": 3.42,
+       "e": 3.92
+      },
+      {
+       "w": "A",
+       "t": 3.92,
+       "e": 4.02
+      },
+      {
+       "w": "WHILE.",
+       "t": 4.02,
+       "e": 4.34
+      }
+     ],
+     "t": 3.1
+    }
+   ],
+   "t1": 4.62,
+   "text": "BUT, UH, YEAH, I, UM, I DATED A *MAGICIAN FOR A WHILE.*"
+  },
+  {
+   "t0": 4.62,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "THAT WAS WEIRD.",
+     "words": [
+      {
+       "w": "THAT",
+       "t": 4.62,
+       "e": 5.06
+      },
+      {
+       "w": "WAS",
+       "t": 5.06,
+       "e": 5.24
+      },
+      {
+       "w": "WEIRD.",
+       "t": 5.24,
+       "e": 5.56
+      }
+     ],
+     "t": 4.62
+    }
+   ],
+   "t1": 5.82,
+   "text": "THAT WAS WEIRD."
+  },
+  {
+   "t0": 5.82,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "UM, AND HE HAD NEVER BEEN",
+     "words": [
+      {
+       "w": "UM,",
+       "t": 5.82,
+       "e": 6.26
+      },
+      {
+       "w": "AND",
+       "t": 6.34,
+       "e": 6.58
+      },
+      {
+       "w": "HE",
+       "t": 6.58,
+       "e": 6.76
+      },
+      {
+       "w": "HAD",
+       "t": 6.76,
+       "e": 6.8
+      },
+      {
+       "w": "NEVER",
+       "t": 6.8,
+       "e": 6.96
+      },
+      {
+       "w": "BEEN",
+       "t": 6.96,
+       "e": 7.1
+      }
+     ],
+     "t": 5.82
+    },
+    {
+     "kind": "small",
+     "text": "ANYTHING BUT A MAGICIAN.",
+     "words": [
+      {
+       "w": "ANYTHING",
+       "t": 7.1,
+       "e": 7.38
+      },
+      {
+       "w": "BUT",
+       "t": 7.38,
+       "e": 7.86
+      },
+      {
+       "w": "A",
+       "t": 7.86,
+       "e": 8.1
+      },
+      {
+       "w": "MAGICIAN.",
+       "t": 8.1,
+       "e": 8.4
+      }
+     ],
+     "t": 7.1
+    }
+   ],
+   "t1": 8.64,
+   "text": "UM, AND HE HAD NEVER BEEN ANYTHING BUT A MAGICIAN."
+  },
+  {
+   "t0": 8.64,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND HE'S VERY TALENTED,",
+     "words": [
+      {
+       "w": "AND",
+       "t": 8.64,
+       "e": 9.04
+      },
+      {
+       "w": "HE'S",
+       "t": 9.04,
+       "e": 9.18
+      },
+      {
+       "w": "VERY",
+       "t": 9.18,
+       "e": 9.3
+      },
+      {
+       "w": "TALENTED,",
+       "t": 9.3,
+       "e": 9.74
+      }
+     ],
+     "t": 8.64
+    },
+    {
+     "kind": "small",
+     "text": "WELL-RESPECTED BY HIS",
+     "words": [
+      {
+       "w": "WELL-RESPECTED",
+       "t": 9.74,
+       "e": 10.4
+      },
+      {
+       "w": "BY",
+       "t": 10.4,
+       "e": 10.62
+      },
+      {
+       "w": "HIS",
+       "t": 10.62,
+       "e": 10.74
+      }
+     ],
+     "t": 9.74
+    },
+    {
+     "kind": "small",
+     "text": "FRIENDS AND STUFF.",
+     "words": [
+      {
+       "w": "FRIENDS",
+       "t": 10.74,
+       "e": 11.02
+      },
+      {
+       "w": "AND",
+       "t": 11.02,
+       "e": 11.14
+      },
+      {
+       "w": "STUFF.",
+       "t": 11.14,
+       "e": 11.3
+      }
+     ],
+     "t": 10.74
+    }
+   ],
+   "t1": 11.44,
+   "text": "AND HE'S VERY TALENTED, WELL-RESPECTED BY HIS FRIENDS AND STUFF."
+  },
+  {
+   "t0": 11.44,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "BUT, YOU KNOW, HE HAS THAT",
+     "words": [
+      {
+       "w": "BUT,",
+       "t": 11.44,
+       "e": 11.88
+      },
+      {
+       "w": "YOU",
+       "t": 11.92,
+       "e": 12.02
+      },
+      {
+       "w": "KNOW,",
+       "t": 12.02,
+       "e": 12.06
+      },
+      {
+       "w": "HE",
+       "t": 12.06,
+       "e": 12.14
+      },
+      {
+       "w": "HAS",
+       "t": 12.14,
+       "e": 12.32
+      },
+      {
+       "w": "THAT",
+       "t": 12.32,
+       "e": 12.52
+      }
+     ],
+     "t": 11.44
+    },
+    {
+     "kind": "lime",
+     "text": "STARVING ARTIST LIFESTYLE.",
+     "words": [
+      {
+       "w": "STARVING",
+       "t": 12.52,
+       "e": 13.36
+      },
+      {
+       "w": "ARTIST",
+       "t": 13.36,
+       "e": 13.92
+      },
+      {
+       "w": "LIFESTYLE.",
+       "t": 13.92,
+       "e": 14.32
+      }
+     ],
+     "t": 12.52
+    }
+   ],
+   "t1": 15.02,
+   "text": "BUT, YOU KNOW, HE HAS THAT *STARVING ARTIST LIFESTYLE.*"
+  },
+  {
+   "t0": 15.1,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND, UH, A LOT OF TIMES",
+     "words": [
+      {
+       "w": "AND,",
+       "t": 15.4,
+       "e": 15.84
+      },
+      {
+       "w": "UH,",
+       "t": 15.98,
+       "e": 16.22
+      },
+      {
+       "w": "A",
+       "t": 16.48,
+       "e": 16.88
+      },
+      {
+       "w": "LOT",
+       "t": 16.88,
+       "e": 17.02
+      },
+      {
+       "w": "OF",
+       "t": 17.02,
+       "e": 17.08
+      },
+      {
+       "w": "TIMES",
+       "t": 17.08,
+       "e": 17.3
+      }
+     ],
+     "t": 15.4
+    },
+    {
+     "kind": "small",
+     "text": "WE WOULD GO TO DINNER,",
+     "words": [
+      {
+       "w": "WE",
+       "t": 17.3,
+       "e": 17.44
+      },
+      {
+       "w": "WOULD",
+       "t": 17.44,
+       "e": 17.52
+      },
+      {
+       "w": "GO",
+       "t": 17.52,
+       "e": 17.68
+      },
+      {
+       "w": "TO",
+       "t": 17.68,
+       "e": 17.74
+      },
+      {
+       "w": "DINNER,",
+       "t": 17.74,
+       "e": 18.06
+      }
+     ],
+     "t": 17.3
+    }
+   ],
+   "t1": 18.16,
+   "text": "AND, UH, A LOT OF TIMES WE WOULD GO TO DINNER,"
+  },
+  {
+   "t0": 18.16,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND IN A VOICE I THOUGHT",
+     "words": [
+      {
+       "w": "AND",
+       "t": 18.16,
+       "e": 18.66
+      },
+      {
+       "w": "IN",
+       "t": 18.66,
+       "e": 19.04
+      },
+      {
+       "w": "A",
+       "t": 19.04,
+       "e": 19.14
+      },
+      {
+       "w": "VOICE",
+       "t": 19.14,
+       "e": 19.4
+      },
+      {
+       "w": "I",
+       "t": 19.4,
+       "e": 19.58
+      },
+      {
+       "w": "THOUGHT",
+       "t": 19.58,
+       "e": 19.74
+      }
+     ],
+     "t": 18.16
+    },
+    {
+     "kind": "small",
+     "text": "WAS ENTIRELY TOO LOUD,",
+     "words": [
+      {
+       "w": "WAS",
+       "t": 19.74,
+       "e": 19.9
+      },
+      {
+       "w": "ENTIRELY",
+       "t": 19.9,
+       "e": 20.3
+      },
+      {
+       "w": "TOO",
+       "t": 20.3,
+       "e": 20.66
+      },
+      {
+       "w": "LOUD,",
+       "t": 20.66,
+       "e": 21.02
+      }
+     ],
+     "t": 19.74
+    }
+   ],
+   "t1": 21.34,
+   "text": "AND IN A VOICE I THOUGHT WAS ENTIRELY TOO LOUD,"
+  },
+  {
+   "t0": 21.34,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "HE WOULD BERATE ME FOR HAVING",
+     "words": [
+      {
+       "w": "HE",
+       "t": 21.34,
+       "e": 21.86
+      },
+      {
+       "w": "WOULD",
+       "t": 21.86,
+       "e": 22.06
+      },
+      {
+       "w": "BERATE",
+       "t": 22.06,
+       "e": 22.56
+      },
+      {
+       "w": "ME",
+       "t": 22.56,
+       "e": 22.88
+      },
+      {
+       "w": "FOR",
+       "t": 22.88,
+       "e": 23.54
+      },
+      {
+       "w": "HAVING",
+       "t": 23.54,
+       "e": 23.74
+      }
+     ],
+     "t": 21.34
+    },
+    {
+     "kind": "small",
+     "text": "GIVEN UP MY DREAM AS A",
+     "words": [
+      {
+       "w": "GIVEN",
+       "t": 23.74,
+       "e": 24.0
+      },
+      {
+       "w": "UP",
+       "t": 24.0,
+       "e": 24.22
+      },
+      {
+       "w": "MY",
+       "t": 24.22,
+       "e": 24.34
+      },
+      {
+       "w": "DREAM",
+       "t": 24.34,
+       "e": 24.68
+      },
+      {
+       "w": "AS",
+       "t": 24.68,
+       "e": 25.14
+      },
+      {
+       "w": "A",
+       "t": 25.14,
+       "e": 25.28
+      }
+     ],
+     "t": 23.74
+    },
+    {
+     "kind": "small",
+     "text": "STAND-UP COMIC",
+     "words": [
+      {
+       "w": "STAND-UP",
+       "t": 25.28,
+       "e": 25.6
+      },
+      {
+       "w": "COMIC",
+       "t": 25.6,
+       "e": 25.78
+      }
+     ],
+     "t": 25.28
+    }
+   ],
+   "t1": 25.78,
+   "text": "HE WOULD BERATE ME FOR HAVING GIVEN UP MY DREAM AS A STAND-UP COMIC"
+  },
+  {
+   "t0": 25.78,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "TO PURSUE",
+     "words": [
+      {
+       "w": "TO",
+       "t": 25.78,
+       "e": 26.14
+      },
+      {
+       "w": "PURSUE",
+       "t": 26.14,
+       "e": 26.5
+      }
+     ],
+     "t": 25.78
+    },
+    {
+     "kind": "big",
+     "text": "MONEY.",
+     "words": [
+      {
+       "w": "MONEY.",
+       "t": 26.5,
+       "e": 27.3
+      }
+     ],
+     "t": 26.5
+    }
+   ],
+   "t1": 28.16,
+   "text": "TO PURSUE *MONEY.*"
+  },
+  {
+   "t0": 28.58,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND, YOU KNOW, I DID,",
+     "words": [
+      {
+       "w": "AND,",
+       "t": 28.58,
+       "e": 29.0
+      },
+      {
+       "w": "YOU",
+       "t": 29.14,
+       "e": 29.24
+      },
+      {
+       "w": "KNOW,",
+       "t": 29.24,
+       "e": 29.36
+      },
+      {
+       "w": "I",
+       "t": 29.38,
+       "e": 29.46
+      },
+      {
+       "w": "DID,",
+       "t": 29.46,
+       "e": 29.62
+      }
+     ],
+     "t": 28.58
+    },
+    {
+     "kind": "small",
+     "text": "I MEAN, I LIKE THINGS LIKE",
+     "words": [
+      {
+       "w": "I",
+       "t": 29.72,
+       "e": 29.74
+      },
+      {
+       "w": "MEAN,",
+       "t": 29.74,
+       "e": 29.88
+      },
+      {
+       "w": "I",
+       "t": 29.92,
+       "e": 30.12
+      },
+      {
+       "w": "LIKE",
+       "t": 30.12,
+       "e": 30.44
+      },
+      {
+       "w": "THINGS",
+       "t": 30.44,
+       "e": 30.74
+      },
+      {
+       "w": "LIKE",
+       "t": 30.74,
+       "e": 31.1
+      }
+     ],
+     "t": 29.72
+    },
+    {
+     "kind": "lime",
+     "text": "HEALTH INSURANCE AND INDOOR PLUMBING.",
+     "words": [
+      {
+       "w": "HEALTH",
+       "t": 31.1,
+       "e": 31.32
+      },
+      {
+       "w": "INSURANCE",
+       "t": 31.32,
+       "e": 31.6
+      },
+      {
+       "w": "AND",
+       "t": 31.6,
+       "e": 32.02
+      },
+      {
+       "w": "INDOOR",
+       "t": 32.02,
+       "e": 32.3
+      },
+      {
+       "w": "PLUMBING.",
+       "t": 32.3,
+       "e": 32.68
+      }
+     ],
+     "t": 31.1
+    }
+   ],
+   "t1": 33.26,
+   "text": "AND, YOU KNOW, I DID, I MEAN, I LIKE THINGS LIKE *HEALTH INSURANCE AND INDOOR PLUMBING.*"
+  },
+  {
+   "t0": 33.26,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I DID.",
+     "words": [
+      {
+       "w": "I",
+       "t": 33.26,
+       "e": 33.68
+      },
+      {
+       "w": "DID.",
+       "t": 33.68,
+       "e": 33.8
+      }
+     ],
+     "t": 33.26
+    }
+   ],
+   "t1": 34.5,
+   "text": "I DID."
+  },
+  {
+   "t0": 35.22,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "BUT THE WEIRD THING IS,",
+     "words": [
+      {
+       "w": "BUT",
+       "t": 35.52,
+       "e": 35.94
+      },
+      {
+       "w": "THE",
+       "t": 35.94,
+       "e": 36.14
+      },
+      {
+       "w": "WEIRD",
+       "t": 36.14,
+       "e": 36.32
+      },
+      {
+       "w": "THING",
+       "t": 36.32,
+       "e": 36.46
+      },
+      {
+       "w": "IS,",
+       "t": 36.46,
+       "e": 36.7
+      }
+     ],
+     "t": 35.52
+    },
+    {
+     "kind": "small",
+     "text": "EVEN THOUGH I AM NOT A MAGICIAN,",
+     "words": [
+      {
+       "w": "EVEN",
+       "t": 36.82,
+       "e": 37.0
+      },
+      {
+       "w": "THOUGH",
+       "t": 37.0,
+       "e": 37.2
+      },
+      {
+       "w": "I AM",
+       "t": 37.2,
+       "e": 37.56
+      },
+      {
+       "w": "NOT",
+       "t": 37.56,
+       "e": 37.76
+      },
+      {
+       "w": "A",
+       "t": 37.76,
+       "e": 37.9
+      },
+      {
+       "w": "MAGICIAN,",
+       "t": 37.9,
+       "e": 38.22
+      }
+     ],
+     "t": 36.82
+    }
+   ],
+   "t1": 38.6,
+   "text": "BUT THE WEIRD THING IS, EVEN THOUGH I AM NOT A MAGICIAN,"
+  },
+  {
+   "t0": 38.6,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "WHEN THE CHECK WOULD COME,",
+     "words": [
+      {
+       "w": "WHEN",
+       "t": 38.6,
+       "e": 38.98
+      },
+      {
+       "w": "THE",
+       "t": 38.98,
+       "e": 39.16
+      },
+      {
+       "w": "CHECK",
+       "t": 39.16,
+       "e": 39.42
+      },
+      {
+       "w": "WOULD",
+       "t": 39.42,
+       "e": 39.64
+      },
+      {
+       "w": "COME,",
+       "t": 39.64,
+       "e": 39.96
+      }
+     ],
+     "t": 38.6
+    },
+    {
+     "kind": "small",
+     "text": "I WOULD HAVE TO MAKE IT",
+     "words": [
+      {
+       "w": "I",
+       "t": 40.1,
+       "e": 40.28
+      },
+      {
+       "w": "WOULD",
+       "t": 40.28,
+       "e": 40.52
+      },
+      {
+       "w": "HAVE",
+       "t": 40.52,
+       "e": 40.64
+      },
+      {
+       "w": "TO",
+       "t": 40.64,
+       "e": 40.82
+      },
+      {
+       "w": "MAKE",
+       "t": 40.82,
+       "e": 40.94
+      },
+      {
+       "w": "IT",
+       "t": 40.94,
+       "e": 41.06
+      }
+     ],
+     "t": 40.1
+    },
+    {
+     "kind": "big",
+     "text": "DISAPPEAR",
+     "words": [
+      {
+       "w": "DISAPPEAR",
+       "t": 41.06,
+       "e": 41.46
+      }
+     ],
+     "t": 41.06
+    }
+   ],
+   "t1": 41.46,
+   "text": "WHEN THE CHECK WOULD COME, I WOULD HAVE TO MAKE IT *DISAPPEAR*"
+  },
+  {
+   "t0": 41.46,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "WITH NOTHING UP MY SLEEVES",
+     "words": [
+      {
+       "w": "WITH",
+       "t": 41.46,
+       "e": 42.12
+      },
+      {
+       "w": "NOTHING",
+       "t": 42.12,
+       "e": 42.38
+      },
+      {
+       "w": "UP",
+       "t": 42.38,
+       "e": 42.54
+      },
+      {
+       "w": "MY",
+       "t": 42.54,
+       "e": 42.7
+      },
+      {
+       "w": "SLEEVES",
+       "t": 42.7,
+       "e": 43.1
+      }
+     ],
+     "t": 41.46
+    },
+    {
+     "kind": "lime",
+     "text": "BUT HARD-EARNED CASH.",
+     "words": [
+      {
+       "w": "BUT",
+       "t": 43.1,
+       "e": 43.42
+      },
+      {
+       "w": "HARD-EARNED",
+       "t": 43.42,
+       "e": 43.94
+      },
+      {
+       "w": "CASH.",
+       "t": 43.94,
+       "e": 44.22
+      }
+     ],
+     "t": 43.1
+    }
+   ],
+   "t1": 44.92,
+   "text": "WITH NOTHING UP MY SLEEVES *BUT HARD-EARNED CASH.*"
+  },
+  {
+   "t0": 45.5,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "THAT WAS HIS DEAL.",
+     "words": [
+      {
+       "w": "THAT",
+       "t": 45.8,
+       "e": 46.22
+      },
+      {
+       "w": "WAS",
+       "t": 46.22,
+       "e": 46.5
+      },
+      {
+       "w": "HIS",
+       "t": 46.5,
+       "e": 46.6
+      },
+      {
+       "w": "DEAL.",
+       "t": 46.6,
+       "e": 46.84
+      }
+     ],
+     "t": 45.8
+    }
+   ],
+   "t1": 46.94,
+   "text": "THAT WAS HIS DEAL."
+  },
+  {
+   "t0": 46.94,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I KNOW! I KNOW, I KNOW.",
+     "words": [
+      {
+       "w": "I",
+       "t": 46.94,
+       "e": 47.02
+      },
+      {
+       "w": "KNOW!",
+       "t": 47.02,
+       "e": 47.24
+      },
+      {
+       "w": "I",
+       "t": 47.92,
+       "e": 48.34
+      },
+      {
+       "w": "KNOW,",
+       "t": 48.34,
+       "e": 48.6
+      },
+      {
+       "w": "I",
+       "t": 48.68,
+       "e": 48.88
+      },
+      {
+       "w": "KNOW.",
+       "t": 48.88,
+       "e": 49.14
+      }
+     ],
+     "t": 46.94
+    }
+   ],
+   "t1": 49.54,
+   "text": "I KNOW! I KNOW, I KNOW."
+  },
+  {
+   "t0": 49.54,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I MEAN, I, YOU KNOW,",
+     "words": [
+      {
+       "w": "I",
+       "t": 49.54,
+       "e": 49.96
+      },
+      {
+       "w": "MEAN,",
+       "t": 49.96,
+       "e": 50.48
+      },
+      {
+       "w": "I,",
+       "t": 51.0,
+       "e": 51.12
+      },
+      {
+       "w": "YOU",
+       "t": 51.16,
+       "e": 51.4
+      },
+      {
+       "w": "KNOW,",
+       "t": 51.4,
+       "e": 51.6
+      }
+     ],
+     "t": 49.54
+    },
+    {
+     "kind": "small",
+     "text": "I KNOW WHAT MY ISSUE IS WITH MEN.",
+     "words": [
+      {
+       "w": "I",
+       "t": 51.62,
+       "e": 52.1
+      },
+      {
+       "w": "KNOW",
+       "t": 52.1,
+       "e": 52.26
+      },
+      {
+       "w": "WHAT",
+       "t": 52.26,
+       "e": 52.32
+      },
+      {
+       "w": "MY",
+       "t": 52.32,
+       "e": 52.44
+      },
+      {
+       "w": "ISSUE",
+       "t": 52.44,
+       "e": 52.64
+      },
+      {
+       "w": "IS",
+       "t": 52.64,
+       "e": 52.78
+      },
+      {
+       "w": "WITH",
+       "t": 52.78,
+       "e": 52.88
+      },
+      {
+       "w": "MEN.",
+       "t": 52.88,
+       "e": 53.1
+      }
+     ],
+     "t": 51.62
+    }
+   ],
+   "t1": 53.1,
+   "text": "I MEAN, I, YOU KNOW, I KNOW WHAT MY ISSUE IS WITH MEN."
+  },
+  {
+   "t0": 53.1,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I LIKE FUNNY, CREATIVE,",
+     "words": [
+      {
+       "w": "I",
+       "t": 53.1,
+       "e": 53.32
+      },
+      {
+       "w": "LIKE",
+       "t": 53.32,
+       "e": 53.72
+      },
+      {
+       "w": "FUNNY,",
+       "t": 53.72,
+       "e": 54.04
+      },
+      {
+       "w": "CREATIVE,",
+       "t": 54.04,
+       "e": 54.56
+      }
+     ],
+     "t": 53.1
+    },
+    {
+     "kind": "small",
+     "text": "REBELLIOUS GUYS,",
+     "words": [
+      {
+       "w": "REBELLIOUS",
+       "t": 54.56,
+       "e": 55.82
+      },
+      {
+       "w": "GUYS,",
+       "t": 55.82,
+       "e": 56.1
+      }
+     ],
+     "t": 54.56
+    }
+   ],
+   "t1": 56.3,
+   "text": "I LIKE FUNNY, CREATIVE, REBELLIOUS GUYS,"
+  },
+  {
+   "t0": 56.3,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "BUT I DON'T LIKE",
+     "words": [
+      {
+       "w": "BUT",
+       "t": 56.3,
+       "e": 56.94
+      },
+      {
+       "w": "I",
+       "t": 56.94,
+       "e": 57.12
+      },
+      {
+       "w": "DON'T",
+       "t": 57.12,
+       "e": 57.46
+      },
+      {
+       "w": "LIKE",
+       "t": 57.46,
+       "e": 57.66
+      }
+     ],
+     "t": 56.3
+    },
+    {
+     "kind": "punch",
+     "text": "POOR PEOPLE.",
+     "words": [
+      {
+       "w": "POOR",
+       "t": 57.66,
+       "e": 57.82
+      },
+      {
+       "w": "PEOPLE.",
+       "t": 57.82,
+       "e": 58.28
+      }
+     ],
+     "t": 57.66
+    }
+   ],
+   "t1": 58.98,
+   "text": "BUT I DON'T LIKE *POOR PEOPLE.*"
+  }
+ ]
+}

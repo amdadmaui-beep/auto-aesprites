@@ -36,7 +36,10 @@ def check_cuts(wav, words_path, segs):
             before = max((w["e"] for w in words if w["e"] <= t + 0.02), default=None)
             after = min((w["s"] for w in words if w["s"] >= t - 0.02), default=None)
             level = rms(a, t - 0.04, t + 0.04) / speech
-            margin = (t - before) if kind == "start" else (after - t) if after else 9.9
+            if kind == "start":  # a clip that starts before the first word has nothing to clip
+                margin = (t - before) if before is not None else 9.9
+            else:
+                margin = (after - t) if after is not None else 9.9
             bad = bool(inside) or margin < 0.12 or level > 0.35
             ok &= not bad
             if kind == "start":

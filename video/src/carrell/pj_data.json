@@ -1,0 +1,892 @@
+{
+ "dur": 88.784,
+ "head": 0.26,
+ "caps": [
+  {
+   "text": "Trader Joe's",
+   "s": 0.06,
+   "e": 1.0
+  },
+  {
+   "text": "put a",
+   "s": 1.0,
+   "e": 1.28
+  },
+  {
+   "text": "man's photo",
+   "s": 1.28,
+   "e": 1.7
+  },
+  {
+   "text": "up in",
+   "s": 1.7,
+   "e": 2.0
+  },
+  {
+   "text": "its stores",
+   "s": 2.0,
+   "e": 2.48
+  },
+  {
+   "text": "like a",
+   "s": 2.48,
+   "e": 2.8
+  },
+  {
+   "text": "wanted",
+   "s": 2.8,
+   "e": 3.2
+  },
+  {
+   "text": "poster for",
+   "s": 3.2,
+   "e": 4.28
+  },
+  {
+   "text": "cashiers to",
+   "s": 4.28,
+   "e": 4.96
+  },
+  {
+   "text": "stop him",
+   "s": 4.96,
+   "e": 5.56
+  },
+  {
+   "text": "at the",
+   "s": 5.56,
+   "e": 5.72
+  },
+  {
+   "text": "checkout",
+   "s": 5.72,
+   "e": 6.02
+  },
+  {
+   "text": "because he",
+   "s": 6.02,
+   "e": 6.86
+  },
+  {
+   "text": "was buying",
+   "s": 6.86,
+   "e": 7.26
+  },
+  {
+   "text": "too many",
+   "s": 7.26,
+   "e": 7.92
+  },
+  {
+   "text": "of their",
+   "s": 7.92,
+   "e": 8.18
+  },
+  {
+   "text": "groceries.",
+   "s": 8.18,
+   "e": 8.871
+  },
+  {
+   "text": "The man",
+   "s": 8.871,
+   "e": 9.671
+  },
+  {
+   "text": "in that",
+   "s": 9.671,
+   "e": 9.871
+  },
+  {
+   "text": "photo is",
+   "s": 9.871,
+   "e": 10.351
+  },
+  {
+   "text": "Mike",
+   "s": 10.351,
+   "e": 10.611
+  },
+  {
+   "text": "Hallatt,",
+   "s": 10.611,
+   "e": 11.111
+  },
+  {
+   "text": "and he",
+   "s": 11.111,
+   "e": 12.051
+  },
+  {
+   "text": "pays full",
+   "s": 12.051,
+   "e": 12.671
+  },
+  {
+   "text": "price for",
+   "s": 12.671,
+   "e": 13.131
+  },
+  {
+   "text": "every single",
+   "s": 13.131,
+   "e": 13.851
+  },
+  {
+   "text": "jar.",
+   "s": 13.851,
+   "e": 14.358
+  },
+  {
+   "text": "But back home",
+   "s": 14.238,
+   "e": 14.898
+  },
+  {
+   "text": "in",
+   "s": 14.898,
+   "e": 15.038
+  },
+  {
+   "text": "Vancouver,",
+   "s": 15.038,
+   "e": 15.438
+  },
+  {
+   "text": "Canada,",
+   "s": 15.438,
+   "e": 15.938
+  },
+  {
+   "text": "there isn't",
+   "s": 15.938,
+   "e": 16.618
+  },
+  {
+   "text": "a single",
+   "s": 16.618,
+   "e": 17.118
+  },
+  {
+   "text": "one.",
+   "s": 17.118,
+   "e": 17.758
+  },
+  {
+   "text": "So he",
+   "s": 17.758,
+   "e": 18.418
+  },
+  {
+   "text": "opens a",
+   "s": 18.418,
+   "e": 18.838
+  },
+  {
+   "text": "little store",
+   "s": 18.838,
+   "e": 19.378
+  },
+  {
+   "text": "and fills",
+   "s": 19.378,
+   "e": 20.238
+  },
+  {
+   "text": "it with",
+   "s": 20.238,
+   "e": 20.798
+  },
+  {
+   "text": "Trader Joe's",
+   "s": 20.798,
+   "e": 21.418
+  },
+  {
+   "text": "groceries.",
+   "s": 21.418,
+   "e": 22.037
+  },
+  {
+   "text": "Every week,",
+   "s": 22.037,
+   "e": 23.357
+  },
+  {
+   "text": "Mike drives",
+   "s": 23.357,
+   "e": 23.837
+  },
+  {
+   "text": "a little",
+   "s": 23.837,
+   "e": 24.118
+  },
+  {
+   "text": "white van",
+   "s": 24.118,
+   "e": 24.618
+  },
+  {
+   "text": "to",
+   "s": 24.618,
+   "e": 24.838
+  },
+  {
+   "text": "Bellingham,",
+   "s": 24.838,
+   "e": 25.546
+  },
+  {
+   "text": "and crams",
+   "s": 25.546,
+   "e": 26.526
+  },
+  {
+   "text": "it with",
+   "s": 26.526,
+   "e": 27.146
+  },
+  {
+   "text": "four to",
+   "s": 27.146,
+   "e": 27.586
+  },
+  {
+   "text": "$5,000 of",
+   "s": 27.586,
+   "e": 28.806
+  },
+  {
+   "text": "stuff.",
+   "s": 28.806,
+   "e": 29.478
+  },
+  {
+   "text": "Back home,",
+   "s": 29.478,
+   "e": 30.618
+  },
+  {
+   "text": "he marks",
+   "s": 30.618,
+   "e": 31.098
+  },
+  {
+   "text": "every item",
+   "s": 31.098,
+   "e": 31.898
+  },
+  {
+   "text": "up two",
+   "s": 31.898,
+   "e": 32.398
+  },
+  {
+   "text": "to three",
+   "s": 32.398,
+   "e": 32.738
+  },
+  {
+   "text": "bucks",
+   "s": 32.738,
+   "e": 33.218
+  },
+  {
+   "text": "at a",
+   "s": 33.218,
+   "e": 33.858
+  },
+  {
+   "text": "shop",
+   "s": 33.858,
+   "e": 34.318
+  },
+  {
+   "text": "he calls",
+   "s": 34.318,
+   "e": 34.778
+  },
+  {
+   "text": "Pirate",
+   "s": 34.778,
+   "e": 35.498
+  },
+  {
+   "text": "Joe's.",
+   "s": 35.498,
+   "e": 36.36
+  },
+  {
+   "text": "Trader Joe's",
+   "s": 36.36,
+   "e": 37.2
+  },
+  {
+   "text": "figures out",
+   "s": 37.2,
+   "e": 37.84
+  },
+  {
+   "text": "what Mike's",
+   "s": 37.84,
+   "e": 38.56
+  },
+  {
+   "text": "doing and",
+   "s": 38.56,
+   "e": 39.18
+  },
+  {
+   "text": "bans him",
+   "s": 39.18,
+   "e": 39.68
+  },
+  {
+   "text": "from the",
+   "s": 39.68,
+   "e": 40.0
+  },
+  {
+   "text": "store so",
+   "s": 40.0,
+   "e": 41.04
+  },
+  {
+   "text": "Mike walks",
+   "s": 41.04,
+   "e": 42.16
+  },
+  {
+   "text": "into a",
+   "s": 42.16,
+   "e": 42.64
+  },
+  {
+   "text": "Bellingham",
+   "s": 42.64,
+   "e": 43.08
+  },
+  {
+   "text": "thrift store",
+   "s": 43.08,
+   "e": 43.92
+  },
+  {
+   "text": "and asks",
+   "s": 43.92,
+   "e": 44.8
+  },
+  {
+   "text": "the woman",
+   "s": 44.8,
+   "e": 45.08
+  },
+  {
+   "text": "there to",
+   "s": 45.08,
+   "e": 45.38
+  },
+  {
+   "text": "dress him",
+   "s": 45.38,
+   "e": 45.82
+  },
+  {
+   "text": "up like",
+   "s": 45.82,
+   "e": 46.1
+  },
+  {
+   "text": "a woman.",
+   "s": 46.1,
+   "e": 47.169
+  },
+  {
+   "text": "Minutes",
+   "s": 47.169,
+   "e": 47.649
+  },
+  {
+   "text": "later,",
+   "s": 47.649,
+   "e": 47.989
+  },
+  {
+   "text": "he's in",
+   "s": 47.989,
+   "e": 48.509
+  },
+  {
+   "text": "a leopard",
+   "s": 48.509,
+   "e": 48.909
+  },
+  {
+   "text": "muumuu and",
+   "s": 48.909,
+   "e": 49.569
+  },
+  {
+   "text": "flowered",
+   "s": 49.569,
+   "e": 50.209
+  },
+  {
+   "text": "flip-flops when",
+   "s": 50.209,
+   "e": 50.779
+  },
+  {
+   "text": "somebody",
+   "s": 50.779,
+   "e": 51.239
+  },
+  {
+   "text": "figures he's",
+   "s": 51.239,
+   "e": 52.139
+  },
+  {
+   "text": "about to",
+   "s": 52.139,
+   "e": 52.599
+  },
+  {
+   "text": "rob a",
+   "s": 52.599,
+   "e": 53.199
+  },
+  {
+   "text": "drugstore",
+   "s": 53.199,
+   "e": 53.799
+  },
+  {
+   "text": "and calls",
+   "s": 53.799,
+   "e": 54.599
+  },
+  {
+   "text": "the police",
+   "s": 54.599,
+   "e": 55.279
+  },
+  {
+   "text": "on him.",
+   "s": 55.279,
+   "e": 56.098
+  },
+  {
+   "text": "Mike says",
+   "s": 56.098,
+   "e": 56.738
+  },
+  {
+   "text": "his nail",
+   "s": 56.738,
+   "e": 57.378
+  },
+  {
+   "text": "polish was",
+   "s": 57.378,
+   "e": 57.898
+  },
+  {
+   "text": "still wet",
+   "s": 57.898,
+   "e": 58.578
+  },
+  {
+   "text": "when three",
+   "s": 58.578,
+   "e": 59.358
+  },
+  {
+   "text": "cops showed",
+   "s": 59.358,
+   "e": 59.918
+  },
+  {
+   "text": "up and",
+   "s": 59.918,
+   "e": 60.218
+  },
+  {
+   "text": "one of",
+   "s": 60.218,
+   "e": 60.598
+  },
+  {
+   "text": "them told",
+   "s": 60.598,
+   "e": 60.918
+  },
+  {
+   "text": "him he",
+   "s": 60.918,
+   "e": 61.398
+  },
+  {
+   "text": "didn't even",
+   "s": 61.398,
+   "e": 61.778
+  },
+  {
+   "text": "look like",
+   "s": 61.778,
+   "e": 62.098
+  },
+  {
+   "text": "a woman.",
+   "s": 62.098,
+   "e": 62.748
+  },
+  {
+   "text": "That's when",
+   "s": 62.748,
+   "e": 63.328
+  },
+  {
+   "text": "he figures",
+   "s": 63.328,
+   "e": 63.648
+  },
+  {
+   "text": "out that",
+   "s": 63.648,
+   "e": 63.988
+  },
+  {
+   "text": "he should",
+   "s": 63.988,
+   "e": 64.208
+  },
+  {
+   "text": "be paying",
+   "s": 64.208,
+   "e": 64.508
+  },
+  {
+   "text": "students and",
+   "s": 64.508,
+   "e": 65.488
+  },
+  {
+   "text": "couch",
+   "s": 65.488,
+   "e": 65.808
+  },
+  {
+   "text": "surfers to",
+   "s": 65.808,
+   "e": 66.928
+  },
+  {
+   "text": "go shop",
+   "s": 66.928,
+   "e": 67.368
+  },
+  {
+   "text": "for him.",
+   "s": 67.368,
+   "e": 68.309
+  },
+  {
+   "text": "In a",
+   "s": 68.309,
+   "e": 69.079
+  },
+  {
+   "text": "year and",
+   "s": 69.079,
+   "e": 69.299
+  },
+  {
+   "text": "a half,",
+   "s": 69.299,
+   "e": 69.718
+  },
+  {
+   "text": "he spent",
+   "s": 69.718,
+   "e": 70.199
+  },
+  {
+   "text": "about",
+   "s": 70.199,
+   "e": 70.419
+  },
+  {
+   "text": "$350,000 at",
+   "s": 70.419,
+   "e": 72.778
+  },
+  {
+   "text": "Trader",
+   "s": 72.778,
+   "e": 73.118
+  },
+  {
+   "text": "Joe's.",
+   "s": 73.118,
+   "e": 73.564
+  },
+  {
+   "text": "And in",
+   "s": 73.564,
+   "e": 73.934
+  },
+  {
+   "text": "May of",
+   "s": 73.934,
+   "e": 74.194
+  },
+  {
+   "text": "2013,",
+   "s": 74.194,
+   "e": 74.894
+  },
+  {
+   "text": "it hits",
+   "s": 74.894,
+   "e": 75.534
+  },
+  {
+   "text": "him with",
+   "s": 75.534,
+   "e": 75.754
+  },
+  {
+   "text": "a lawsuit",
+   "s": 75.754,
+   "e": 76.174
+  },
+  {
+   "text": "saying that",
+   "s": 76.174,
+   "e": 77.034
+  },
+  {
+   "text": "he's using",
+   "s": 77.034,
+   "e": 77.654
+  },
+  {
+   "text": "their name",
+   "s": 77.654,
+   "e": 78.334
+  },
+  {
+   "text": "and making",
+   "s": 78.334,
+   "e": 79.114
+  },
+  {
+   "text": "it look",
+   "s": 79.114,
+   "e": 79.434
+  },
+  {
+   "text": "bad.",
+   "s": 79.434,
+   "e": 80.154
+  },
+  {
+   "text": "Trader Joe's",
+   "s": 80.154,
+   "e": 81.024
+  },
+  {
+   "text": "agreed to",
+   "s": 81.024,
+   "e": 81.664
+  },
+  {
+   "text": "pay him",
+   "s": 81.664,
+   "e": 82.544
+  },
+  {
+   "text": "to close",
+   "s": 82.544,
+   "e": 83.144
+  },
+  {
+   "text": "for an",
+   "s": 83.144,
+   "e": 84.084
+  },
+  {
+   "text": "amount",
+   "s": 84.084,
+   "e": 84.384
+  },
+  {
+   "text": "that's",
+   "s": 84.384,
+   "e": 84.724
+  },
+  {
+   "text": "sealed.",
+   "s": 84.724,
+   "e": 85.264
+  },
+  {
+   "text": "And it",
+   "s": 85.264,
+   "e": 85.904
+  },
+  {
+   "text": "still",
+   "s": 85.904,
+   "e": 86.204
+  },
+  {
+   "text": "doesn't have",
+   "s": 86.204,
+   "e": 87.064
+  },
+  {
+   "text": "a single",
+   "s": 87.064,
+   "e": 87.404
+  },
+  {
+   "text": "store in",
+   "s": 87.404,
+   "e": 87.844
+  },
+  {
+   "text": "Canada.",
+   "s": 87.844,
+   "e": 88.684
+  }
+ ],
+ "cards": [
+  {
+   "s": 11.611,
+   "e": 14.441,
+   "source": "Global News",
+   "date": "Oct. 2013 · the judge's ruling",
+   "before": "“There is no economic harm to Trader Joe’s because the products were purchased",
+   "hl": "at retail price.”",
+   "after": ""
+  },
+  {
+   "s": 14.988,
+   "e": 17.858,
+   "source": "Freakonomics",
+   "date": "Aug. 2013",
+   "before": "But for people who love to eat, it has one glaring flaw.",
+   "hl": "There is no Trader Joe’s.",
+   "after": ""
+  },
+  {
+   "s": 30.518,
+   "e": 34.418,
+   "source": "Freakonomics",
+   "date": "Aug. 2013",
+   "before": "Hallatt",
+   "hl": "marks the products up by a couple of bucks",
+   "after": ""
+  },
+  {
+   "s": 75.114,
+   "e": 80.054,
+   "source": "Global News",
+   "date": "Oct. 2013",
+   "before": "",
+   "hl": "Trader Joe’s filed the lawsuit in May",
+   "after": "against Michael Hallatt."
+  },
+  {
+   "s": 85.214,
+   "e": 88.784,
+   "source": "Global News",
+   "date": "Oct. 2013",
+   "before": "",
+   "hl": "No Trader Joe’s stores operate in Canada.",
+   "after": ""
+  }
+ ],
+ "scenes": [
+  {
+   "kind": "poster",
+   "s": 1.16,
+   "e": 4.23
+  },
+  {
+   "kind": "full",
+   "img": "carrell/hi_checkout.jpg",
+   "pos": "38% 50%",
+   "s": 4.23,
+   "e": 6.17,
+   "stamp": "BANNED",
+   "stampAt": 4.96,
+   "credit": "Photo: Alexis Jazz / Wikimedia Commons, CC BY 4.0"
+  },
+  {
+   "kind": "photo",
+   "img": "carrell/dailyhive_pirate.png",
+   "pos": "22% 40%",
+   "s": 10.101,
+   "e": 11.611,
+   "label": "Mike Hallatt",
+   "sub": "Vancouver, B.C.",
+   "credit": "Photo via Daily Hive"
+  },
+  {
+   "kind": "full",
+   "img": "carrell/hi_canada_shop.jpg",
+   "pos": "50% 30%",
+   "pan": 1,
+   "s": 19.328,
+   "e": 21.987,
+   "credit": "Trader Joe's goods resold in Canada. Photo: Sdkb / Wikimedia Commons, CC BY-SA 4.0"
+  },
+  {
+   "kind": "route",
+   "s": 23.307,
+   "e": 29.436,
+   "moneyAt": 27.146
+  },
+  {
+   "kind": "photo",
+   "img": "carrell/dailyhive_pirate.png",
+   "pos": "88% 8%",
+   "s": 34.628,
+   "e": 36.608,
+   "credit": "Photo via Daily Hive"
+  },
+  {
+   "kind": "full",
+   "img": "carrell/hi_interior.jpg",
+   "pos": "50% 60%",
+   "s": 38.77,
+   "e": 40.37,
+   "stamp": "BANNED",
+   "stampAt": 39.18,
+   "credit": "Photo: Jackg98 / Wikimedia Commons, CC BY-SA 4.0"
+  },
+  {
+   "kind": "full",
+   "img": "carrell/hi_redmond.jpg",
+   "pos": "45% 50%",
+   "s": 64.428,
+   "e": 68.159,
+   "credit": "Photo: Sikander / Wikimedia Commons, CC BY-SA 4.0"
+  },
+  {
+   "kind": "counter",
+   "s": 68.209,
+   "e": 73.748,
+   "countAt": 70.419
+  }
+ ],
+ "music": {
+  "stop": 61.088,
+  "back": 62.698,
+  "end": 85.264
+ }
+}

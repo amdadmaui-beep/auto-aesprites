@@ -1,0 +1,722 @@
+{
+ "captions": [
+  {
+   "t0": 0.0,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "YES, YES,",
+     "words": [
+      {
+       "w": "YES,",
+       "t": 0.0,
+       "e": 0.34
+      },
+      {
+       "w": "YES,",
+       "t": 0.6,
+       "e": 1.0
+      }
+     ],
+     "t": 0.0
+    },
+    {
+     "kind": "small",
+     "text": "I LOVE CHRISTMAS.",
+     "words": [
+      {
+       "w": "I",
+       "t": 1.1,
+       "e": 1.78
+      },
+      {
+       "w": "LOVE",
+       "t": 1.78,
+       "e": 2.02
+      },
+      {
+       "w": "CHRISTMAS.",
+       "t": 2.02,
+       "e": 2.48
+      }
+     ],
+     "t": 1.1
+    }
+   ],
+   "t1": 2.82,
+   "text": "YES, YES, I LOVE CHRISTMAS."
+  },
+  {
+   "t0": 2.82,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I JUST TOOK MY SIX-YEAR-OLD",
+     "words": [
+      {
+       "w": "I",
+       "t": 2.82,
+       "e": 3.3
+      },
+      {
+       "w": "JUST",
+       "t": 3.3,
+       "e": 3.7
+      },
+      {
+       "w": "TOOK",
+       "t": 3.7,
+       "e": 3.9
+      },
+      {
+       "w": "MY",
+       "t": 3.9,
+       "e": 4.04
+      },
+      {
+       "w": "SIX-YEAR-OLD",
+       "t": 4.04,
+       "e": 4.62
+      }
+     ],
+     "t": 2.82
+    },
+    {
+     "kind": "big",
+     "text": "NEPHEW SHOPPING WITH ME.",
+     "words": [
+      {
+       "w": "NEPHEW",
+       "t": 4.62,
+       "e": 4.82
+      },
+      {
+       "w": "SHOPPING",
+       "t": 4.82,
+       "e": 5.3
+      },
+      {
+       "w": "WITH",
+       "t": 5.3,
+       "e": 5.62
+      },
+      {
+       "w": "ME.",
+       "t": 5.62,
+       "e": 5.8
+      }
+     ],
+     "t": 4.62
+    }
+   ],
+   "t1": 5.86,
+   "text": "I JUST TOOK MY SIX-YEAR-OLD *NEPHEW SHOPPING WITH ME.*"
+  },
+  {
+   "t0": 5.86,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I EXPLAINED TO HIM WE'RE GOING TO",
+     "words": [
+      {
+       "w": "I",
+       "t": 5.86,
+       "e": 6.06
+      },
+      {
+       "w": "EXPLAINED",
+       "t": 6.06,
+       "e": 6.06
+      },
+      {
+       "w": "TO",
+       "t": 6.06,
+       "e": 6.34
+      },
+      {
+       "w": "HIM",
+       "t": 6.34,
+       "e": 6.46
+      },
+      {
+       "w": "WE'RE",
+       "t": 6.46,
+       "e": 6.68
+      },
+      {
+       "w": "GOING",
+       "t": 6.68,
+       "e": 6.68
+      },
+      {
+       "w": "TO",
+       "t": 6.68,
+       "e": 6.76
+      }
+     ],
+     "t": 5.86
+    },
+    {
+     "kind": "small",
+     "text": "BE BUYING SOME TOYS",
+     "words": [
+      {
+       "w": "BE",
+       "t": 6.76,
+       "e": 6.84
+      },
+      {
+       "w": "BUYING",
+       "t": 6.84,
+       "e": 7.08
+      },
+      {
+       "w": "SOME",
+       "t": 7.08,
+       "e": 7.28
+      },
+      {
+       "w": "TOYS",
+       "t": 7.28,
+       "e": 7.72
+      }
+     ],
+     "t": 6.76
+    }
+   ],
+   "t1": 7.72,
+   "text": "I EXPLAINED TO HIM WE'RE GOING TO BE BUYING SOME TOYS"
+  },
+  {
+   "t0": 7.72,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "TO GIVE TO A",
+     "words": [
+      {
+       "w": "TO",
+       "t": 7.72,
+       "e": 8.6
+      },
+      {
+       "w": "GIVE",
+       "t": 8.6,
+       "e": 8.78
+      },
+      {
+       "w": "TO",
+       "t": 8.78,
+       "e": 8.94
+      },
+      {
+       "w": "A",
+       "t": 8.94,
+       "e": 9.06
+      }
+     ],
+     "t": 7.72
+    },
+    {
+     "kind": "small",
+     "text": "CHARITY ORGANIZATION",
+     "words": [
+      {
+       "w": "CHARITY",
+       "t": 9.06,
+       "e": 9.54
+      },
+      {
+       "w": "ORGANIZATION",
+       "t": 9.54,
+       "e": 9.92
+      }
+     ],
+     "t": 9.06
+    }
+   ],
+   "t1": 9.92,
+   "text": "TO GIVE TO A CHARITY ORGANIZATION"
+  },
+  {
+   "t0": 9.92,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "THAT PROVIDES CHRISTMAS PRESENTS",
+     "words": [
+      {
+       "w": "THAT",
+       "t": 9.92,
+       "e": 10.54
+      },
+      {
+       "w": "PROVIDES",
+       "t": 10.54,
+       "e": 10.92
+      },
+      {
+       "w": "CHRISTMAS",
+       "t": 10.92,
+       "e": 11.8
+      },
+      {
+       "w": "PRESENTS",
+       "t": 11.8,
+       "e": 12.28
+      }
+     ],
+     "t": 9.92
+    },
+    {
+     "kind": "lime",
+     "text": "FOR CHILDREN LESS FORTUNATE.",
+     "words": [
+      {
+       "w": "FOR",
+       "t": 12.28,
+       "e": 12.6
+      },
+      {
+       "w": "CHILDREN",
+       "t": 12.6,
+       "e": 12.9
+      },
+      {
+       "w": "LESS",
+       "t": 12.9,
+       "e": 13.2
+      },
+      {
+       "w": "FORTUNATE.",
+       "t": 13.2,
+       "e": 13.62
+      }
+     ],
+     "t": 12.28
+    }
+   ],
+   "t1": 14.4,
+   "text": "THAT PROVIDES CHRISTMAS PRESENTS *FOR CHILDREN LESS FORTUNATE.*"
+  },
+  {
+   "t0": 14.4,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND HE FREAKED OUT. HE GOES,",
+     "words": [
+      {
+       "w": "AND",
+       "t": 14.4,
+       "e": 14.92
+      },
+      {
+       "w": "HE",
+       "t": 14.92,
+       "e": 15.04
+      },
+      {
+       "w": "FREAKED",
+       "t": 15.04,
+       "e": 15.28
+      },
+      {
+       "w": "OUT.",
+       "t": 15.28,
+       "e": 15.56
+      },
+      {
+       "w": "HE",
+       "t": 15.66,
+       "e": 15.8
+      },
+      {
+       "w": "GOES,",
+       "t": 15.8,
+       "e": 15.94
+      }
+     ],
+     "t": 14.4
+    }
+   ],
+   "t1": 15.96,
+   "text": "AND HE FREAKED OUT. HE GOES,"
+  },
+  {
+   "t0": 15.96,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "\"BUT, UH, AUNT BRENDA,",
+     "words": [
+      {
+       "w": "\"BUT,",
+       "t": 15.96,
+       "e": 16.12
+      },
+      {
+       "w": "UH,",
+       "t": 16.12,
+       "e": 16.3
+      },
+      {
+       "w": "AUNT",
+       "t": 16.92,
+       "e": 17.1
+      },
+      {
+       "w": "BRENDA,",
+       "t": 17.1,
+       "e": 17.34
+      }
+     ],
+     "t": 15.96
+    },
+    {
+     "kind": "small",
+     "text": "WHY DON'T THE POOR KIDS",
+     "words": [
+      {
+       "w": "WHY",
+       "t": 17.62,
+       "e": 18.1
+      },
+      {
+       "w": "DON'T",
+       "t": 18.1,
+       "e": 18.38
+      },
+      {
+       "w": "THE",
+       "t": 18.38,
+       "e": 18.52
+      },
+      {
+       "w": "POOR",
+       "t": 18.52,
+       "e": 18.76
+      },
+      {
+       "w": "KIDS",
+       "t": 18.76,
+       "e": 19.18
+      }
+     ],
+     "t": 17.62
+    },
+    {
+     "kind": "small",
+     "text": "JUST WAIT UNTIL CHRISTMAS DAY",
+     "words": [
+      {
+       "w": "JUST",
+       "t": 19.18,
+       "e": 19.48
+      },
+      {
+       "w": "WAIT",
+       "t": 19.48,
+       "e": 19.74
+      },
+      {
+       "w": "UNTIL",
+       "t": 19.74,
+       "e": 19.9
+      },
+      {
+       "w": "CHRISTMAS",
+       "t": 19.9,
+       "e": 20.26
+      },
+      {
+       "w": "DAY",
+       "t": 20.26,
+       "e": 20.76
+      }
+     ],
+     "t": 19.18
+    }
+   ],
+   "t1": 20.76,
+   "text": "\"BUT, UH, AUNT BRENDA, WHY DON'T THE POOR KIDS JUST WAIT UNTIL CHRISTMAS DAY"
+  },
+  {
+   "t0": 20.76,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "WHEN SANTA CLAUS",
+     "words": [
+      {
+       "w": "WHEN",
+       "t": 20.76,
+       "e": 21.5
+      },
+      {
+       "w": "SANTA",
+       "t": 21.5,
+       "e": 21.76
+      },
+      {
+       "w": "CLAUS",
+       "t": 21.76,
+       "e": 22.12
+      }
+     ],
+     "t": 20.76
+    },
+    {
+     "kind": "small",
+     "text": "WILL BRING THEM ALL THEIR",
+     "words": [
+      {
+       "w": "WILL",
+       "t": 22.12,
+       "e": 22.32
+      },
+      {
+       "w": "BRING",
+       "t": 22.32,
+       "e": 22.48
+      },
+      {
+       "w": "THEM",
+       "t": 22.48,
+       "e": 22.6
+      },
+      {
+       "w": "ALL",
+       "t": 22.6,
+       "e": 22.86
+      },
+      {
+       "w": "THEIR",
+       "t": 22.86,
+       "e": 23.26
+      }
+     ],
+     "t": 22.12
+    },
+    {
+     "kind": "big",
+     "text": "CHRISTMAS TOYS FOR FREE?\"",
+     "words": [
+      {
+       "w": "CHRISTMAS",
+       "t": 23.26,
+       "e": 23.5
+      },
+      {
+       "w": "TOYS",
+       "t": 23.5,
+       "e": 23.78
+      },
+      {
+       "w": "FOR",
+       "t": 23.78,
+       "e": 24.04
+      },
+      {
+       "w": "FREE?\"",
+       "t": 24.04,
+       "e": 24.3
+      }
+     ],
+     "t": 23.26
+    }
+   ],
+   "t1": 25.0,
+   "text": "WHEN SANTA CLAUS WILL BRING THEM ALL THEIR *CHRISTMAS TOYS FOR FREE?\"*"
+  },
+  {
+   "t0": 27.22,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I HAD TO BREAK DOWN",
+     "words": [
+      {
+       "w": "I",
+       "t": 27.52,
+       "e": 27.96
+      },
+      {
+       "w": "HAD",
+       "t": 27.96,
+       "e": 28.18
+      },
+      {
+       "w": "TO",
+       "t": 28.18,
+       "e": 28.28
+      },
+      {
+       "w": "BREAK",
+       "t": 28.28,
+       "e": 28.4
+      },
+      {
+       "w": "DOWN",
+       "t": 28.4,
+       "e": 28.68
+      }
+     ],
+     "t": 27.52
+    },
+    {
+     "kind": "small",
+     "text": "AND TELL HIM THE TRUTH,",
+     "words": [
+      {
+       "w": "AND",
+       "t": 28.68,
+       "e": 28.84
+      },
+      {
+       "w": "TELL",
+       "t": 28.84,
+       "e": 29.04
+      },
+      {
+       "w": "HIM",
+       "t": 29.04,
+       "e": 29.18
+      },
+      {
+       "w": "THE",
+       "t": 29.18,
+       "e": 29.28
+      },
+      {
+       "w": "TRUTH,",
+       "t": 29.28,
+       "e": 29.62
+      }
+     ],
+     "t": 28.68
+    }
+   ],
+   "t1": 29.82,
+   "text": "I HAD TO BREAK DOWN AND TELL HIM THE TRUTH,"
+  },
+  {
+   "t0": 29.82,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "YOU KNOW, THAT SANTA CLAUS IS",
+     "words": [
+      {
+       "w": "YOU",
+       "t": 29.82,
+       "e": 29.96
+      },
+      {
+       "w": "KNOW,",
+       "t": 29.96,
+       "e": 30.1
+      },
+      {
+       "w": "THAT",
+       "t": 30.26,
+       "e": 31.26
+      },
+      {
+       "w": "SANTA",
+       "t": 31.26,
+       "e": 31.54
+      },
+      {
+       "w": "CLAUS",
+       "t": 31.54,
+       "e": 31.92
+      },
+      {
+       "w": "IS",
+       "t": 31.92,
+       "e": 32.3
+      }
+     ],
+     "t": 29.82
+    },
+    {
+     "kind": "punch",
+     "text": "A REPUBLICAN.",
+     "words": [
+      {
+       "w": "A",
+       "t": 32.3,
+       "e": 32.56
+      },
+      {
+       "w": "REPUBLICAN.",
+       "t": 32.56,
+       "e": 33.06
+      }
+     ],
+     "t": 32.3
+    }
+   ],
+   "t1": 33.76,
+   "text": "YOU KNOW, THAT SANTA CLAUS IS *A REPUBLICAN.*"
+  },
+  {
+   "t0": 36.7,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "HE DOES NOT",
+     "words": [
+      {
+       "w": "HE",
+       "t": 37.0,
+       "e": 37.44
+      },
+      {
+       "w": "DOES",
+       "t": 37.44,
+       "e": 37.64
+      },
+      {
+       "w": "NOT",
+       "t": 37.64,
+       "e": 37.86
+      }
+     ],
+     "t": 37.0
+    },
+    {
+     "kind": "lime",
+     "text": "GIVE TO THE POOR.",
+     "words": [
+      {
+       "w": "GIVE",
+       "t": 37.86,
+       "e": 38.12
+      },
+      {
+       "w": "TO",
+       "t": 38.12,
+       "e": 38.26
+      },
+      {
+       "w": "THE",
+       "t": 38.26,
+       "e": 38.46
+      },
+      {
+       "w": "POOR.",
+       "t": 38.46,
+       "e": 38.7
+      }
+     ],
+     "t": 37.86
+    }
+   ],
+   "t1": 39.4,
+   "text": "HE DOES NOT *GIVE TO THE POOR.*"
+  }
+ ]
+}

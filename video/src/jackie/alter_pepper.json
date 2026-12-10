@@ -1,0 +1,99 @@
+{
+ "captions": [
+  {
+   "t0": 0.05,
+   "t1": 1.54,
+   "text": "FIRST TIME I/CALLED HER,"
+  },
+  {
+   "t0": 1.54,
+   "t1": 2.78,
+   "text": "I WHIPPED A/!BELL PEPPER",
+   "ring": true
+  },
+  {
+   "t0": 2.78,
+   "t1": 4.49,
+   "text": "AT A KID PACKING/MY GROCERIES."
+  },
+  {
+   "t0": 4.45,
+   "t1": 6.96,
+   "text": "NOW, I KNOW,/IT'S NOT GREAT,"
+  },
+  {
+   "t0": 6.96,
+   "t1": 8.55,
+   "text": "BUT I CALLED HER/AND SHE WAS LIKE,"
+  },
+  {
+   "t0": 8.55,
+   "t1": 10.2,
+   "text": "\"WOW, DID YOU/APOLOGIZE TO THAT KID?\""
+  },
+  {
+   "t0": 10.2,
+   "t1": 11.33,
+   "text": "AND I SAID, \"OH MY GOSH,"
+  },
+  {
+   "t0": 11.33,
+   "t1": 12.91,
+   "text": "I FORGOT/TO APOLOGIZE.\""
+  },
+  {
+   "t0": 12.91,
+   "t1": 14.37,
+   "text": "AND SHE SAID, \"YOU HAVE/TO DRIVE BACK.\""
+  },
+  {
+   "t0": 14.37,
+   "t1": 15.4,
+   "text": "AND I SAID, \"HE'S GOING TO"
+  },
+  {
+   "t0": 15.4,
+   "t1": 17.27,
+   "text": "THINK I HAVE/!OTHER PRODUCE.\""
+  },
+  {
+   "t0": 17.83,
+   "t1": 19.73,
+   "text": "AND SHE'S LIKE,/\"I DON'T CARE, GO.\""
+  },
+  {
+   "t0": 19.73,
+   "t1": 20.6,
+   "text": "AND SO I WENT BACK"
+  },
+  {
+   "t0": 20.6,
+   "t1": 22.01,
+   "text": "AND HE WAS LIKE, \"WHAT/IS ABOUT TO HAPPEN?\""
+  },
+  {
+   "t0": 22.01,
+   "t1": 23.36,
+   "text": "AND I SAID,/\"I'M JUST HERE"
+  },
+  {
+   "t0": 23.36,
+   "t1": 24.99,
+   "text": "TO APOLOGIZE BECAUSE/THAT WAS WEIRD.\""
+  },
+  {
+   "t0": 24.99,
+   "t1": 26.3,
+   "text": "AND HE SAID,/!RIGHT.",
+   "box": "RIGHT.",
+   "boxAt": 25.68
+  }
+ ],
+ "tags": [
+  {
+   "t0": 3.9,
+   "t1": 26.3,
+   "label": "JACKIE'S FIRST CALL"
+  }
+ ]
+}

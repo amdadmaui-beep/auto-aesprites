@@ -1,0 +1,1089 @@
+{
+ "captions": [
+  {
+   "t0": 0.0,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I WANT TO TALK",
+     "words": [
+      {
+       "w": "I",
+       "t": 0.0,
+       "e": 0.4
+      },
+      {
+       "w": "WANT",
+       "t": 0.4,
+       "e": 0.5
+      },
+      {
+       "w": "TO",
+       "t": 0.5,
+       "e": 0.6
+      },
+      {
+       "w": "TALK",
+       "t": 0.6,
+       "e": 0.76
+      }
+     ],
+     "t": 0.0
+    },
+    {
+     "kind": "small",
+     "text": "ABOUT THE",
+     "words": [
+      {
+       "w": "ABOUT",
+       "t": 0.76,
+       "e": 0.98
+      },
+      {
+       "w": "THE",
+       "t": 0.98,
+       "e": 1.2
+      }
+     ],
+     "t": 0.76
+    },
+    {
+     "kind": "lime",
+     "text": "COCOS,",
+     "words": [
+      {
+       "w": "COCOS,",
+       "t": 1.2,
+       "e": 1.9
+      }
+     ],
+     "t": 1.2
+    },
+    {
+     "kind": "small",
+     "text": "OKAY?",
+     "words": [
+      {
+       "w": "OKAY?",
+       "t": 2.06,
+       "e": 2.36
+      }
+     ],
+     "t": 2.06
+    }
+   ],
+   "t1": 2.66,
+   "text": "I WANT TO TALK ABOUT THE *COCOS,* OKAY?"
+  },
+  {
+   "t0": 2.66,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "THE DELIVERIES,",
+     "words": [
+      {
+       "w": "THE",
+       "t": 2.66,
+       "e": 2.68
+      },
+      {
+       "w": "DELIVERIES,",
+       "t": 2.68,
+       "e": 3.14
+      }
+     ],
+     "t": 2.66
+    },
+    {
+     "kind": "small",
+     "text": "THINGS, YOU KNOW?",
+     "words": [
+      {
+       "w": "THINGS,",
+       "t": 3.32,
+       "e": 4.14
+      },
+      {
+       "w": "YOU",
+       "t": 4.78,
+       "e": 4.84
+      },
+      {
+       "w": "KNOW?",
+       "t": 4.84,
+       "e": 5.06
+      }
+     ],
+     "t": 3.32
+    }
+   ],
+   "t1": 5.38,
+   "text": "THE DELIVERIES, THINGS, YOU KNOW?"
+  },
+  {
+   "t0": 5.38,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "THE DELIVERY GUYS,",
+     "words": [
+      {
+       "w": "THE",
+       "t": 5.38,
+       "e": 5.46
+      },
+      {
+       "w": "DELIVERY",
+       "t": 5.46,
+       "e": 5.88
+      },
+      {
+       "w": "GUYS,",
+       "t": 5.88,
+       "e": 6.18
+      }
+     ],
+     "t": 5.38
+    },
+    {
+     "kind": "small",
+     "text": "DO YOU LIKE THEM?",
+     "words": [
+      {
+       "w": "DO",
+       "t": 6.28,
+       "e": 6.36
+      },
+      {
+       "w": "YOU",
+       "t": 6.36,
+       "e": 6.46
+      },
+      {
+       "w": "LIKE",
+       "t": 6.46,
+       "e": 6.64
+      },
+      {
+       "w": "THEM?",
+       "t": 6.64,
+       "e": 6.94
+      }
+     ],
+     "t": 6.28
+    }
+   ],
+   "t1": 7.7,
+   "text": "THE DELIVERY GUYS, DO YOU LIKE THEM?"
+  },
+  {
+   "t0": 7.7,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "GOD,",
+     "words": [
+      {
+       "w": "GOD,",
+       "t": 7.7,
+       "e": 7.92
+      }
+     ],
+     "t": 7.7
+    },
+    {
+     "kind": "punch",
+     "text": "THEY'RE CUTE!",
+     "words": [
+      {
+       "w": "THEY'RE",
+       "t": 8.06,
+       "e": 8.5
+      },
+      {
+       "w": "CUTE!",
+       "t": 8.5,
+       "e": 8.8
+      }
+     ],
+     "t": 8.06
+    }
+   ],
+   "t1": 9.32,
+   "text": "GOD, *THEY'RE CUTE!*"
+  },
+  {
+   "t0": 9.32,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND YOU KNOW WHAT?",
+     "words": [
+      {
+       "w": "AND",
+       "t": 9.32,
+       "e": 9.42
+      },
+      {
+       "w": "YOU",
+       "t": 9.42,
+       "e": 9.54
+      },
+      {
+       "w": "KNOW",
+       "t": 9.54,
+       "e": 9.72
+      },
+      {
+       "w": "WHAT?",
+       "t": 9.72,
+       "e": 9.98
+      }
+     ],
+     "t": 9.32
+    },
+    {
+     "kind": "small",
+     "text": "I THINK I LIKE",
+     "words": [
+      {
+       "w": "I",
+       "t": 10.12,
+       "e": 10.36
+      },
+      {
+       "w": "THINK",
+       "t": 10.36,
+       "e": 10.64
+      },
+      {
+       "w": "I",
+       "t": 10.64,
+       "e": 10.94
+      },
+      {
+       "w": "LIKE",
+       "t": 10.94,
+       "e": 11.14
+      }
+     ],
+     "t": 10.12
+    },
+    {
+     "kind": "small",
+     "text": "THEIR LITTLE",
+     "words": [
+      {
+       "w": "THEIR",
+       "t": 11.14,
+       "e": 11.3
+      },
+      {
+       "w": "LITTLE",
+       "t": 11.3,
+       "e": 11.56
+      }
+     ],
+     "t": 11.14
+    },
+    {
+     "kind": "lime",
+     "text": "GOOGLY EYES.",
+     "words": [
+      {
+       "w": "GOOGLY",
+       "t": 11.56,
+       "e": 11.84
+      },
+      {
+       "w": "EYES.",
+       "t": 11.84,
+       "e": 12.26
+      }
+     ],
+     "t": 11.56
+    }
+   ],
+   "t1": 12.96,
+   "text": "AND YOU KNOW WHAT? I THINK I LIKE THEIR LITTLE *GOOGLY EYES.*"
+  },
+  {
+   "t0": 13.26,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I LIKE THEIR LITTLE",
+     "words": [
+      {
+       "w": "I",
+       "t": 13.26,
+       "e": 13.44
+      },
+      {
+       "w": "LIKE",
+       "t": 13.44,
+       "e": 13.58
+      },
+      {
+       "w": "THEIR",
+       "t": 13.58,
+       "e": 13.78
+      },
+      {
+       "w": "LITTLE",
+       "t": 13.78,
+       "e": 14.06
+      }
+     ],
+     "t": 13.26
+    },
+    {
+     "kind": "big",
+     "text": "GOOGLY EYES!",
+     "words": [
+      {
+       "w": "GOOGLY",
+       "t": 14.06,
+       "e": 14.44
+      },
+      {
+       "w": "EYES!",
+       "t": 14.44,
+       "e": 15.06
+      }
+     ],
+     "t": 14.06
+    }
+   ],
+   "t1": 15.46,
+   "text": "I LIKE THEIR LITTLE *GOOGLY EYES!*"
+  },
+  {
+   "t0": 15.46,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "YOU KNOW WHY?",
+     "words": [
+      {
+       "w": "YOU",
+       "t": 15.46,
+       "e": 15.58
+      },
+      {
+       "w": "KNOW",
+       "t": 15.58,
+       "e": 15.7
+      },
+      {
+       "w": "WHY?",
+       "t": 15.7,
+       "e": 15.96
+      }
+     ],
+     "t": 15.46
+    },
+    {
+     "kind": "small",
+     "text": "YOU KNOW WHAT?",
+     "words": [
+      {
+       "w": "YOU",
+       "t": 16.18,
+       "e": 16.26
+      },
+      {
+       "w": "KNOW",
+       "t": 16.26,
+       "e": 16.38
+      },
+      {
+       "w": "WHAT?",
+       "t": 16.38,
+       "e": 16.46
+      }
+     ],
+     "t": 16.18
+    }
+   ],
+   "t1": 16.52,
+   "text": "YOU KNOW WHY? YOU KNOW WHAT?"
+  },
+  {
+   "t0": 16.52,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I THINK THAT THEY",
+     "words": [
+      {
+       "w": "I",
+       "t": 16.52,
+       "e": 16.54
+      },
+      {
+       "w": "THINK",
+       "t": 16.54,
+       "e": 16.74
+      },
+      {
+       "w": "THAT",
+       "t": 16.74,
+       "e": 16.96
+      },
+      {
+       "w": "THEY",
+       "t": 16.96,
+       "e": 17.1
+      }
+     ],
+     "t": 16.52
+    },
+    {
+     "kind": "small",
+     "text": "SHOULD PUT GOOGLY EYES",
+     "words": [
+      {
+       "w": "SHOULD",
+       "t": 17.1,
+       "e": 17.3
+      },
+      {
+       "w": "PUT",
+       "t": 17.3,
+       "e": 17.48
+      },
+      {
+       "w": "GOOGLY",
+       "t": 17.48,
+       "e": 17.74
+      },
+      {
+       "w": "EYES",
+       "t": 17.74,
+       "e": 18.0
+      }
+     ],
+     "t": 17.1
+    },
+    {
+     "kind": "big",
+     "text": "ON ALL OF OUR CARS",
+     "words": [
+      {
+       "w": "ON",
+       "t": 18.0,
+       "e": 18.18
+      },
+      {
+       "w": "ALL",
+       "t": 18.18,
+       "e": 18.34
+      },
+      {
+       "w": "OF",
+       "t": 18.34,
+       "e": 18.5
+      },
+      {
+       "w": "OUR",
+       "t": 18.5,
+       "e": 18.68
+      },
+      {
+       "w": "CARS",
+       "t": 18.68,
+       "e": 18.96
+      }
+     ],
+     "t": 18.0
+    }
+   ],
+   "t1": 18.96,
+   "text": "I THINK THAT THEY SHOULD PUT GOOGLY EYES *ON ALL OF OUR CARS*"
+  },
+  {
+   "t0": 18.96,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND I THINK WE'D HAVE",
+     "words": [
+      {
+       "w": "AND",
+       "t": 18.96,
+       "e": 19.14
+      },
+      {
+       "w": "I",
+       "t": 19.14,
+       "e": 19.26
+      },
+      {
+       "w": "THINK",
+       "t": 19.26,
+       "e": 19.46
+      },
+      {
+       "w": "WE'D",
+       "t": 19.46,
+       "e": 19.72
+      },
+      {
+       "w": "HAVE",
+       "t": 19.72,
+       "e": 19.84
+      }
+     ],
+     "t": 18.96
+    },
+    {
+     "kind": "lime",
+     "text": "NO MORE",
+     "words": [
+      {
+       "w": "NO",
+       "t": 19.84,
+       "e": 20.16
+      },
+      {
+       "w": "MORE",
+       "t": 20.16,
+       "e": 20.66
+      }
+     ],
+     "t": 19.84
+    },
+    {
+     "kind": "big",
+     "text": "ROAD RAGE.",
+     "words": [
+      {
+       "w": "ROAD",
+       "t": 20.66,
+       "e": 20.92
+      },
+      {
+       "w": "RAGE.",
+       "t": 20.92,
+       "e": 21.16
+      }
+     ],
+     "t": 20.66
+    }
+   ],
+   "t1": 21.58,
+   "text": "AND I THINK WE'D HAVE *NO MORE* *ROAD RAGE.*"
+  },
+  {
+   "t0": 21.58,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "RIGHT? IF YOU SAW",
+     "words": [
+      {
+       "w": "RIGHT?",
+       "t": 21.58,
+       "e": 21.94
+      },
+      {
+       "w": "IF",
+       "t": 22.22,
+       "e": 22.52
+      },
+      {
+       "w": "YOU",
+       "t": 22.52,
+       "e": 22.66
+      },
+      {
+       "w": "SAW",
+       "t": 22.66,
+       "e": 22.9
+      }
+     ],
+     "t": 21.58
+    },
+    {
+     "kind": "small",
+     "text": "A CAR WITH GOOGLY EYES",
+     "words": [
+      {
+       "w": "A",
+       "t": 22.9,
+       "e": 23.1
+      },
+      {
+       "w": "CAR",
+       "t": 23.1,
+       "e": 23.28
+      },
+      {
+       "w": "WITH",
+       "t": 23.28,
+       "e": 23.5
+      },
+      {
+       "w": "GOOGLY",
+       "t": 23.5,
+       "e": 23.76
+      },
+      {
+       "w": "EYES",
+       "t": 23.76,
+       "e": 24.16
+      }
+     ],
+     "t": 22.9
+    },
+    {
+     "kind": "small",
+     "text": "AND HIS NAME WAS",
+     "words": [
+      {
+       "w": "AND",
+       "t": 24.16,
+       "e": 24.48
+      },
+      {
+       "w": "HIS",
+       "t": 24.48,
+       "e": 24.68
+      },
+      {
+       "w": "NAME",
+       "t": 24.68,
+       "e": 24.96
+      },
+      {
+       "w": "WAS",
+       "t": 24.96,
+       "e": 25.26
+      }
+     ],
+     "t": 24.16
+    },
+    {
+     "kind": "lime",
+     "text": "CALVIN,",
+     "words": [
+      {
+       "w": "CALVIN,",
+       "t": 25.26,
+       "e": 25.62
+      }
+     ],
+     "t": 25.26
+    }
+   ],
+   "t1": 26.08,
+   "text": "RIGHT? IF YOU SAW A CAR WITH GOOGLY EYES AND HIS NAME WAS *CALVIN,*"
+  },
+  {
+   "t0": 26.08,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "YOU'D BE LIKE,",
+     "words": [
+      {
+       "w": "YOU'D",
+       "t": 26.08,
+       "e": 26.3
+      },
+      {
+       "w": "BE",
+       "t": 26.3,
+       "e": 26.32
+      },
+      {
+       "w": "LIKE,",
+       "t": 26.32,
+       "e": 26.52
+      }
+     ],
+     "t": 26.08
+    },
+    {
+     "kind": "punch",
+     "text": "CALVIN!",
+     "words": [
+      {
+       "w": "CALVIN!",
+       "t": 26.68,
+       "e": 27.04
+      }
+     ],
+     "t": 26.68
+    }
+   ],
+   "t1": 27.64,
+   "text": "YOU'D BE LIKE, *CALVIN!*"
+  },
+  {
+   "t0": 27.64,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND HE'D GO...",
+     "words": [
+      {
+       "w": "AND",
+       "t": 27.64,
+       "e": 27.82
+      },
+      {
+       "w": "HE'D",
+       "t": 27.82,
+       "e": 28.06
+      },
+      {
+       "w": "GO...",
+       "t": 28.06,
+       "e": 29.18
+      }
+     ],
+     "t": 27.64
+    }
+   ],
+   "t1": 29.88,
+   "text": "AND HE'D GO..."
+  },
+  {
+   "t0": 30.94,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "RIGHT?",
+     "words": [
+      {
+       "w": "RIGHT?",
+       "t": 30.94,
+       "e": 31.46
+      }
+     ],
+     "t": 30.94
+    },
+    {
+     "kind": "small",
+     "text": "IT'S SO CUTE!",
+     "words": [
+      {
+       "w": "IT'S",
+       "t": 31.62,
+       "e": 31.8
+      },
+      {
+       "w": "SO",
+       "t": 31.8,
+       "e": 31.96
+      },
+      {
+       "w": "CUTE!",
+       "t": 31.96,
+       "e": 32.2
+      }
+     ],
+     "t": 31.62
+    }
+   ],
+   "t1": 32.64,
+   "text": "RIGHT? IT'S SO CUTE!"
+  },
+  {
+   "t0": 32.64,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "HERE WE GO,",
+     "words": [
+      {
+       "w": "HERE",
+       "t": 32.64,
+       "e": 32.76
+      },
+      {
+       "w": "WE",
+       "t": 32.76,
+       "e": 32.92
+      },
+      {
+       "w": "GO,",
+       "t": 32.92,
+       "e": 33.2
+      }
+     ],
+     "t": 32.64
+    },
+    {
+     "kind": "lime",
+     "text": "CALVIN'S ON THE ROAD!",
+     "words": [
+      {
+       "w": "CALVIN'S",
+       "t": 33.58,
+       "e": 33.78
+      },
+      {
+       "w": "ON",
+       "t": 33.78,
+       "e": 33.94
+      },
+      {
+       "w": "THE",
+       "t": 33.94,
+       "e": 34.06
+      },
+      {
+       "w": "ROAD!",
+       "t": 34.06,
+       "e": 34.36
+      }
+     ],
+     "t": 33.58
+    }
+   ],
+   "t1": 34.7,
+   "text": "HERE WE GO, *CALVIN'S ON THE ROAD!*"
+  },
+  {
+   "t0": 34.7,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "OH, HEY,",
+     "words": [
+      {
+       "w": "OH,",
+       "t": 34.7,
+       "e": 34.76
+      },
+      {
+       "w": "HEY,",
+       "t": 34.76,
+       "e": 35.22
+      }
+     ],
+     "t": 34.7
+    },
+    {
+     "kind": "small",
+     "text": "THERE'S",
+     "words": [
+      {
+       "w": "THERE'S",
+       "t": 35.54,
+       "e": 35.94
+      }
+     ],
+     "t": 35.54
+    },
+    {
+     "kind": "punch",
+     "text": "RICH!",
+     "words": [
+      {
+       "w": "RICH!",
+       "t": 35.94,
+       "e": 36.24
+      }
+     ],
+     "t": 35.94
+    }
+   ],
+   "t1": 36.52,
+   "text": "OH, HEY, THERE'S *RICH!*"
+  },
+  {
+   "t0": 36.52,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND RICH IS LIKE,",
+     "words": [
+      {
+       "w": "AND",
+       "t": 36.52,
+       "e": 36.62
+      },
+      {
+       "w": "RICH",
+       "t": 36.62,
+       "e": 36.78
+      },
+      {
+       "w": "IS",
+       "t": 36.78,
+       "e": 36.94
+      },
+      {
+       "w": "LIKE,",
+       "t": 36.94,
+       "e": 37.16
+      }
+     ],
+     "t": 36.52
+    }
+   ],
+   "t1": 37.86,
+   "text": "AND RICH IS LIKE,"
+  },
+  {
+   "t0": 38.56,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "WHAT'S WRONG",
+     "words": [
+      {
+       "w": "WHAT'S",
+       "t": 38.56,
+       "e": 38.96
+      },
+      {
+       "w": "WRONG",
+       "t": 38.96,
+       "e": 39.08
+      }
+     ],
+     "t": 38.56
+    },
+    {
+     "kind": "big",
+     "text": "WITH RICH?",
+     "words": [
+      {
+       "w": "WITH",
+       "t": 39.08,
+       "e": 39.32
+      },
+      {
+       "w": "RICH?",
+       "t": 39.32,
+       "e": 39.76
+      }
+     ],
+     "t": 39.08
+    }
+   ],
+   "t1": 40.42,
+   "text": "WHAT'S WRONG *WITH RICH?*"
+  },
+  {
+   "t0": 40.42,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "OH MAN,",
+     "words": [
+      {
+       "w": "OH",
+       "t": 40.42,
+       "e": 40.84
+      },
+      {
+       "w": "MAN,",
+       "t": 40.84,
+       "e": 41.28
+      }
+     ],
+     "t": 40.42
+    },
+    {
+     "kind": "small",
+     "text": "THAT'D BE A",
+     "words": [
+      {
+       "w": "THAT'D",
+       "t": 41.66,
+       "e": 41.9
+      },
+      {
+       "w": "BE",
+       "t": 41.9,
+       "e": 41.92
+      },
+      {
+       "w": "A",
+       "t": 41.92,
+       "e": 42.08
+      }
+     ],
+     "t": 41.66
+    },
+    {
+     "kind": "lime",
+     "text": "WONDERFUL WORLD.",
+     "words": [
+      {
+       "w": "WONDERFUL",
+       "t": 42.08,
+       "e": 42.42
+      },
+      {
+       "w": "WORLD.",
+       "t": 42.42,
+       "e": 42.92
+      }
+     ],
+     "t": 42.08
+    }
+   ],
+   "t1": 43.44,
+   "text": "OH MAN, THAT'D BE A *WONDERFUL WORLD.*"
+  },
+  {
+   "t0": 43.44,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "ANYWAY,",
+     "words": [
+      {
+       "w": "ANYWAY,",
+       "t": 43.44,
+       "e": 43.72
+      }
+     ],
+     "t": 43.44
+    },
+    {
+     "kind": "small",
+     "text": "I'LL LEAVE YOU WITH THAT.",
+     "words": [
+      {
+       "w": "I'LL",
+       "t": 43.86,
+       "e": 43.94
+      },
+      {
+       "w": "LEAVE",
+       "t": 43.94,
+       "e": 44.08
+      },
+      {
+       "w": "YOU",
+       "t": 44.08,
+       "e": 44.18
+      },
+      {
+       "w": "WITH",
+       "t": 44.18,
+       "e": 44.34
+      },
+      {
+       "w": "THAT.",
+       "t": 44.34,
+       "e": 44.62
+      }
+     ],
+     "t": 43.86
+    }
+   ],
+   "t1": 45.32,
+   "text": "ANYWAY, I'LL LEAVE YOU WITH THAT."
+  }
+ ]
+}

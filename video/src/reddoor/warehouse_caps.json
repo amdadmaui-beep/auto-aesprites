@@ -1,0 +1,1792 @@
+{
+ "segs": [
+  {
+   "i": 0,
+   "from": 1687.2,
+   "to": 1692.25,
+   "file": "C",
+   "at": 0.0
+  },
+  {
+   "i": 1,
+   "from": 1699.12,
+   "to": 1702.55,
+   "file": "C",
+   "at": 5.05
+  },
+  {
+   "i": 2,
+   "from": 1707.05,
+   "to": 1708.6,
+   "file": "C",
+   "at": 8.48
+  },
+  {
+   "i": 3,
+   "from": 1713.2,
+   "to": 1723.4,
+   "file": "A",
+   "at": 10.03
+  },
+  {
+   "i": 4,
+   "from": 1733.53,
+   "to": 1736.2,
+   "file": "A",
+   "at": 20.23
+  },
+  {
+   "i": 5,
+   "from": 1740.5,
+   "to": 1746.41,
+   "file": "B",
+   "at": 22.9
+  },
+  {
+   "i": 6,
+   "from": 1752.58,
+   "to": 1757.55,
+   "file": "B",
+   "at": 28.81
+  },
+  {
+   "i": 7,
+   "from": 1762.88,
+   "to": 1771.8,
+   "file": "B",
+   "at": 33.78
+  },
+  {
+   "i": 8,
+   "from": 1793.8,
+   "to": 1806.83,
+   "file": "B",
+   "at": 42.7
+  },
+  {
+   "i": 9,
+   "from": 1907.78,
+   "to": 1919.95,
+   "file": "B",
+   "at": 55.73
+  },
+  {
+   "i": 10,
+   "from": 1936.35,
+   "to": 1948.45,
+   "file": "B",
+   "at": 67.9
+  },
+  {
+   "i": 11,
+   "from": 1949.85,
+   "to": 1954.62,
+   "file": "B",
+   "at": 80.0
+  },
+  {
+   "i": 12,
+   "from": 1961.68,
+   "to": 1963.3,
+   "file": "B",
+   "at": 84.77
+  }
+ ],
+ "talkEnd": 86.39,
+ "caps": [
+  {
+   "s": 0.0,
+   "e": 2.12,
+   "voice": "real",
+   "words": [
+    {
+     "w": "Oh,",
+     "s": 0.0,
+     "e": 0.14,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "akala",
+     "s": 0.2,
+     "e": 0.9,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ko",
+     "s": 0.9,
+     "e": 0.98,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ba",
+     "s": 0.98,
+     "e": 1.02,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "nandito",
+     "s": 1.02,
+     "e": 1.38,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ka",
+     "s": 1.38,
+     "e": 1.48,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "na",
+     "s": 1.48,
+     "e": 1.54,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "sa",
+     "s": 1.54,
+     "e": 1.66,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "aisle",
+     "s": 1.66,
+     "e": 1.86,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "M?",
+     "s": 1.86,
+     "e": 2.12,
+     "red": true,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 3.26,
+   "e": 4.9,
+   "voice": null,
+   "words": [
+    {
+     "w": "Sabi",
+     "s": 3.26,
+     "e": 3.66,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ni",
+     "s": 3.66,
+     "e": 3.68,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "Eric",
+     "s": 3.68,
+     "e": 4.0,
+     "red": true,
+     "big": false
+    },
+    {
+     "w": "sa",
+     "s": 4.0,
+     "e": 4.24,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "kabilang",
+     "s": 4.24,
+     "e": 4.58,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "linya.",
+     "s": 4.58,
+     "e": 4.9,
+     "red": false,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 4.96,
+   "e": 6.7,
+   "voice": "real",
+   "words": [
+    {
+     "w": "Nakatambay",
+     "s": 4.96,
+     "e": 5.62,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ako",
+     "s": 5.62,
+     "e": 5.74,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "dito",
+     "s": 5.74,
+     "e": 6.02,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "sa",
+     "s": 6.02,
+     "e": 6.1,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "labas",
+     "s": 6.1,
+     "e": 6.4,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ng",
+     "s": 6.4,
+     "e": 6.46,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "gate.",
+     "s": 6.46,
+     "e": 6.7,
+     "red": false,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 6.8,
+   "e": 8.12,
+   "voice": "real",
+   "words": [
+    {
+     "w": "Basang-basa",
+     "s": 6.8,
+     "e": 7.3,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "na",
+     "s": 7.3,
+     "e": 7.5,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ako",
+     "s": 7.5,
+     "e": 7.66,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "sa",
+     "s": 7.66,
+     "e": 7.8,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ulan.",
+     "s": 7.8,
+     "e": 8.12,
+     "red": false,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 8.5,
+   "e": 9.78,
+   "voice": null,
+   "words": [
+    {
+     "w": "Nanlamig",
+     "s": 8.5,
+     "e": 8.9,
+     "red": true,
+     "big": false
+    },
+    {
+     "w": "ang",
+     "s": 8.9,
+     "e": 8.98,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "buong",
+     "s": 8.98,
+     "e": 9.2,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "katawan",
+     "s": 9.2,
+     "e": 9.54,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ko.",
+     "s": 9.54,
+     "e": 9.78,
+     "red": false,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 9.92,
+   "e": 12.68,
+   "voice": null,
+   "words": [
+    {
+     "w": "Nagsalita",
+     "s": 9.92,
+     "e": 10.7,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ulit",
+     "s": 10.7,
+     "e": 11.02,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "yung",
+     "s": 11.02,
+     "e": 11.14,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "boses",
+     "s": 11.14,
+     "e": 11.46,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ni",
+     "s": 11.46,
+     "e": 11.62,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "Eric",
+     "s": 11.62,
+     "e": 11.92,
+     "red": true,
+     "big": false
+    },
+    {
+     "w": "sa",
+     "s": 11.92,
+     "e": 12.14,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "kabilang",
+     "s": 12.14,
+     "e": 12.5,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "aisle",
+     "s": 12.5,
+     "e": 12.68,
+     "red": false,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 14.4,
+   "e": 16.08,
+   "voice": "fake",
+   "words": [
+    {
+     "w": "Sino",
+     "s": 14.4,
+     "e": 14.8,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "yung",
+     "s": 14.8,
+     "e": 14.88,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "kausap",
+     "s": 14.88,
+     "e": 15.26,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "mo",
+     "s": 15.26,
+     "e": 15.32,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "sa",
+     "s": 15.32,
+     "e": 15.44,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "phone,",
+     "s": 15.44,
+     "e": 15.86,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "pre?",
+     "s": 15.96,
+     "e": 16.08,
+     "red": false,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 17.96,
+   "e": 20.0,
+   "voice": null,
+   "words": [
+    {
+     "w": "Napatay",
+     "s": 17.96,
+     "e": 18.36,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ko",
+     "s": 18.36,
+     "e": 18.46,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "agad",
+     "s": 18.46,
+     "e": 18.74,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "yung",
+     "s": 18.74,
+     "e": 18.84,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "tawag",
+     "s": 18.84,
+     "e": 19.28,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ng",
+     "s": 19.28,
+     "e": 19.32,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "totoong",
+     "s": 19.32,
+     "e": 19.72,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "Eric",
+     "s": 19.72,
+     "e": 20.0,
+     "red": true,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 20.18,
+   "e": 21.0,
+   "voice": null,
+   "words": [
+    {
+     "w": "Ang",
+     "s": 20.18,
+     "e": 20.3,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "bigat",
+     "s": 20.3,
+     "e": 20.6,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ng",
+     "s": 20.6,
+     "e": 20.68,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "paa,",
+     "s": 20.68,
+     "e": 21.0,
+     "red": false,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 21.08,
+   "e": 22.78,
+   "voice": null,
+   "words": [
+    {
+     "w": "parang",
+     "s": 21.08,
+     "e": 21.52,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "kinakaladkad",
+     "s": 21.52,
+     "e": 22.26,
+     "red": true,
+     "big": false
+    },
+    {
+     "w": "yung",
+     "s": 22.26,
+     "e": 22.5,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "isa",
+     "s": 22.5,
+     "e": 22.78,
+     "red": false,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 22.96,
+   "e": 24.34,
+   "voice": "fake",
+   "words": [
+    {
+     "w": "Pre,",
+     "s": 22.96,
+     "e": 23.34,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "asan",
+     "s": 23.54,
+     "e": 24.1,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ka",
+     "s": 24.1,
+     "e": 24.2,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "na?",
+     "s": 24.2,
+     "e": 24.34,
+     "red": false,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 24.9,
+   "e": 26.28,
+   "voice": "fake",
+   "words": [
+    {
+     "w": "Akala",
+     "s": 24.9,
+     "e": 25.3,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ko",
+     "s": 25.3,
+     "e": 25.4,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ba",
+     "s": 25.4,
+     "e": 25.52,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "tutulungan",
+     "s": 25.52,
+     "e": 26.02,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "mo",
+     "s": 26.02,
+     "e": 26.1,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "'ko?",
+     "s": 26.1,
+     "e": 26.28,
+     "red": false,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 27.12,
+   "e": 28.66,
+   "voice": null,
+   "words": [
+    {
+     "w": "Nasa",
+     "s": 27.12,
+     "e": 27.52,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "aisle",
+     "s": 27.52,
+     "e": 27.9,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "L",
+     "s": 27.9,
+     "e": 28.3,
+     "red": true,
+     "big": false
+    },
+    {
+     "w": "na",
+     "s": 28.3,
+     "e": 28.46,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "siya.",
+     "s": 28.46,
+     "e": 28.66,
+     "red": false,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 29.2,
+   "e": 31.18,
+   "voice": null,
+   "words": [
+    {
+     "w": "Nang",
+     "s": 29.2,
+     "e": 29.48,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "sumilip",
+     "s": 29.48,
+     "e": 29.88,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ako",
+     "s": 29.88,
+     "e": 30.0,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "sa",
+     "s": 30.0,
+     "e": 30.16,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "maliit",
+     "s": 30.16,
+     "e": 30.52,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "na",
+     "s": 30.52,
+     "e": 30.58,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "puwang",
+     "s": 30.58,
+     "e": 30.98,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "sa",
+     "s": 30.98,
+     "e": 31.18,
+     "red": false,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 31.18,
+   "e": 33.6,
+   "voice": null,
+   "words": [
+    {
+     "w": "ilalim,",
+     "s": 31.18,
+     "e": 31.9,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "nakita",
+     "s": 31.92,
+     "e": 32.62,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ko",
+     "s": 32.62,
+     "e": 32.76,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "yung",
+     "s": 32.76,
+     "e": 32.96,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "sapatos",
+     "s": 32.96,
+     "e": 33.34,
+     "red": true,
+     "big": false
+    },
+    {
+     "w": "niya.",
+     "s": 33.34,
+     "e": 33.6,
+     "red": false,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 33.6,
+   "e": 35.8,
+   "voice": null,
+   "words": [
+    {
+     "w": "Pero",
+     "s": 33.6,
+     "e": 33.9,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "baliktad",
+     "s": 33.9,
+     "e": 35.06,
+     "red": false,
+     "big": true
+    },
+    {
+     "w": "yung",
+     "s": 35.06,
+     "e": 35.28,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "suot",
+     "s": 35.28,
+     "e": 35.56,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "niya.",
+     "s": 35.56,
+     "e": 35.8,
+     "red": false,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 36.44,
+   "e": 39.08,
+   "voice": null,
+   "words": [
+    {
+     "w": "Yung",
+     "s": 36.44,
+     "e": 37.0,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "kaliwang",
+     "s": 37.0,
+     "e": 37.3,
+     "red": true,
+     "big": false
+    },
+    {
+     "w": "sapatos",
+     "s": 37.3,
+     "e": 38.04,
+     "red": true,
+     "big": false
+    },
+    {
+     "w": "nasa",
+     "s": 38.04,
+     "e": 38.4,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "kanang",
+     "s": 38.4,
+     "e": 38.76,
+     "red": true,
+     "big": false
+    },
+    {
+     "w": "paa.",
+     "s": 38.76,
+     "e": 39.08,
+     "red": false,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 39.38,
+   "e": 42.64,
+   "voice": null,
+   "words": [
+    {
+     "w": "Kaya",
+     "s": 39.38,
+     "e": 39.94,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "pala",
+     "s": 39.94,
+     "e": 40.22,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "parang",
+     "s": 40.22,
+     "e": 40.52,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "kinakaladkad",
+     "s": 40.52,
+     "e": 41.26,
+     "red": true,
+     "big": false
+    },
+    {
+     "w": "niya",
+     "s": 41.26,
+     "e": 41.52,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "habang",
+     "s": 41.52,
+     "e": 41.96,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "naglalakad.",
+     "s": 41.96,
+     "e": 42.64,
+     "red": false,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 42.7,
+   "e": 46.54,
+   "voice": null,
+   "words": [
+    {
+     "w": "Yung",
+     "s": 42.7,
+     "e": 43.16,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "Eric",
+     "s": 43.16,
+     "e": 43.54,
+     "red": true,
+     "big": false
+    },
+    {
+     "w": "na",
+     "s": 43.54,
+     "e": 43.7,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "nasa",
+     "s": 43.7,
+     "e": 43.96,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "kabilang",
+     "s": 43.96,
+     "e": 44.34,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "side",
+     "s": 44.34,
+     "e": 44.5,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ng",
+     "s": 44.5,
+     "e": 44.64,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "pallet",
+     "s": 44.64,
+     "e": 45.04,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ko,",
+     "s": 45.04,
+     "e": 45.26,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "biglang",
+     "s": 45.26,
+     "e": 46.0,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "tumigil",
+     "s": 46.0,
+     "e": 46.54,
+     "red": false,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 48.44,
+   "e": 50.5,
+   "voice": null,
+   "words": [
+    {
+     "w": "Narinig",
+     "s": 48.44,
+     "e": 49.0,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ko",
+     "s": 49.0,
+     "e": 49.1,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "yung",
+     "s": 49.1,
+     "e": 49.26,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "leeg",
+     "s": 49.26,
+     "e": 49.46,
+     "red": true,
+     "big": false
+    },
+    {
+     "w": "niya",
+     "s": 49.46,
+     "e": 49.64,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "na",
+     "s": 49.64,
+     "e": 49.7,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "parang",
+     "s": 49.7,
+     "e": 50.06,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "tumunog",
+     "s": 50.06,
+     "e": 50.5,
+     "red": false,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 50.5,
+   "e": 51.58,
+   "voice": null,
+   "words": [
+    {
+     "w": "na",
+     "s": 50.5,
+     "e": 50.56,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "para",
+     "s": 50.56,
+     "e": 50.78,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "bang",
+     "s": 50.78,
+     "e": 51.04,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "binabali",
+     "s": 51.04,
+     "e": 51.58,
+     "red": false,
+     "big": true
+    }
+   ]
+  },
+  {
+   "s": 52.14,
+   "e": 55.52,
+   "voice": null,
+   "words": [
+    {
+     "w": "Tapos",
+     "s": 52.14,
+     "e": 52.7,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "naglakad",
+     "s": 52.7,
+     "e": 53.14,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "siya",
+     "s": 53.14,
+     "e": 53.28,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ng",
+     "s": 53.28,
+     "e": 53.38,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "mabilis",
+     "s": 53.38,
+     "e": 53.86,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "papunta",
+     "s": 53.86,
+     "e": 54.28,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "sa",
+     "s": 54.28,
+     "e": 54.44,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "direksyon",
+     "s": 54.44,
+     "e": 54.98,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ng",
+     "s": 54.98,
+     "e": 55.1,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "main",
+     "s": 55.1,
+     "e": 55.3,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "door.",
+     "s": 55.3,
+     "e": 55.52,
+     "red": false,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 57.32,
+   "e": 60.4,
+   "voice": null,
+   "words": [
+    {
+     "w": "Pero",
+     "s": 57.32,
+     "e": 58.04,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "nung",
+     "s": 58.04,
+     "e": 58.76,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "zinoom",
+     "s": 58.76,
+     "e": 59.08,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ni",
+     "s": 59.08,
+     "e": 59.2,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "Kuya",
+     "s": 59.2,
+     "e": 59.5,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "Romy",
+     "s": 59.5,
+     "e": 59.84,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "yung",
+     "s": 59.84,
+     "e": 60.04,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "footage",
+     "s": 60.04,
+     "e": 60.4,
+     "red": false,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 60.4,
+   "e": 62.7,
+   "voice": null,
+   "words": [
+    {
+     "w": "doon",
+     "s": 60.4,
+     "e": 60.82,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "sa",
+     "s": 60.82,
+     "e": 60.94,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "part",
+     "s": 60.94,
+     "e": 61.2,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "na",
+     "s": 61.2,
+     "e": 61.4,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "naglakad",
+     "s": 61.4,
+     "e": 61.94,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "pa",
+     "s": 61.94,
+     "e": 61.98,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "palayo",
+     "s": 61.98,
+     "e": 62.44,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "yung",
+     "s": 62.44,
+     "e": 62.7,
+     "red": false,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 62.7,
+   "e": 65.24,
+   "voice": null,
+   "words": [
+    {
+     "w": "entity",
+     "s": 62.7,
+     "e": 63.22,
+     "red": true,
+     "big": false
+    },
+    {
+     "w": "nung",
+     "s": 63.22,
+     "e": 64.08,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "kumalabog",
+     "s": 64.08,
+     "e": 64.66,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ang",
+     "s": 64.66,
+     "e": 64.76,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "pinto,",
+     "s": 64.76,
+     "e": 65.24,
+     "red": false,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 65.3,
+   "e": 67.5,
+   "voice": null,
+   "words": [
+    {
+     "w": "nanlamig",
+     "s": 65.3,
+     "e": 66.32,
+     "red": true,
+     "big": false
+    },
+    {
+     "w": "kaming",
+     "s": 66.32,
+     "e": 66.56,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "tatlo",
+     "s": 66.56,
+     "e": 66.92,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "sa",
+     "s": 66.92,
+     "e": 67.14,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "office",
+     "s": 67.14,
+     "e": 67.5,
+     "red": false,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 67.5,
+   "e": 72.86,
+   "voice": null,
+   "words": [
+    {
+     "w": "Nakatalikod",
+     "s": 67.5,
+     "e": 68.86,
+     "red": false,
+     "big": true
+    },
+    {
+     "w": "yung",
+     "s": 68.86,
+     "e": 69.06,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "buong",
+     "s": 69.06,
+     "e": 69.36,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "katawan",
+     "s": 69.36,
+     "e": 69.78,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "niya",
+     "s": 69.78,
+     "e": 70.0,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "habang",
+     "s": 70.0,
+     "e": 70.52,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "naglalakad",
+     "s": 70.52,
+     "e": 71.22,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "palayo",
+     "s": 71.22,
+     "e": 71.7,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "papunta",
+     "s": 71.7,
+     "e": 72.24,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "sa",
+     "s": 72.24,
+     "e": 72.46,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "pinto.",
+     "s": 72.46,
+     "e": 72.86,
+     "red": false,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 73.6,
+   "e": 76.78,
+   "voice": null,
+   "words": [
+    {
+     "w": "Pero",
+     "s": 73.6,
+     "e": 74.32,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "yung",
+     "s": 74.32,
+     "e": 74.72,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "mukha",
+     "s": 74.72,
+     "e": 75.08,
+     "red": true,
+     "big": false
+    },
+    {
+     "w": "niya",
+     "s": 75.08,
+     "e": 75.52,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "nakaharap",
+     "s": 75.52,
+     "e": 76.26,
+     "red": true,
+     "big": false
+    },
+    {
+     "w": "pa",
+     "s": 76.26,
+     "e": 76.32,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "rin",
+     "s": 76.32,
+     "e": 76.62,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "sa",
+     "s": 76.62,
+     "e": 76.78,
+     "red": false,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 76.78,
+   "e": 79.88,
+   "voice": null,
+   "words": [
+    {
+     "w": "direksyon",
+     "s": 76.78,
+     "e": 77.4,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "kung",
+     "s": 77.4,
+     "e": 78.42,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "saan",
+     "s": 78.42,
+     "e": 78.94,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ako",
+     "s": 78.94,
+     "e": 79.04,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "nagtatago.",
+     "s": 79.04,
+     "e": 79.88,
+     "red": false,
+     "big": true
+    }
+   ]
+  },
+  {
+   "s": 79.88,
+   "e": 81.52,
+   "voice": null,
+   "words": [
+    {
+     "w": "Pina-clear",
+     "s": 79.88,
+     "e": 80.62,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ko",
+     "s": 80.62,
+     "e": 80.82,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "na",
+     "s": 80.82,
+     "e": 80.94,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "locker",
+     "s": 80.94,
+     "e": 81.24,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ko",
+     "s": 81.24,
+     "e": 81.52,
+     "red": false,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 81.6,
+   "e": 84.04,
+   "voice": null,
+   "words": [
+    {
+     "w": "Nag-email",
+     "s": 81.6,
+     "e": 82.3,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "na",
+     "s": 82.3,
+     "e": 82.38,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ako",
+     "s": 82.38,
+     "e": 82.54,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ng",
+     "s": 82.54,
+     "e": 82.68,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "immediate",
+     "s": 82.68,
+     "e": 83.14,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "resignation",
+     "s": 83.14,
+     "e": 84.04,
+     "red": true,
+     "big": false
+    }
+   ]
+  },
+  {
+   "s": 85.3,
+   "e": 85.78,
+   "voice": null,
+   "words": [
+    {
+     "w": "Creepy",
+     "s": 85.3,
+     "e": 85.56,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "nun",
+     "s": 85.56,
+     "e": 85.66,
+     "red": false,
+     "big": false
+    },
+    {
+     "w": "ha?",
+     "s": 85.66,
+     "e": 85.78,
+     "red": false,
+     "big": false
+    }
+   ]
+  }
+ ]
+}

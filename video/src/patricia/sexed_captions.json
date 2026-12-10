@@ -1,0 +1,963 @@
+{
+ "captions": [
+  {
+   "t0": 0.0,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "MY GRANDFATHER,",
+     "words": [
+      {
+       "w": "MY",
+       "t": 0.1,
+       "e": 0.25
+      },
+      {
+       "w": "GRANDFATHER,",
+       "t": 0.12,
+       "e": 0.68
+      }
+     ],
+     "t": 0.1
+    },
+    {
+     "kind": "small",
+     "text": "HE GAVE ME A",
+     "words": [
+      {
+       "w": "HE",
+       "t": 1.1,
+       "e": 1.78
+      },
+      {
+       "w": "GAVE",
+       "t": 1.78,
+       "e": 2.2
+      },
+      {
+       "w": "ME",
+       "t": 2.2,
+       "e": 2.52
+      },
+      {
+       "w": "A",
+       "t": 2.52,
+       "e": 2.8
+      }
+     ],
+     "t": 1.1
+    },
+    {
+     "kind": "lime",
+     "text": "SEX ED BOOK FROM THE 1950s.",
+     "words": [
+      {
+       "w": "SEX",
+       "t": 2.8,
+       "e": 3.22
+      },
+      {
+       "w": "ED",
+       "t": 3.22,
+       "e": 3.52
+      },
+      {
+       "w": "BOOK",
+       "t": 3.52,
+       "e": 3.8
+      },
+      {
+       "w": "FROM",
+       "t": 3.8,
+       "e": 4.2
+      },
+      {
+       "w": "THE",
+       "t": 4.2,
+       "e": 4.38
+      },
+      {
+       "w": "1950s.",
+       "t": 4.38,
+       "e": 5.6
+      }
+     ],
+     "t": 2.8
+    }
+   ],
+   "t1": 5.6,
+   "text": "MY GRANDFATHER, HE GAVE ME A *SEX ED BOOK FROM THE 1950s.*"
+  },
+  {
+   "t0": 5.6,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I WORK AS A",
+     "words": [
+      {
+       "w": "I",
+       "t": 5.6,
+       "e": 6.18
+      },
+      {
+       "w": "WORK",
+       "t": 6.18,
+       "e": 7.68
+      },
+      {
+       "w": "AS",
+       "t": 7.68,
+       "e": 8.0
+      },
+      {
+       "w": "A",
+       "t": 8.0,
+       "e": 8.14
+      }
+     ],
+     "t": 5.6
+    },
+    {
+     "kind": "big",
+     "text": "SEXUAL CONSENT EDUCATOR.",
+     "words": [
+      {
+       "w": "SEXUAL",
+       "t": 8.14,
+       "e": 8.62
+      },
+      {
+       "w": "CONSENT",
+       "t": 8.62,
+       "e": 9.02
+      },
+      {
+       "w": "EDUCATOR.",
+       "t": 9.02,
+       "e": 9.7
+      }
+     ],
+     "t": 8.14
+    }
+   ],
+   "t1": 10.4,
+   "text": "I WORK AS A *SEXUAL CONSENT EDUCATOR.*"
+  },
+  {
+   "t0": 10.7,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "SO HE THOUGHT THAT THIS",
+     "words": [
+      {
+       "w": "SO",
+       "t": 10.9,
+       "e": 11.7
+      },
+      {
+       "w": "HE",
+       "t": 11.7,
+       "e": 11.94
+      },
+      {
+       "w": "THOUGHT",
+       "t": 11.94,
+       "e": 12.28
+      },
+      {
+       "w": "THAT",
+       "t": 12.28,
+       "e": 12.8
+      },
+      {
+       "w": "THIS",
+       "t": 12.8,
+       "e": 12.96
+      }
+     ],
+     "t": 10.9
+    },
+    {
+     "kind": "small",
+     "text": "WOULD BE GOOD FOR MY WORK.",
+     "words": [
+      {
+       "w": "WOULD",
+       "t": 12.96,
+       "e": 13.08
+      },
+      {
+       "w": "BE",
+       "t": 13.08,
+       "e": 13.24
+      },
+      {
+       "w": "GOOD",
+       "t": 13.24,
+       "e": 13.54
+      },
+      {
+       "w": "FOR",
+       "t": 13.54,
+       "e": 14.04
+      },
+      {
+       "w": "MY",
+       "t": 14.04,
+       "e": 14.56
+      },
+      {
+       "w": "WORK.",
+       "t": 14.56,
+       "e": 14.98
+      }
+     ],
+     "t": 12.96
+    }
+   ],
+   "t1": 15.28,
+   "text": "SO HE THOUGHT THAT THIS WOULD BE GOOD FOR MY WORK."
+  },
+  {
+   "t0": 15.28,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND I'D LIKE TO SHARE",
+     "words": [
+      {
+       "w": "AND",
+       "t": 15.28,
+       "e": 16.0
+      },
+      {
+       "w": "I'D",
+       "t": 16.0,
+       "e": 16.74
+      },
+      {
+       "w": "LIKE",
+       "t": 16.74,
+       "e": 16.92
+      },
+      {
+       "w": "TO",
+       "t": 16.92,
+       "e": 17.06
+      },
+      {
+       "w": "SHARE",
+       "t": 17.06,
+       "e": 17.38
+      }
+     ],
+     "t": 15.28
+    },
+    {
+     "kind": "small",
+     "text": "SOME OF THIS WITH YOU.",
+     "words": [
+      {
+       "w": "SOME",
+       "t": 17.38,
+       "e": 17.92
+      },
+      {
+       "w": "OF",
+       "t": 17.92,
+       "e": 18.06
+      },
+      {
+       "w": "THIS",
+       "t": 18.06,
+       "e": 18.22
+      },
+      {
+       "w": "WITH",
+       "t": 18.22,
+       "e": 18.46
+      },
+      {
+       "w": "YOU.",
+       "t": 18.46,
+       "e": 18.76
+      }
+     ],
+     "t": 17.38
+    }
+   ],
+   "t1": 19.46,
+   "text": "AND I'D LIKE TO SHARE SOME OF THIS WITH YOU."
+  },
+  {
+   "t0": 19.64,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "MALE SPERM SWIMS FASTER",
+     "words": [
+      {
+       "w": "MALE",
+       "t": 19.84,
+       "e": 20.64
+      },
+      {
+       "w": "SPERM",
+       "t": 20.64,
+       "e": 21.0
+      },
+      {
+       "w": "SWIMS",
+       "t": 21.0,
+       "e": 22.6
+      },
+      {
+       "w": "FASTER",
+       "t": 22.6,
+       "e": 23.36
+      }
+     ],
+     "t": 19.84
+    },
+    {
+     "kind": "small",
+     "text": "THAN FEMALE SPERM",
+     "words": [
+      {
+       "w": "THAN",
+       "t": 23.36,
+       "e": 23.72
+      },
+      {
+       "w": "FEMALE",
+       "t": 23.72,
+       "e": 24.18
+      },
+      {
+       "w": "SPERM",
+       "t": 24.18,
+       "e": 24.62
+      }
+     ],
+     "t": 23.36
+    }
+   ],
+   "t1": 24.62,
+   "text": "MALE SPERM SWIMS FASTER THAN FEMALE SPERM"
+  },
+  {
+   "t0": 24.62,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "BECAUSE BOYS ARE",
+     "words": [
+      {
+       "w": "BECAUSE",
+       "t": 24.62,
+       "e": 25.8
+      },
+      {
+       "w": "BOYS",
+       "t": 25.8,
+       "e": 28.12
+      },
+      {
+       "w": "ARE",
+       "t": 28.12,
+       "e": 28.44
+      }
+     ],
+     "t": 24.62
+    },
+    {
+     "kind": "lime",
+     "text": "MORE ATHLETIC.",
+     "words": [
+      {
+       "w": "MORE",
+       "t": 28.44,
+       "e": 28.7
+      },
+      {
+       "w": "ATHLETIC.",
+       "t": 28.7,
+       "e": 29.22
+      }
+     ],
+     "t": 28.44
+    }
+   ],
+   "t1": 29.92,
+   "text": "BECAUSE BOYS ARE *MORE ATHLETIC.*"
+  },
+  {
+   "t0": 31.3,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "ALSO,",
+     "words": [
+      {
+       "w": "ALSO,",
+       "t": 31.5,
+       "e": 32.58
+      }
+     ],
+     "t": 31.5
+    },
+    {
+     "kind": "lime",
+     "text": "THE FEMALE SPERM",
+     "words": [
+      {
+       "w": "THE",
+       "t": 32.58,
+       "e": 33.22
+      },
+      {
+       "w": "FEMALE",
+       "t": 33.22,
+       "e": 33.66
+      },
+      {
+       "w": "SPERM",
+       "t": 33.66,
+       "e": 34.1
+      }
+     ],
+     "t": 32.58
+    },
+    {
+     "kind": "punch",
+     "text": "IS IN THE KITCHEN.",
+     "words": [
+      {
+       "w": "IS",
+       "t": 34.1,
+       "e": 34.42
+      },
+      {
+       "w": "IN",
+       "t": 34.42,
+       "e": 34.58
+      },
+      {
+       "w": "THE",
+       "t": 34.58,
+       "e": 34.7
+      },
+      {
+       "w": "KITCHEN.",
+       "t": 34.7,
+       "e": 35.1
+      }
+     ],
+     "t": 34.1
+    }
+   ],
+   "t1": 35.8,
+   "text": "ALSO, *THE FEMALE SPERM* *IS IN THE KITCHEN.*"
+  },
+  {
+   "t0": 40.68,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "ORGASM IS",
+     "words": [
+      {
+       "w": "ORGASM",
+       "t": 40.88,
+       "e": 41.52
+      },
+      {
+       "w": "IS",
+       "t": 41.52,
+       "e": 42.02
+      }
+     ],
+     "t": 40.88
+    },
+    {
+     "kind": "big",
+     "text": "NOT EVEN LISTED.",
+     "words": [
+      {
+       "w": "NOT",
+       "t": 42.02,
+       "e": 42.32
+      },
+      {
+       "w": "EVEN",
+       "t": 42.32,
+       "e": 42.56
+      },
+      {
+       "w": "LISTED.",
+       "t": 42.56,
+       "e": 43.06
+      }
+     ],
+     "t": 42.02
+    }
+   ],
+   "t1": 43.76,
+   "text": "ORGASM IS *NOT EVEN LISTED.*"
+  },
+  {
+   "t0": 44.2,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I GUESS THEY SPOKE",
+     "words": [
+      {
+       "w": "I",
+       "t": 44.4,
+       "e": 45.22
+      },
+      {
+       "w": "GUESS",
+       "t": 45.22,
+       "e": 45.44
+      },
+      {
+       "w": "THEY",
+       "t": 45.44,
+       "e": 45.6
+      },
+      {
+       "w": "SPOKE",
+       "t": 45.6,
+       "e": 45.88
+      }
+     ],
+     "t": 44.4
+    },
+    {
+     "kind": "punch",
+     "text": "TO MY EX.",
+     "words": [
+      {
+       "w": "TO",
+       "t": 45.88,
+       "e": 46.16
+      },
+      {
+       "w": "MY",
+       "t": 46.16,
+       "e": 46.36
+      },
+      {
+       "w": "EX.",
+       "t": 46.36,
+       "e": 46.68
+      }
+     ],
+     "t": 45.88
+    }
+   ],
+   "t1": 47.38,
+   "text": "I GUESS THEY SPOKE *TO MY EX.*"
+  },
+  {
+   "t0": 51.74,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "APPARENTLY, WE USED TO",
+     "words": [
+      {
+       "w": "APPARENTLY,",
+       "t": 51.94,
+       "e": 52.82
+      },
+      {
+       "w": "WE",
+       "t": 52.82,
+       "e": 53.7
+      },
+      {
+       "w": "USED",
+       "t": 53.7,
+       "e": 54.44
+      },
+      {
+       "w": "TO",
+       "t": 54.44,
+       "e": 54.58
+      }
+     ],
+     "t": 51.94
+    },
+    {
+     "kind": "small",
+     "text": "TEST FOR PREGNANCY",
+     "words": [
+      {
+       "w": "TEST",
+       "t": 54.58,
+       "e": 54.88
+      },
+      {
+       "w": "FOR",
+       "t": 54.88,
+       "e": 55.24
+      },
+      {
+       "w": "PREGNANCY",
+       "t": 55.24,
+       "e": 55.72
+      }
+     ],
+     "t": 54.58
+    }
+   ],
+   "t1": 55.72,
+   "text": "APPARENTLY, WE USED TO TEST FOR PREGNANCY"
+  },
+  {
+   "t0": 55.72,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "BY INSERTING A WOMAN'S URINE",
+     "words": [
+      {
+       "w": "BY",
+       "t": 55.72,
+       "e": 57.24
+      },
+      {
+       "w": "INSERTING",
+       "t": 57.24,
+       "e": 58.2
+      },
+      {
+       "w": "A",
+       "t": 58.2,
+       "e": 58.6
+      },
+      {
+       "w": "WOMAN'S",
+       "t": 58.6,
+       "e": 59.26
+      },
+      {
+       "w": "URINE",
+       "t": 59.26,
+       "e": 59.56
+      }
+     ],
+     "t": 55.72
+    },
+    {
+     "kind": "lime",
+     "text": "INTO A FROG.",
+     "words": [
+      {
+       "w": "INTO",
+       "t": 59.56,
+       "e": 60.1
+      },
+      {
+       "w": "A",
+       "t": 60.1,
+       "e": 60.3
+      },
+      {
+       "w": "FROG.",
+       "t": 60.3,
+       "e": 60.66
+      }
+     ],
+     "t": 59.56
+    }
+   ],
+   "t1": 61.36,
+   "text": "BY INSERTING A WOMAN'S URINE *INTO A FROG.*"
+  },
+  {
+   "t0": 61.92,
+   "lines": [
+    {
+     "kind": "lime",
+     "text": "ANIMAL TESTING",
+     "words": [
+      {
+       "w": "ANIMAL",
+       "t": 62.12,
+       "e": 63.0
+      },
+      {
+       "w": "TESTING",
+       "t": 63.0,
+       "e": 63.42
+      }
+     ],
+     "t": 62.12
+    },
+    {
+     "kind": "punch",
+     "text": "REALLY PISSES ME OFF.",
+     "words": [
+      {
+       "w": "REALLY",
+       "t": 63.42,
+       "e": 63.76
+      },
+      {
+       "w": "PISSES",
+       "t": 63.76,
+       "e": 64.24
+      },
+      {
+       "w": "ME",
+       "t": 64.24,
+       "e": 64.32
+      },
+      {
+       "w": "OFF.",
+       "t": 64.32,
+       "e": 64.54
+      }
+     ],
+     "t": 63.42
+    }
+   ],
+   "t1": 64.54,
+   "text": "*ANIMAL TESTING* *REALLY PISSES ME OFF.*"
+  },
+  {
+   "t0": 64.54,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "BUT YES,",
+     "words": [
+      {
+       "w": "BUT",
+       "t": 64.54,
+       "e": 66.6
+      },
+      {
+       "w": "YES,",
+       "t": 66.6,
+       "e": 66.92
+      }
+     ],
+     "t": 64.54
+    },
+    {
+     "kind": "lime",
+     "text": "THIS CHAPTER",
+     "words": [
+      {
+       "w": "THIS",
+       "t": 66.92,
+       "e": 67.36
+      },
+      {
+       "w": "CHAPTER",
+       "t": 67.36,
+       "e": 67.74
+      }
+     ],
+     "t": 66.92
+    },
+    {
+     "kind": "punch",
+     "text": "WAS RIVETING.",
+     "words": [
+      {
+       "w": "WAS",
+       "t": 67.74,
+       "e": 68.22
+      },
+      {
+       "w": "RIVETING.",
+       "t": 68.22,
+       "e": 68.66
+      }
+     ],
+     "t": 67.74
+    }
+   ],
+   "t1": 69.36,
+   "text": "BUT YES, *THIS CHAPTER* *WAS RIVETING.*"
+  },
+  {
+   "t0": 73.76,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND LASTLY,",
+     "words": [
+      {
+       "w": "AND",
+       "t": 73.96,
+       "e": 74.72
+      },
+      {
+       "w": "LASTLY,",
+       "t": 74.72,
+       "e": 75.22
+      }
+     ],
+     "t": 73.96
+    },
+    {
+     "kind": "small",
+     "text": "I HAVE TO POINT OUT,",
+     "words": [
+      {
+       "w": "I",
+       "t": 75.22,
+       "e": 76.2
+      },
+      {
+       "w": "HAVE",
+       "t": 76.2,
+       "e": 76.34
+      },
+      {
+       "w": "TO",
+       "t": 76.34,
+       "e": 76.6
+      },
+      {
+       "w": "POINT",
+       "t": 76.6,
+       "e": 76.84
+      },
+      {
+       "w": "OUT,",
+       "t": 76.84,
+       "e": 77.18
+      }
+     ],
+     "t": 75.22
+    }
+   ],
+   "t1": 77.18,
+   "text": "AND LASTLY, I HAVE TO POINT OUT,"
+  },
+  {
+   "t0": 77.18,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "THIS IS CALLED",
+     "words": [
+      {
+       "w": "THIS",
+       "t": 77.18,
+       "e": 77.98
+      },
+      {
+       "w": "IS",
+       "t": 77.98,
+       "e": 78.12
+      },
+      {
+       "w": "CALLED",
+       "t": 78.12,
+       "e": 78.48
+      }
+     ],
+     "t": 77.18
+    },
+    {
+     "kind": "punch",
+     "text": "MODERN WOMAN,",
+     "words": [
+      {
+       "w": "MODERN",
+       "t": 78.48,
+       "e": 79.04
+      },
+      {
+       "w": "WOMAN,",
+       "t": 79.04,
+       "e": 79.36
+      }
+     ],
+     "t": 78.48
+    },
+    {
+     "kind": "small",
+     "text": "WRITTEN BY",
+     "words": [
+      {
+       "w": "WRITTEN",
+       "t": 79.36,
+       "e": 80.84
+      },
+      {
+       "w": "BY",
+       "t": 80.84,
+       "e": 81.74
+      }
+     ],
+     "t": 79.36
+    },
+    {
+     "kind": "punch",
+     "text": "AN ANCIENT MAN.",
+     "words": [
+      {
+       "w": "AN",
+       "t": 81.74,
+       "e": 82.02
+      },
+      {
+       "w": "ANCIENT",
+       "t": 82.02,
+       "e": 82.46
+      },
+      {
+       "w": "MAN.",
+       "t": 82.46,
+       "e": 82.86
+      }
+     ],
+     "t": 81.74
+    }
+   ],
+   "t1": 82.86,
+   "text": "THIS IS CALLED *MODERN WOMAN,* WRITTEN BY *AN ANCIENT MAN.*"
+  },
+  {
+   "t0": 82.86,
+   "lines": [
+    {
+     "kind": "dim",
+     "text": "THANK YOU, EVERYONE.",
+     "words": [
+      {
+       "w": "THANK",
+       "t": 82.86,
+       "e": 85.04
+      },
+      {
+       "w": "YOU,",
+       "t": 85.04,
+       "e": 85.24
+      },
+      {
+       "w": "EVERYONE.",
+       "t": 85.24,
+       "e": 85.5
+      }
+     ],
+     "t": 82.86
+    }
+   ],
+   "t1": 86.2,
+   "text": "*THANK YOU, EVERYONE.*"
+  }
+ ]
+}

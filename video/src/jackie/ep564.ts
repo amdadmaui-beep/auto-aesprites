@@ -8,7 +8,8 @@ import rummyMineCaps from "./ep564_rummy_rummy_mine.json";
 import checkMineCaps from "./ep564_check_check_mine.json";
 
 export type Speaker = "J" | "L";
-export type PodCaption = { t0: number; t1: number; text: string };
+// ws: when each shown word is said (ep. #565 on), so words appear as they are spoken.
+export type PodCaption = { t0: number; t1: number; text: string; ws?: number[] };
 export type Spell = { t0: number; t1: number; word: string; letters: { ch: string; t: number }[] };
 export type PodClip = {
   id: string;
@@ -33,6 +34,13 @@ export type PodClip = {
   // `t` is when the sound's PEAK should land (PodcastClip starts the file early by its
   // measured peak offset, e.g. the game counter's hit is 1.09 s into the file).
   sfx: { t: number; file: string; volume: number }[];
+  // Episode (default 564): media in public/jackie/ep<ep>/, shown on the end card.
+  ep?: number;
+  // Extra line under the handles on the end card (e.g. Laurie's podcasts page).
+  link?: string;
+  // Another show (e.g. The Dork Forest): its media folder, end-card name, guest and handles,
+  // and the composition id prefix. Default: The Jackie and Laurie Show with Laurie.
+  show?: { dir: string; name: string; guest: string; handles: string[]; full: string; prefix: string };
 };
 
 // Source segments, checked with tools/qa_check.py --cuts:

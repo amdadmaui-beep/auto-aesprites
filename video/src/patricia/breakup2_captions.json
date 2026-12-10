@@ -1,0 +1,784 @@
+{
+ "captions": [
+  {
+   "t0": 0.0,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "SO I ASK HIM WHY,",
+     "words": [
+      {
+       "w": "SO",
+       "t": 0.15,
+       "e": 0.4
+      },
+      {
+       "w": "I",
+       "t": 0.79,
+       "e": 1.05
+      },
+      {
+       "w": "ASK",
+       "t": 1.05,
+       "e": 1.31
+      },
+      {
+       "w": "HIM",
+       "t": 1.31,
+       "e": 1.49
+      },
+      {
+       "w": "WHY,",
+       "t": 1.49,
+       "e": 1.89
+      }
+     ],
+     "t": 0.15
+    },
+    {
+     "kind": "small",
+     "text": "AND YOU WANT TO KNOW",
+     "words": [
+      {
+       "w": "AND",
+       "t": 2.23,
+       "e": 2.37
+      },
+      {
+       "w": "YOU",
+       "t": 2.37,
+       "e": 2.49
+      },
+      {
+       "w": "WANT",
+       "t": 2.49,
+       "e": 2.61
+      },
+      {
+       "w": "TO",
+       "t": 2.61,
+       "e": 2.73
+      },
+      {
+       "w": "KNOW",
+       "t": 2.73,
+       "e": 2.81
+      }
+     ],
+     "t": 2.23
+    },
+    {
+     "kind": "small",
+     "text": "WHAT HE SAID?",
+     "words": [
+      {
+       "w": "WHAT",
+       "t": 2.81,
+       "e": 2.87
+      },
+      {
+       "w": "HE",
+       "t": 2.87,
+       "e": 2.97
+      },
+      {
+       "w": "SAID?",
+       "t": 2.97,
+       "e": 3.19
+      }
+     ],
+     "t": 2.81
+    }
+   ],
+   "t1": 3.89,
+   "text": "SO I ASK HIM WHY, AND YOU WANT TO KNOW WHAT HE SAID?"
+  },
+  {
+   "t0": 6.23,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "YOU DON'T LIKE",
+     "words": [
+      {
+       "w": "YOU",
+       "t": 6.43,
+       "e": 6.95
+      },
+      {
+       "w": "DON'T",
+       "t": 6.95,
+       "e": 7.17
+      },
+      {
+       "w": "LIKE",
+       "t": 7.17,
+       "e": 7.45
+      }
+     ],
+     "t": 6.43
+    },
+    {
+     "kind": "small",
+     "text": "HOW MUCH I WORK,",
+     "words": [
+      {
+       "w": "HOW",
+       "t": 7.45,
+       "e": 8.11
+      },
+      {
+       "w": "MUCH",
+       "t": 8.11,
+       "e": 8.25
+      },
+      {
+       "w": "I",
+       "t": 8.25,
+       "e": 8.39
+      },
+      {
+       "w": "WORK,",
+       "t": 8.39,
+       "e": 8.71
+      }
+     ],
+     "t": 7.45
+    }
+   ],
+   "t1": 9.11,
+   "text": "YOU DON'T LIKE HOW MUCH I WORK,"
+  },
+  {
+   "t0": 9.11,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND HOW RELIGIOUS",
+     "words": [
+      {
+       "w": "AND",
+       "t": 9.11,
+       "e": 9.45
+      },
+      {
+       "w": "HOW",
+       "t": 9.45,
+       "e": 9.59
+      },
+      {
+       "w": "RELIGIOUS",
+       "t": 9.59,
+       "e": 9.87
+      }
+     ],
+     "t": 9.11
+    },
+    {
+     "kind": "small",
+     "text": "MY FAMILY IS,",
+     "words": [
+      {
+       "w": "MY",
+       "t": 9.87,
+       "e": 10.13
+      },
+      {
+       "w": "FAMILY",
+       "t": 10.13,
+       "e": 10.43
+      },
+      {
+       "w": "IS,",
+       "t": 10.43,
+       "e": 10.89
+      }
+     ],
+     "t": 9.87
+    }
+   ],
+   "t1": 11.25,
+   "text": "AND HOW RELIGIOUS MY FAMILY IS,"
+  },
+  {
+   "t0": 11.25,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND WHAT TIES IT ALL TOGETHER",
+     "words": [
+      {
+       "w": "AND",
+       "t": 11.25,
+       "e": 11.49
+      },
+      {
+       "w": "WHAT",
+       "t": 11.49,
+       "e": 11.61
+      },
+      {
+       "w": "TIES",
+       "t": 11.61,
+       "e": 11.87
+      },
+      {
+       "w": "IT",
+       "t": 11.87,
+       "e": 11.99
+      },
+      {
+       "w": "ALL",
+       "t": 11.99,
+       "e": 12.09
+      },
+      {
+       "w": "TOGETHER",
+       "t": 12.09,
+       "e": 12.37
+      }
+     ],
+     "t": 11.25
+    },
+    {
+     "kind": "lime",
+     "text": "IS FOOTBALL,",
+     "words": [
+      {
+       "w": "IS",
+       "t": 12.37,
+       "e": 12.63
+      },
+      {
+       "w": "FOOTBALL,",
+       "t": 12.63,
+       "e": 12.93
+      }
+     ],
+     "t": 12.37
+    }
+   ],
+   "t1": 13.17,
+   "text": "AND WHAT TIES IT ALL TOGETHER *IS FOOTBALL,*"
+  },
+  {
+   "t0": 13.17,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND YOU DON'T EVEN",
+     "words": [
+      {
+       "w": "AND",
+       "t": 13.17,
+       "e": 13.21
+      },
+      {
+       "w": "YOU",
+       "t": 13.21,
+       "e": 13.35
+      },
+      {
+       "w": "DON'T",
+       "t": 13.35,
+       "e": 13.49
+      },
+      {
+       "w": "EVEN",
+       "t": 13.49,
+       "e": 13.63
+      }
+     ],
+     "t": 13.17
+    },
+    {
+     "kind": "big",
+     "text": "LIKE FOOTBALL!",
+     "words": [
+      {
+       "w": "LIKE",
+       "t": 13.63,
+       "e": 13.97
+      },
+      {
+       "w": "FOOTBALL!",
+       "t": 13.97,
+       "e": 14.65
+      }
+     ],
+     "t": 13.63
+    }
+   ],
+   "t1": 15.35,
+   "text": "AND YOU DON'T EVEN *LIKE FOOTBALL!*"
+  },
+  {
+   "t0": 18.71,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "SO I SAY TO HIM,",
+     "words": [
+      {
+       "w": "SO",
+       "t": 18.91,
+       "e": 19.43
+      },
+      {
+       "w": "I",
+       "t": 19.43,
+       "e": 19.55
+      },
+      {
+       "w": "SAY",
+       "t": 19.55,
+       "e": 19.69
+      },
+      {
+       "w": "TO",
+       "t": 19.69,
+       "e": 19.85
+      },
+      {
+       "w": "HIM,",
+       "t": 19.85,
+       "e": 20.11
+      }
+     ],
+     "t": 18.91
+    },
+    {
+     "kind": "small",
+     "text": "I FEEL LIKE YOU'VE REALLY",
+     "words": [
+      {
+       "w": "I",
+       "t": 21.11,
+       "e": 21.79
+      },
+      {
+       "w": "FEEL",
+       "t": 21.79,
+       "e": 22.01
+      },
+      {
+       "w": "LIKE",
+       "t": 22.01,
+       "e": 22.23
+      },
+      {
+       "w": "YOU'VE",
+       "t": 22.23,
+       "e": 22.45
+      },
+      {
+       "w": "REALLY",
+       "t": 22.45,
+       "e": 22.81
+      }
+     ],
+     "t": 21.11
+    },
+    {
+     "kind": "punch",
+     "text": "FUMBLED THIS BREAKUP.",
+     "words": [
+      {
+       "w": "FUMBLED",
+       "t": 22.81,
+       "e": 23.57
+      },
+      {
+       "w": "THIS",
+       "t": 23.57,
+       "e": 23.91
+      },
+      {
+       "w": "BREAKUP.",
+       "t": 23.91,
+       "e": 24.35
+      }
+     ],
+     "t": 22.81
+    }
+   ],
+   "t1": 25.05,
+   "text": "SO I SAY TO HIM, I FEEL LIKE YOU'VE REALLY *FUMBLED THIS BREAKUP.*"
+  },
+  {
+   "t0": 30.19,
+   "lines": [
+    {
+     "kind": "big",
+     "text": "THERE'S MORE.",
+     "words": [
+      {
+       "w": "THERE'S",
+       "t": 30.39,
+       "e": 31.07
+      },
+      {
+       "w": "MORE.",
+       "t": 31.07,
+       "e": 31.33
+      }
+     ],
+     "t": 30.39
+    }
+   ],
+   "t1": 32.03,
+   "text": "*THERE'S MORE.*"
+  },
+  {
+   "t0": 33.13,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I WAS FEELING A",
+     "words": [
+      {
+       "w": "I",
+       "t": 33.33,
+       "e": 33.97
+      },
+      {
+       "w": "WAS",
+       "t": 33.97,
+       "e": 34.13
+      },
+      {
+       "w": "FEELING",
+       "t": 34.13,
+       "e": 34.57
+      },
+      {
+       "w": "A",
+       "t": 34.57,
+       "e": 34.83
+      }
+     ],
+     "t": 33.33
+    },
+    {
+     "kind": "punch",
+     "text": "TOUCH DOWN ON MYSELF,",
+     "words": [
+      {
+       "w": "TOUCH",
+       "t": 34.83,
+       "e": 35.07
+      },
+      {
+       "w": "DOWN",
+       "t": 35.07,
+       "e": 35.37
+      },
+      {
+       "w": "ON",
+       "t": 35.37,
+       "e": 35.57
+      },
+      {
+       "w": "MYSELF,",
+       "t": 35.57,
+       "e": 36.05
+      }
+     ],
+     "t": 34.83
+    }
+   ],
+   "t1": 36.75,
+   "text": "I WAS FEELING A *TOUCH DOWN ON MYSELF,*"
+  },
+  {
+   "t0": 38.97,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AS OUR RELATIONSHIP APPEARED",
+     "words": [
+      {
+       "w": "AS",
+       "t": 39.17,
+       "e": 39.85
+      },
+      {
+       "w": "OUR",
+       "t": 39.85,
+       "e": 40.01
+      },
+      {
+       "w": "RELATIONSHIP",
+       "t": 40.01,
+       "e": 40.55
+      },
+      {
+       "w": "APPEARED",
+       "t": 40.55,
+       "e": 41.11
+      }
+     ],
+     "t": 39.17
+    },
+    {
+     "kind": "small",
+     "text": "TO BE HEADED TOWARDS THE",
+     "words": [
+      {
+       "w": "TO",
+       "t": 41.11,
+       "e": 41.35
+      },
+      {
+       "w": "BE",
+       "t": 41.35,
+       "e": 41.53
+      },
+      {
+       "w": "HEADED",
+       "t": 41.53,
+       "e": 41.77
+      },
+      {
+       "w": "TOWARDS",
+       "t": 41.77,
+       "e": 42.11
+      },
+      {
+       "w": "THE",
+       "t": 42.11,
+       "e": 42.37
+      }
+     ],
+     "t": 41.11
+    },
+    {
+     "kind": "punch",
+     "text": "END ZONE.",
+     "words": [
+      {
+       "w": "END",
+       "t": 42.37,
+       "e": 42.51
+      },
+      {
+       "w": "ZONE.",
+       "t": 42.51,
+       "e": 42.77
+      }
+     ],
+     "t": 42.37
+    }
+   ],
+   "t1": 43.47,
+   "text": "AS OUR RELATIONSHIP APPEARED TO BE HEADED TOWARDS THE *END ZONE.*"
+  },
+  {
+   "t0": 44.39,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "HE SAYS,",
+     "words": [
+      {
+       "w": "HE",
+       "t": 44.59,
+       "e": 45.19
+      },
+      {
+       "w": "SAYS,",
+       "t": 45.19,
+       "e": 45.49
+      }
+     ],
+     "t": 44.59
+    },
+    {
+     "kind": "big",
+     "text": "THAT DOESN'T EVEN MAKE SENSE.",
+     "words": [
+      {
+       "w": "THAT",
+       "t": 46.59,
+       "e": 47.27
+      },
+      {
+       "w": "DOESN'T",
+       "t": 47.27,
+       "e": 47.61
+      },
+      {
+       "w": "EVEN",
+       "t": 47.61,
+       "e": 47.77
+      },
+      {
+       "w": "MAKE",
+       "t": 47.77,
+       "e": 48.01
+      },
+      {
+       "w": "SENSE.",
+       "t": 48.01,
+       "e": 48.51
+      }
+     ],
+     "t": 46.59
+    }
+   ],
+   "t1": 49.21,
+   "text": "HE SAYS, *THAT DOESN'T EVEN MAKE SENSE.*"
+  },
+  {
+   "t0": 49.35,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "THE LAST TWO ARE",
+     "words": [
+      {
+       "w": "THE",
+       "t": 49.55,
+       "e": 49.95
+      },
+      {
+       "w": "LAST",
+       "t": 49.95,
+       "e": 50.45
+      },
+      {
+       "w": "TWO",
+       "t": 50.45,
+       "e": 50.73
+      },
+      {
+       "w": "ARE",
+       "t": 50.73,
+       "e": 50.87
+      }
+     ],
+     "t": 49.55
+    },
+    {
+     "kind": "small",
+     "text": "GOOD THINGS.",
+     "words": [
+      {
+       "w": "GOOD",
+       "t": 50.87,
+       "e": 51.05
+      },
+      {
+       "w": "THINGS.",
+       "t": 51.05,
+       "e": 51.49
+      }
+     ],
+     "t": 50.87
+    }
+   ],
+   "t1": 52.05,
+   "text": "THE LAST TWO ARE GOOD THINGS."
+  },
+  {
+   "t0": 52.05,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "YOU REALLY DON'T KNOW",
+     "words": [
+      {
+       "w": "YOU",
+       "t": 52.05,
+       "e": 52.25
+      },
+      {
+       "w": "REALLY",
+       "t": 52.25,
+       "e": 52.47
+      },
+      {
+       "w": "DON'T",
+       "t": 52.47,
+       "e": 52.81
+      },
+      {
+       "w": "KNOW",
+       "t": 52.81,
+       "e": 53.01
+      }
+     ],
+     "t": 52.05
+    },
+    {
+     "kind": "lime",
+     "text": "ANYTHING ABOUT FOOTBALL.",
+     "words": [
+      {
+       "w": "ANYTHING",
+       "t": 53.01,
+       "e": 53.27
+      },
+      {
+       "w": "ABOUT",
+       "t": 53.27,
+       "e": 53.57
+      },
+      {
+       "w": "FOOTBALL.",
+       "t": 53.57,
+       "e": 54.05
+      }
+     ],
+     "t": 53.01
+    }
+   ],
+   "t1": 54.75,
+   "text": "YOU REALLY DON'T KNOW *ANYTHING ABOUT FOOTBALL.*"
+  },
+  {
+   "t0": 55.71,
+   "lines": [
+    {
+     "kind": "punch",
+     "text": "THAT'S THE END OF MY PUNS.",
+     "words": [
+      {
+       "w": "THAT'S",
+       "t": 55.91,
+       "e": 56.59
+      },
+      {
+       "w": "THE",
+       "t": 56.59,
+       "e": 56.73
+      },
+      {
+       "w": "END",
+       "t": 56.73,
+       "e": 56.89
+      },
+      {
+       "w": "OF",
+       "t": 56.89,
+       "e": 57.07
+      },
+      {
+       "w": "MY",
+       "t": 57.07,
+       "e": 57.29
+      },
+      {
+       "w": "PUNS.",
+       "t": 57.29,
+       "e": 57.63
+      }
+     ],
+     "t": 55.91
+    }
+   ],
+   "t1": 58.33,
+   "text": "*THAT'S THE END OF MY PUNS.*"
+  }
+ ]
+}

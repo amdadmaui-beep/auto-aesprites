@@ -1,0 +1,1612 @@
+{
+ "captions": [
+  {
+   "t0": 0.0,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "MY GRANDFATHER,",
+     "words": [
+      {
+       "w": "MY",
+       "t": 0.15,
+       "e": 0.3
+      },
+      {
+       "w": "GRANDFATHER,",
+       "t": 0.29,
+       "e": 1.01
+      }
+     ],
+     "t": 0.15
+    },
+    {
+     "kind": "small",
+     "text": "HE GAVE ME A",
+     "words": [
+      {
+       "w": "HE",
+       "t": 1.43,
+       "e": 2.17
+      },
+      {
+       "w": "GAVE",
+       "t": 2.17,
+       "e": 2.41
+      },
+      {
+       "w": "ME",
+       "t": 2.41,
+       "e": 2.75
+      },
+      {
+       "w": "A",
+       "t": 2.75,
+       "e": 3.15
+      }
+     ],
+     "t": 1.43
+    },
+    {
+     "kind": "lime",
+     "text": "SEX-ED BOOK FROM THE 1950s.",
+     "words": [
+      {
+       "w": "SEX-ED",
+       "t": 3.15,
+       "e": 3.71
+      },
+      {
+       "w": "BOOK",
+       "t": 3.71,
+       "e": 4.05
+      },
+      {
+       "w": "FROM",
+       "t": 4.05,
+       "e": 4.41
+      },
+      {
+       "w": "THE",
+       "t": 4.41,
+       "e": 4.57
+      },
+      {
+       "w": "1950s.",
+       "t": 4.57,
+       "e": 5.89
+      }
+     ],
+     "t": 3.15
+    }
+   ],
+   "t1": 6.59,
+   "text": "MY GRANDFATHER, HE GAVE ME A *SEX-ED BOOK FROM THE 1950s.*"
+  },
+  {
+   "t0": 7.17,
+   "lines": [
+    {
+     "kind": "dim",
+     "text": "YEP.",
+     "words": [
+      {
+       "w": "YEP.",
+       "t": 7.17,
+       "e": 7.31
+      }
+     ],
+     "t": 7.17
+    },
+    {
+     "kind": "small",
+     "text": "I HAVE TO TELL YOU,",
+     "words": [
+      {
+       "w": "I",
+       "t": 7.95,
+       "e": 8.09
+      },
+      {
+       "w": "HAVE",
+       "t": 8.09,
+       "e": 8.31
+      },
+      {
+       "w": "TO",
+       "t": 8.31,
+       "e": 8.51
+      },
+      {
+       "w": "TELL",
+       "t": 8.51,
+       "e": 8.73
+      },
+      {
+       "w": "YOU,",
+       "t": 8.73,
+       "e": 9.15
+      }
+     ],
+     "t": 7.95
+    },
+    {
+     "kind": "small",
+     "text": "I DID NOT ASK FOR THIS.",
+     "words": [
+      {
+       "w": "I",
+       "t": 9.59,
+       "e": 10.41
+      },
+      {
+       "w": "DID",
+       "t": 10.41,
+       "e": 10.63
+      },
+      {
+       "w": "NOT",
+       "t": 10.63,
+       "e": 10.87
+      },
+      {
+       "w": "ASK",
+       "t": 10.87,
+       "e": 11.15
+      },
+      {
+       "w": "FOR",
+       "t": 11.15,
+       "e": 11.43
+      },
+      {
+       "w": "THIS.",
+       "t": 11.43,
+       "e": 11.71
+      }
+     ],
+     "t": 9.59
+    }
+   ],
+   "t1": 12.41,
+   "text": "*YEP.* I HAVE TO TELL YOU, I DID NOT ASK FOR THIS."
+  },
+  {
+   "t0": 13.21,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "OKAY?",
+     "words": [
+      {
+       "w": "OKAY?",
+       "t": 13.21,
+       "e": 13.91
+      }
+     ],
+     "t": 13.21
+    },
+    {
+     "kind": "small",
+     "text": "I WORK AS A",
+     "words": [
+      {
+       "w": "I",
+       "t": 14.77,
+       "e": 15.21
+      },
+      {
+       "w": "WORK",
+       "t": 15.21,
+       "e": 15.51
+      },
+      {
+       "w": "AS",
+       "t": 15.51,
+       "e": 15.77
+      },
+      {
+       "w": "A",
+       "t": 15.77,
+       "e": 16.05
+      }
+     ],
+     "t": 14.77
+    },
+    {
+     "kind": "big",
+     "text": "SEXUAL CONSENT EDUCATOR.",
+     "words": [
+      {
+       "w": "SEXUAL",
+       "t": 16.05,
+       "e": 16.43
+      },
+      {
+       "w": "CONSENT",
+       "t": 16.43,
+       "e": 17.03
+      },
+      {
+       "w": "EDUCATOR.",
+       "t": 17.03,
+       "e": 17.83
+      }
+     ],
+     "t": 16.05
+    }
+   ],
+   "t1": 18.81,
+   "text": "OKAY? I WORK AS A *SEXUAL CONSENT EDUCATOR.*"
+  },
+  {
+   "t0": 18.81,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "SO HE THOUGHT THAT THIS",
+     "words": [
+      {
+       "w": "SO",
+       "t": 18.81,
+       "e": 19.51
+      },
+      {
+       "w": "HE",
+       "t": 19.51,
+       "e": 19.75
+      },
+      {
+       "w": "THOUGHT",
+       "t": 19.75,
+       "e": 20.11
+      },
+      {
+       "w": "THAT",
+       "t": 20.11,
+       "e": 20.53
+      },
+      {
+       "w": "THIS",
+       "t": 20.53,
+       "e": 20.69
+      }
+     ],
+     "t": 18.81
+    },
+    {
+     "kind": "small",
+     "text": "WOULD BE GOOD FOR MY WORK.",
+     "words": [
+      {
+       "w": "WOULD",
+       "t": 20.69,
+       "e": 20.87
+      },
+      {
+       "w": "BE",
+       "t": 20.87,
+       "e": 21.03
+      },
+      {
+       "w": "GOOD",
+       "t": 21.03,
+       "e": 21.35
+      },
+      {
+       "w": "FOR",
+       "t": 21.35,
+       "e": 22.01
+      },
+      {
+       "w": "MY",
+       "t": 22.01,
+       "e": 22.33
+      },
+      {
+       "w": "WORK.",
+       "t": 22.33,
+       "e": 22.81
+      }
+     ],
+     "t": 20.69
+    }
+   ],
+   "t1": 23.69,
+   "text": "SO HE THOUGHT THAT THIS WOULD BE GOOD FOR MY WORK."
+  },
+  {
+   "t0": 23.69,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND I'D LIKE TO SHARE",
+     "words": [
+      {
+       "w": "AND",
+       "t": 23.69,
+       "e": 23.83
+      },
+      {
+       "w": "I'D",
+       "t": 23.83,
+       "e": 24.51
+      },
+      {
+       "w": "LIKE",
+       "t": 24.51,
+       "e": 24.65
+      },
+      {
+       "w": "TO",
+       "t": 24.65,
+       "e": 24.83
+      },
+      {
+       "w": "SHARE",
+       "t": 24.83,
+       "e": 25.21
+      }
+     ],
+     "t": 23.69
+    },
+    {
+     "kind": "small",
+     "text": "SOME OF THIS WITH YOU.",
+     "words": [
+      {
+       "w": "SOME",
+       "t": 25.21,
+       "e": 25.69
+      },
+      {
+       "w": "OF",
+       "t": 25.69,
+       "e": 25.83
+      },
+      {
+       "w": "THIS",
+       "t": 25.83,
+       "e": 26.01
+      },
+      {
+       "w": "WITH",
+       "t": 26.01,
+       "e": 26.31
+      },
+      {
+       "w": "YOU.",
+       "t": 26.31,
+       "e": 26.67
+      }
+     ],
+     "t": 25.21
+    },
+    {
+     "kind": "dim",
+     "text": "WOO!",
+     "words": [
+      {
+       "w": "WOO!",
+       "t": 26.67,
+       "e": 29.43
+      }
+     ],
+     "t": 26.67
+    }
+   ],
+   "t1": 29.43,
+   "text": "AND I'D LIKE TO SHARE SOME OF THIS WITH YOU. *WOO!*"
+  },
+  {
+   "t0": 29.43,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "SO, I NEED EVERYONE'S",
+     "words": [
+      {
+       "w": "SO,",
+       "t": 29.43,
+       "e": 30.27
+      },
+      {
+       "w": "I",
+       "t": 30.27,
+       "e": 30.27
+      },
+      {
+       "w": "NEED",
+       "t": 30.27,
+       "e": 34.19
+      },
+      {
+       "w": "EVERYONE'S",
+       "t": 34.19,
+       "e": 34.89
+      }
+     ],
+     "t": 29.43
+    },
+    {
+     "kind": "small",
+     "text": "CONSENT FIRST, THOUGH,",
+     "words": [
+      {
+       "w": "CONSENT",
+       "t": 34.89,
+       "e": 35.23
+      },
+      {
+       "w": "FIRST,",
+       "t": 35.23,
+       "e": 35.67
+      },
+      {
+       "w": "THOUGH,",
+       "t": 35.93,
+       "e": 35.97
+      }
+     ],
+     "t": 34.89
+    },
+    {
+     "kind": "lime",
+     "text": "SO GIVE ME A THUMBS UP.",
+     "words": [
+      {
+       "w": "SO",
+       "t": 36.09,
+       "e": 36.19
+      },
+      {
+       "w": "GIVE",
+       "t": 36.19,
+       "e": 36.35
+      },
+      {
+       "w": "ME",
+       "t": 36.35,
+       "e": 36.45
+      },
+      {
+       "w": "A",
+       "t": 36.45,
+       "e": 36.63
+      },
+      {
+       "w": "THUMBS",
+       "t": 36.63,
+       "e": 36.79
+      },
+      {
+       "w": "UP.",
+       "t": 36.79,
+       "e": 37.45
+      }
+     ],
+     "t": 36.09
+    }
+   ],
+   "t1": 37.89,
+   "text": "SO, I NEED EVERYONE'S CONSENT FIRST, THOUGH, *SO GIVE ME A THUMBS UP.*"
+  },
+  {
+   "t0": 37.89,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "OKAY, YAY!",
+     "words": [
+      {
+       "w": "OKAY,",
+       "t": 37.89,
+       "e": 37.89
+      },
+      {
+       "w": "YAY!",
+       "t": 38.07,
+       "e": 38.75
+      }
+     ],
+     "t": 37.89
+    },
+    {
+     "kind": "big",
+     "text": "GREAT.",
+     "words": [
+      {
+       "w": "GREAT.",
+       "t": 39.43,
+       "e": 39.71
+      }
+     ],
+     "t": 39.43
+    }
+   ],
+   "t1": 40.41,
+   "text": "OKAY, YAY! *GREAT.*"
+  },
+  {
+   "t0": 45.83,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "MALE SPERM SWIMS FASTER",
+     "words": [
+      {
+       "w": "MALE",
+       "t": 45.83,
+       "e": 46.67
+      },
+      {
+       "w": "SPERM",
+       "t": 46.67,
+       "e": 47.35
+      },
+      {
+       "w": "SWIMS",
+       "t": 47.35,
+       "e": 49.07
+      },
+      {
+       "w": "FASTER",
+       "t": 49.07,
+       "e": 49.49
+      }
+     ],
+     "t": 45.83
+    },
+    {
+     "kind": "small",
+     "text": "THAN FEMALE SPERM",
+     "words": [
+      {
+       "w": "THAN",
+       "t": 49.49,
+       "e": 49.87
+      },
+      {
+       "w": "FEMALE",
+       "t": 49.87,
+       "e": 50.29
+      },
+      {
+       "w": "SPERM",
+       "t": 50.29,
+       "e": 51.17
+      }
+     ],
+     "t": 49.49
+    }
+   ],
+   "t1": 51.87,
+   "text": "MALE SPERM SWIMS FASTER THAN FEMALE SPERM"
+  },
+  {
+   "t0": 52.75,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "BECAUSE BOYS ARE",
+     "words": [
+      {
+       "w": "BECAUSE",
+       "t": 52.75,
+       "e": 53.79
+      },
+      {
+       "w": "BOYS",
+       "t": 53.79,
+       "e": 54.23
+      },
+      {
+       "w": "ARE",
+       "t": 54.23,
+       "e": 54.55
+      }
+     ],
+     "t": 52.75
+    },
+    {
+     "kind": "lime",
+     "text": "MORE ATHLETIC.",
+     "words": [
+      {
+       "w": "MORE",
+       "t": 54.55,
+       "e": 54.83
+      },
+      {
+       "w": "ATHLETIC.",
+       "t": 54.83,
+       "e": 55.53
+      }
+     ],
+     "t": 54.55
+    }
+   ],
+   "t1": 56.23,
+   "text": "BECAUSE BOYS ARE *MORE ATHLETIC.*"
+  },
+  {
+   "t0": 57.53,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "ALSO,",
+     "words": [
+      {
+       "w": "ALSO,",
+       "t": 57.53,
+       "e": 58.35
+      }
+     ],
+     "t": 57.53
+    },
+    {
+     "kind": "lime",
+     "text": "THE FEMALE SPERM",
+     "words": [
+      {
+       "w": "THE",
+       "t": 59.21,
+       "e": 59.41
+      },
+      {
+       "w": "FEMALE",
+       "t": 59.41,
+       "e": 59.81
+      },
+      {
+       "w": "SPERM",
+       "t": 59.81,
+       "e": 60.25
+      }
+     ],
+     "t": 59.21
+    },
+    {
+     "kind": "punch",
+     "text": "IS IN THE KITCHEN.",
+     "words": [
+      {
+       "w": "IS",
+       "t": 60.25,
+       "e": 60.49
+      },
+      {
+       "w": "IN",
+       "t": 60.49,
+       "e": 60.65
+      },
+      {
+       "w": "THE",
+       "t": 60.65,
+       "e": 60.83
+      },
+      {
+       "w": "KITCHEN.",
+       "t": 60.83,
+       "e": 61.31
+      }
+     ],
+     "t": 60.25
+    }
+   ],
+   "t1": 62.01,
+   "text": "ALSO, *THE FEMALE SPERM* *IS IN THE KITCHEN.*"
+  },
+  {
+   "t0": 66.76,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "CUNNILINCTUS,",
+     "words": [
+      {
+       "w": "CUNNILINCTUS,",
+       "t": 66.76,
+       "e": 68.07
+      }
+     ],
+     "t": 66.76
+    },
+    {
+     "kind": "small",
+     "text": "NOT CUNNILINGUS,",
+     "words": [
+      {
+       "w": "NOT",
+       "t": 70.29,
+       "e": 70.73
+      },
+      {
+       "w": "CUNNILINGUS,",
+       "t": 70.73,
+       "e": 71.49
+      }
+     ],
+     "t": 70.29
+    }
+   ],
+   "t1": 71.49,
+   "text": "CUNNILINCTUS, NOT CUNNILINGUS,"
+  },
+  {
+   "t0": 71.49,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "YOU HEARD CORRECTLY,",
+     "words": [
+      {
+       "w": "YOU",
+       "t": 71.49,
+       "e": 71.63
+      },
+      {
+       "w": "HEARD",
+       "t": 71.63,
+       "e": 71.83
+      },
+      {
+       "w": "CORRECTLY,",
+       "t": 71.83,
+       "e": 72.35
+      }
+     ],
+     "t": 71.49
+    },
+    {
+     "kind": "small",
+     "text": "IS DEFINED AS",
+     "words": [
+      {
+       "w": "IS",
+       "t": 72.51,
+       "e": 73.65
+      },
+      {
+       "w": "DEFINED",
+       "t": 73.65,
+       "e": 74.37
+      },
+      {
+       "w": "AS",
+       "t": 74.37,
+       "e": 75.23
+      }
+     ],
+     "t": 72.51
+    },
+    {
+     "kind": "big",
+     "text": "PERVERSION.",
+     "words": [
+      {
+       "w": "PERVERSION.",
+       "t": 75.23,
+       "e": 76.47
+      }
+     ],
+     "t": 75.23
+    }
+   ],
+   "t1": 77.17,
+   "text": "YOU HEARD CORRECTLY, IS DEFINED AS *PERVERSION.*"
+  },
+  {
+   "t0": 78.96,
+   "lines": [
+    {
+     "kind": "dim",
+     "text": "YES.",
+     "words": [
+      {
+       "w": "YES.",
+       "t": 78.96,
+       "e": 79.45
+      }
+     ],
+     "t": 78.96
+    }
+   ],
+   "t1": 80.15,
+   "text": "*YES.*"
+  },
+  {
+   "t0": 83.13,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "ORGASM IS",
+     "words": [
+      {
+       "w": "ORGASM",
+       "t": 83.13,
+       "e": 84.17
+      },
+      {
+       "w": "IS",
+       "t": 84.17,
+       "e": 85.23
+      }
+     ],
+     "t": 83.13
+    },
+    {
+     "kind": "big",
+     "text": "NOT EVEN LISTED.",
+     "words": [
+      {
+       "w": "NOT",
+       "t": 85.23,
+       "e": 85.51
+      },
+      {
+       "w": "EVEN",
+       "t": 85.51,
+       "e": 85.77
+      },
+      {
+       "w": "LISTED.",
+       "t": 85.77,
+       "e": 86.31
+      }
+     ],
+     "t": 85.23
+    }
+   ],
+   "t1": 87.01,
+   "text": "ORGASM IS *NOT EVEN LISTED.*"
+  },
+  {
+   "t0": 88.04,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I GUESS THEY SPOKE",
+     "words": [
+      {
+       "w": "I",
+       "t": 88.04,
+       "e": 88.37
+      },
+      {
+       "w": "GUESS",
+       "t": 88.37,
+       "e": 88.57
+      },
+      {
+       "w": "THEY",
+       "t": 88.57,
+       "e": 88.83
+      },
+      {
+       "w": "SPOKE",
+       "t": 88.83,
+       "e": 89.09
+      }
+     ],
+     "t": 88.04
+    },
+    {
+     "kind": "punch",
+     "text": "TO MY EX.",
+     "words": [
+      {
+       "w": "TO",
+       "t": 89.09,
+       "e": 89.35
+      },
+      {
+       "w": "MY",
+       "t": 89.35,
+       "e": 89.57
+      },
+      {
+       "w": "EX.",
+       "t": 89.57,
+       "e": 90.01
+      }
+     ],
+     "t": 89.09
+    }
+   ],
+   "t1": 90.71,
+   "text": "I GUESS THEY SPOKE *TO MY EX.*"
+  },
+  {
+   "t0": 95.03,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "WET DREAMS ARE",
+     "words": [
+      {
+       "w": "WET",
+       "t": 95.03,
+       "e": 96.07
+      },
+      {
+       "w": "DREAMS",
+       "t": 96.07,
+       "e": 96.59
+      },
+      {
+       "w": "ARE",
+       "t": 96.59,
+       "e": 97.71
+      }
+     ],
+     "t": 95.03
+    },
+    {
+     "kind": "small",
+     "text": "DEFINED AS",
+     "words": [
+      {
+       "w": "DEFINED",
+       "t": 97.71,
+       "e": 98.27
+      },
+      {
+       "w": "AS",
+       "t": 98.27,
+       "e": 98.79
+      }
+     ],
+     "t": 97.71
+    },
+    {
+     "kind": "big",
+     "text": "POLLUTION.",
+     "words": [
+      {
+       "w": "POLLUTION.",
+       "t": 98.79,
+       "e": 99.59
+      }
+     ],
+     "t": 98.79
+    }
+   ],
+   "t1": 100.29,
+   "text": "WET DREAMS ARE DEFINED AS *POLLUTION.*"
+  },
+  {
+   "t0": 100.69,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "NO WONDER OUR GRANDPARENTS",
+     "words": [
+      {
+       "w": "NO",
+       "t": 100.69,
+       "e": 101.73
+      },
+      {
+       "w": "WONDER",
+       "t": 101.73,
+       "e": 102.09
+      },
+      {
+       "w": "OUR",
+       "t": 102.09,
+       "e": 102.39
+      },
+      {
+       "w": "GRANDPARENTS",
+       "t": 102.39,
+       "e": 102.87
+      }
+     ],
+     "t": 100.69
+    },
+    {
+     "kind": "small",
+     "text": "ARE CONFUSED ABOUT",
+     "words": [
+      {
+       "w": "ARE",
+       "t": 102.87,
+       "e": 103.15
+      },
+      {
+       "w": "CONFUSED",
+       "t": 103.15,
+       "e": 103.55
+      },
+      {
+       "w": "ABOUT",
+       "t": 103.55,
+       "e": 103.91
+      }
+     ],
+     "t": 102.87
+    },
+    {
+     "kind": "punch",
+     "text": "GLOBAL WARMING.",
+     "words": [
+      {
+       "w": "GLOBAL",
+       "t": 103.91,
+       "e": 104.33
+      },
+      {
+       "w": "WARMING.",
+       "t": 104.33,
+       "e": 104.75
+      }
+     ],
+     "t": 103.91
+    }
+   ],
+   "t1": 105.45,
+   "text": "NO WONDER OUR GRANDPARENTS ARE CONFUSED ABOUT *GLOBAL WARMING.*"
+  },
+  {
+   "t0": 107.73,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "MY FAVORITE CHAPTER IS CALLED",
+     "words": [
+      {
+       "w": "MY",
+       "t": 107.73,
+       "e": 108.45
+      },
+      {
+       "w": "FAVORITE",
+       "t": 108.45,
+       "e": 108.81
+      },
+      {
+       "w": "CHAPTER",
+       "t": 108.81,
+       "e": 109.35
+      },
+      {
+       "w": "IS",
+       "t": 109.35,
+       "e": 110.55
+      },
+      {
+       "w": "CALLED",
+       "t": 110.55,
+       "e": 110.91
+      }
+     ],
+     "t": 107.73
+    },
+    {
+     "kind": "lime",
+     "text": "MASTURBATION AND ITS TREATMENT.",
+     "words": [
+      {
+       "w": "MASTURBATION",
+       "t": 110.91,
+       "e": 111.91
+      },
+      {
+       "w": "AND",
+       "t": 111.91,
+       "e": 112.97
+      },
+      {
+       "w": "ITS",
+       "t": 112.97,
+       "e": 113.21
+      },
+      {
+       "w": "TREATMENT.",
+       "t": 113.21,
+       "e": 113.69
+      }
+     ],
+     "t": 110.91
+    }
+   ],
+   "t1": 114.39,
+   "text": "MY FAVORITE CHAPTER IS CALLED *MASTURBATION AND ITS TREATMENT.*"
+  },
+  {
+   "t0": 115.34,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I DON'T HAVE A JOKE FOR THAT.",
+     "words": [
+      {
+       "w": "I",
+       "t": 115.34,
+       "e": 116.03
+      },
+      {
+       "w": "DON'T",
+       "t": 116.03,
+       "e": 116.27
+      },
+      {
+       "w": "HAVE",
+       "t": 116.27,
+       "e": 116.49
+      },
+      {
+       "w": "A",
+       "t": 116.49,
+       "e": 116.67
+      },
+      {
+       "w": "JOKE",
+       "t": 116.67,
+       "e": 116.83
+      },
+      {
+       "w": "FOR",
+       "t": 116.83,
+       "e": 117.09
+      },
+      {
+       "w": "THAT.",
+       "t": 117.09,
+       "e": 117.27
+      }
+     ],
+     "t": 115.34
+    },
+    {
+     "kind": "big",
+     "text": "I JUST WANTED TO SHARE.",
+     "words": [
+      {
+       "w": "I",
+       "t": 117.27,
+       "e": 117.41
+      },
+      {
+       "w": "JUST",
+       "t": 117.41,
+       "e": 117.63
+      },
+      {
+       "w": "WANTED",
+       "t": 117.63,
+       "e": 117.91
+      },
+      {
+       "w": "TO",
+       "t": 117.91,
+       "e": 118.19
+      },
+      {
+       "w": "SHARE.",
+       "t": 118.19,
+       "e": 118.53
+      }
+     ],
+     "t": 117.27
+    }
+   ],
+   "t1": 119.23,
+   "text": "I DON'T HAVE A JOKE FOR THAT. *I JUST WANTED TO SHARE.*"
+  },
+  {
+   "t0": 120.71,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "APPARENTLY, WE USED TO",
+     "words": [
+      {
+       "w": "APPARENTLY,",
+       "t": 120.71,
+       "e": 121.33
+      },
+      {
+       "w": "WE",
+       "t": 121.33,
+       "e": 122.49
+      },
+      {
+       "w": "USED",
+       "t": 122.49,
+       "e": 122.73
+      },
+      {
+       "w": "TO",
+       "t": 122.73,
+       "e": 122.95
+      }
+     ],
+     "t": 120.71
+    },
+    {
+     "kind": "small",
+     "text": "TEST FOR PREGNANCY",
+     "words": [
+      {
+       "w": "TEST",
+       "t": 122.95,
+       "e": 123.25
+      },
+      {
+       "w": "FOR",
+       "t": 123.25,
+       "e": 123.61
+      },
+      {
+       "w": "PREGNANCY",
+       "t": 123.61,
+       "e": 124.29
+      }
+     ],
+     "t": 122.95
+    }
+   ],
+   "t1": 124.29,
+   "text": "APPARENTLY, WE USED TO TEST FOR PREGNANCY"
+  },
+  {
+   "t0": 124.29,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "BY INSERTING WOMEN'S URINE",
+     "words": [
+      {
+       "w": "BY",
+       "t": 124.29,
+       "e": 125.79
+      },
+      {
+       "w": "INSERTING",
+       "t": 125.79,
+       "e": 126.71
+      },
+      {
+       "w": "WOMEN'S",
+       "t": 127.13,
+       "e": 127.79
+      },
+      {
+       "w": "URINE",
+       "t": 127.79,
+       "e": 127.97
+      }
+     ],
+     "t": 124.29
+    },
+    {
+     "kind": "lime",
+     "text": "INTO A FROG.",
+     "words": [
+      {
+       "w": "INTO",
+       "t": 127.97,
+       "e": 128.45
+      },
+      {
+       "w": "A",
+       "t": 128.45,
+       "e": 128.79
+      },
+      {
+       "w": "FROG.",
+       "t": 128.79,
+       "e": 129.17
+      }
+     ],
+     "t": 127.97
+    }
+   ],
+   "t1": 129.87,
+   "text": "BY INSERTING WOMEN'S URINE *INTO A FROG.*"
+  },
+  {
+   "t0": 130.65,
+   "lines": [
+    {
+     "kind": "lime",
+     "text": "ANIMAL TESTING",
+     "words": [
+      {
+       "w": "ANIMAL",
+       "t": 130.65,
+       "e": 131.37
+      },
+      {
+       "w": "TESTING",
+       "t": 131.37,
+       "e": 131.83
+      }
+     ],
+     "t": 130.65
+    },
+    {
+     "kind": "punch",
+     "text": "REALLY PISSES ME OFF.",
+     "words": [
+      {
+       "w": "REALLY",
+       "t": 131.83,
+       "e": 132.19
+      },
+      {
+       "w": "PISSES",
+       "t": 132.19,
+       "e": 132.55
+      },
+      {
+       "w": "ME",
+       "t": 132.55,
+       "e": 132.67
+      },
+      {
+       "w": "OFF.",
+       "t": 132.67,
+       "e": 132.99
+      }
+     ],
+     "t": 131.83
+    }
+   ],
+   "t1": 133.69,
+   "text": "*ANIMAL TESTING* *REALLY PISSES ME OFF.*"
+  },
+  {
+   "t0": 134.76,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "BUT YES,",
+     "words": [
+      {
+       "w": "BUT",
+       "t": 134.76,
+       "e": 135.03
+      },
+      {
+       "w": "YES,",
+       "t": 135.03,
+       "e": 135.37
+      }
+     ],
+     "t": 134.76
+    },
+    {
+     "kind": "lime",
+     "text": "THIS CHAPTER",
+     "words": [
+      {
+       "w": "THIS",
+       "t": 135.59,
+       "e": 135.77
+      },
+      {
+       "w": "CHAPTER",
+       "t": 135.77,
+       "e": 136.27
+      }
+     ],
+     "t": 135.59
+    },
+    {
+     "kind": "punch",
+     "text": "WAS RIBBETING.",
+     "words": [
+      {
+       "w": "WAS",
+       "t": 136.27,
+       "e": 136.59
+      },
+      {
+       "w": "RIBBETING.",
+       "t": 136.59,
+       "e": 137.45
+      }
+     ],
+     "t": 136.27
+    }
+   ],
+   "t1": 138.15,
+   "text": "BUT YES, *THIS CHAPTER* *WAS RIBBETING.*"
+  },
+  {
+   "t0": 142.43,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND LASTLY,",
+     "words": [
+      {
+       "w": "AND",
+       "t": 142.43,
+       "e": 143.15
+      },
+      {
+       "w": "LASTLY,",
+       "t": 143.15,
+       "e": 143.87
+      }
+     ],
+     "t": 142.43
+    },
+    {
+     "kind": "small",
+     "text": "I HAVE TO POINT OUT,",
+     "words": [
+      {
+       "w": "I",
+       "t": 144.43,
+       "e": 144.59
+      },
+      {
+       "w": "HAVE",
+       "t": 144.59,
+       "e": 144.79
+      },
+      {
+       "w": "TO",
+       "t": 144.79,
+       "e": 145.01
+      },
+      {
+       "w": "POINT",
+       "t": 145.01,
+       "e": 145.21
+      },
+      {
+       "w": "OUT,",
+       "t": 145.21,
+       "e": 145.67
+      }
+     ],
+     "t": 144.43
+    }
+   ],
+   "t1": 145.67,
+   "text": "AND LASTLY, I HAVE TO POINT OUT,"
+  },
+  {
+   "t0": 145.67,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "THIS IS CALLED",
+     "words": [
+      {
+       "w": "THIS",
+       "t": 145.67,
+       "e": 146.31
+      },
+      {
+       "w": "IS",
+       "t": 146.31,
+       "e": 146.59
+      },
+      {
+       "w": "CALLED",
+       "t": 146.59,
+       "e": 146.89
+      }
+     ],
+     "t": 145.67
+    },
+    {
+     "kind": "punch",
+     "text": "MODERN WOMAN,",
+     "words": [
+      {
+       "w": "MODERN",
+       "t": 146.89,
+       "e": 147.43
+      },
+      {
+       "w": "WOMAN,",
+       "t": 147.43,
+       "e": 148.05
+      }
+     ],
+     "t": 146.89
+    },
+    {
+     "kind": "small",
+     "text": "WRITTEN BY",
+     "words": [
+      {
+       "w": "WRITTEN",
+       "t": 148.75,
+       "e": 149.27
+      },
+      {
+       "w": "BY",
+       "t": 149.27,
+       "e": 150.19
+      }
+     ],
+     "t": 148.75
+    },
+    {
+     "kind": "punch",
+     "text": "AN ANCIENT MAN.",
+     "words": [
+      {
+       "w": "AN",
+       "t": 150.19,
+       "e": 150.49
+      },
+      {
+       "w": "ANCIENT",
+       "t": 150.49,
+       "e": 150.89
+      },
+      {
+       "w": "MAN.",
+       "t": 150.89,
+       "e": 151.39
+      }
+     ],
+     "t": 150.19
+    }
+   ],
+   "t1": 152.09,
+   "text": "THIS IS CALLED *MODERN WOMAN,* WRITTEN BY *AN ANCIENT MAN.*"
+  },
+  {
+   "t0": 152.64,
+   "lines": [
+    {
+     "kind": "dim",
+     "text": "THANK YOU, EVERYONE.",
+     "words": [
+      {
+       "w": "THANK",
+       "t": 152.64,
+       "e": 153.41
+      },
+      {
+       "w": "YOU,",
+       "t": 153.41,
+       "e": 153.57
+      },
+      {
+       "w": "EVERYONE.",
+       "t": 153.57,
+       "e": 153.91
+      }
+     ],
+     "t": 152.64
+    },
+    {
+     "kind": "dim",
+     "text": "THAT'S MY TIME.",
+     "words": [
+      {
+       "w": "THAT'S",
+       "t": 154.05,
+       "e": 154.19
+      },
+      {
+       "w": "MY",
+       "t": 154.19,
+       "e": 154.37
+      },
+      {
+       "w": "TIME.",
+       "t": 154.37,
+       "e": 154.59
+      }
+     ],
+     "t": 154.05
+    }
+   ],
+   "t1": 155.29,
+   "text": "*THANK YOU, EVERYONE.* *THAT'S MY TIME.*"
+  }
+ ]
+}

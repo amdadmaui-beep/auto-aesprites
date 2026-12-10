@@ -1,0 +1,1477 @@
+{
+ "captions": [
+  {
+   "t0": 0.0,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "BUT NOW I FEEL LIKE",
+     "words": [
+      {
+       "w": "BUT",
+       "t": 0.28,
+       "e": 0.64
+      },
+      {
+       "w": "NOW",
+       "t": 0.64,
+       "e": 0.86
+      },
+      {
+       "w": "I",
+       "t": 0.86,
+       "e": 1.02
+      },
+      {
+       "w": "FEEL",
+       "t": 1.02,
+       "e": 1.22
+      },
+      {
+       "w": "LIKE",
+       "t": 1.22,
+       "e": 1.36
+      }
+     ],
+     "t": 0.28
+    },
+    {
+     "kind": "small",
+     "text": "THE HICK.",
+     "words": [
+      {
+       "w": "THE",
+       "t": 1.36,
+       "e": 1.48
+      },
+      {
+       "w": "HICK.",
+       "t": 1.48,
+       "e": 1.66
+      }
+     ],
+     "t": 1.36
+    }
+   ],
+   "t1": 1.96,
+   "text": "BUT NOW I FEEL LIKE THE HICK."
+  },
+  {
+   "t0": 1.96,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "YOU KNOW, LIKE NOW I GO TO PLACES",
+     "words": [
+      {
+       "w": "YOU",
+       "t": 1.96,
+       "e": 2.1
+      },
+      {
+       "w": "KNOW,",
+       "t": 2.1,
+       "e": 2.2
+      },
+      {
+       "w": "LIKE",
+       "t": 2.2,
+       "e": 2.32
+      },
+      {
+       "w": "NOW",
+       "t": 2.32,
+       "e": 2.58
+      },
+      {
+       "w": "I",
+       "t": 2.58,
+       "e": 3.7
+      },
+      {
+       "w": "GO",
+       "t": 3.7,
+       "e": 4.14
+      },
+      {
+       "w": "TO",
+       "t": 4.14,
+       "e": 4.22
+      },
+      {
+       "w": "PLACES",
+       "t": 4.22,
+       "e": 4.46
+      }
+     ],
+     "t": 1.96
+    },
+    {
+     "kind": "small",
+     "text": "AND I THINK,",
+     "words": [
+      {
+       "w": "AND",
+       "t": 5.58,
+       "e": 5.94
+      },
+      {
+       "w": "I",
+       "t": 5.94,
+       "e": 6.1
+      },
+      {
+       "w": "THINK,",
+       "t": 6.1,
+       "e": 6.6
+      }
+     ],
+     "t": 5.58
+    }
+   ],
+   "t1": 6.7,
+   "text": "YOU KNOW, LIKE NOW I GO TO PLACES AND I THINK,"
+  },
+  {
+   "t0": 6.7,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "WHAT ARE THESE PEOPLE DOING HERE?",
+     "words": [
+      {
+       "w": "WHAT",
+       "t": 6.7,
+       "e": 6.82
+      },
+      {
+       "w": "ARE",
+       "t": 6.82,
+       "e": 6.92
+      },
+      {
+       "w": "THESE",
+       "t": 6.92,
+       "e": 7.04
+      },
+      {
+       "w": "PEOPLE",
+       "t": 7.04,
+       "e": 7.22
+      },
+      {
+       "w": "DOING",
+       "t": 7.22,
+       "e": 7.42
+      },
+      {
+       "w": "HERE?",
+       "t": 7.42,
+       "e": 7.6
+      }
+     ],
+     "t": 6.7
+    },
+    {
+     "kind": "lime",
+     "text": "THEY DON'T BELONG HERE.",
+     "words": [
+      {
+       "w": "THEY",
+       "t": 7.72,
+       "e": 7.86
+      },
+      {
+       "w": "DON'T",
+       "t": 7.86,
+       "e": 7.98
+      },
+      {
+       "w": "BELONG",
+       "t": 7.98,
+       "e": 8.16
+      },
+      {
+       "w": "HERE.",
+       "t": 8.16,
+       "e": 8.38
+      }
+     ],
+     "t": 7.72
+    }
+   ],
+   "t1": 9.08,
+   "text": "WHAT ARE THESE PEOPLE DOING HERE? *THEY DON'T BELONG HERE.*"
+  },
+  {
+   "t0": 9.5,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "NOW I'M LIKE A HICK.",
+     "words": [
+      {
+       "w": "NOW",
+       "t": 9.7,
+       "e": 10.06
+      },
+      {
+       "w": "I'M",
+       "t": 10.06,
+       "e": 10.16
+      },
+      {
+       "w": "LIKE",
+       "t": 10.16,
+       "e": 10.28
+      },
+      {
+       "w": "A",
+       "t": 10.28,
+       "e": 10.38
+      },
+      {
+       "w": "HICK.",
+       "t": 10.38,
+       "e": 10.64
+      }
+     ],
+     "t": 9.7
+    }
+   ],
+   "t1": 10.92,
+   "text": "NOW I'M LIKE A HICK."
+  },
+  {
+   "t0": 10.92,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "YOU KNOW, LIKE I'LL GO BACK TO",
+     "words": [
+      {
+       "w": "YOU",
+       "t": 10.92,
+       "e": 11.0
+      },
+      {
+       "w": "KNOW,",
+       "t": 11.0,
+       "e": 11.12
+      },
+      {
+       "w": "LIKE",
+       "t": 11.12,
+       "e": 11.22
+      },
+      {
+       "w": "I'LL",
+       "t": 11.22,
+       "e": 11.3
+      },
+      {
+       "w": "GO",
+       "t": 11.3,
+       "e": 11.32
+      },
+      {
+       "w": "BACK",
+       "t": 11.32,
+       "e": 11.5
+      },
+      {
+       "w": "TO",
+       "t": 11.5,
+       "e": 11.62
+      }
+     ],
+     "t": 10.92
+    },
+    {
+     "kind": "lime",
+     "text": "BRAMPTON.",
+     "words": [
+      {
+       "w": "BRAMPTON.",
+       "t": 11.62,
+       "e": 11.9
+      }
+     ],
+     "t": 11.62
+    }
+   ],
+   "t1": 12.45,
+   "text": "YOU KNOW, LIKE I'LL GO BACK TO *BRAMPTON.*"
+  },
+  {
+   "t0": 12.45,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND I'LL GO BACK HOME",
+     "words": [
+      {
+       "w": "AND",
+       "t": 12.45,
+       "e": 12.73
+      },
+      {
+       "w": "I'LL",
+       "t": 12.73,
+       "e": 14.31
+      },
+      {
+       "w": "GO",
+       "t": 14.31,
+       "e": 14.39
+      },
+      {
+       "w": "BACK",
+       "t": 14.39,
+       "e": 14.59
+      },
+      {
+       "w": "HOME",
+       "t": 14.59,
+       "e": 14.89
+      }
+     ],
+     "t": 12.45
+    }
+   ],
+   "t1": 14.89,
+   "text": "AND I'LL GO BACK HOME"
+  },
+  {
+   "t0": 14.89,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND YOU KNOW, IF I GO TO",
+     "words": [
+      {
+       "w": "AND",
+       "t": 14.89,
+       "e": 15.29
+      },
+      {
+       "w": "YOU",
+       "t": 15.85,
+       "e": 16.13
+      },
+      {
+       "w": "KNOW,",
+       "t": 16.13,
+       "e": 16.31
+      },
+      {
+       "w": "IF",
+       "t": 16.37,
+       "e": 16.41
+      },
+      {
+       "w": "I",
+       "t": 16.41,
+       "e": 16.47
+      },
+      {
+       "w": "GO",
+       "t": 16.47,
+       "e": 16.61
+      },
+      {
+       "w": "TO",
+       "t": 16.61,
+       "e": 16.73
+      }
+     ],
+     "t": 14.89
+    },
+    {
+     "kind": "small",
+     "text": "LIKE A COFFEE SHOP",
+     "words": [
+      {
+       "w": "LIKE",
+       "t": 16.73,
+       "e": 16.87
+      },
+      {
+       "w": "A",
+       "t": 16.87,
+       "e": 17.01
+      },
+      {
+       "w": "COFFEE",
+       "t": 17.01,
+       "e": 17.57
+      },
+      {
+       "w": "SHOP",
+       "t": 17.57,
+       "e": 17.83
+      }
+     ],
+     "t": 16.73
+    }
+   ],
+   "t1": 17.83,
+   "text": "AND YOU KNOW, IF I GO TO LIKE A COFFEE SHOP"
+  },
+  {
+   "t0": 17.83,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND I GO TO",
+     "words": [
+      {
+       "w": "AND",
+       "t": 17.83,
+       "e": 17.97
+      },
+      {
+       "w": "I",
+       "t": 17.97,
+       "e": 18.05
+      },
+      {
+       "w": "GO",
+       "t": 18.05,
+       "e": 18.17
+      },
+      {
+       "w": "TO",
+       "t": 18.17,
+       "e": 18.29
+      }
+     ],
+     "t": 17.83
+    },
+    {
+     "kind": "lime",
+     "text": "TIM HORTONS,",
+     "words": [
+      {
+       "w": "TIM",
+       "t": 18.29,
+       "e": 18.47
+      },
+      {
+       "w": "HORTONS,",
+       "t": 18.47,
+       "e": 18.73
+      }
+     ],
+     "t": 18.29
+    }
+   ],
+   "t1": 18.79,
+   "text": "AND I GO TO *TIM HORTONS,*"
+  },
+  {
+   "t0": 18.79,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I WANT TO SEE AN",
+     "words": [
+      {
+       "w": "I",
+       "t": 18.79,
+       "e": 18.87
+      },
+      {
+       "w": "WANT",
+       "t": 18.87,
+       "e": 19.01
+      },
+      {
+       "w": "TO",
+       "t": 19.01,
+       "e": 19.05
+      },
+      {
+       "w": "SEE",
+       "t": 19.05,
+       "e": 19.13
+      },
+      {
+       "w": "AN",
+       "t": 19.13,
+       "e": 19.21
+      }
+     ],
+     "t": 18.79
+    },
+    {
+     "kind": "small",
+     "text": "OLD INDIAN LADY",
+     "words": [
+      {
+       "w": "OLD",
+       "t": 19.21,
+       "e": 19.35
+      },
+      {
+       "w": "INDIAN",
+       "t": 19.35,
+       "e": 19.53
+      },
+      {
+       "w": "LADY",
+       "t": 19.53,
+       "e": 19.81
+      }
+     ],
+     "t": 19.21
+    }
+   ],
+   "t1": 20.45,
+   "text": "I WANT TO SEE AN OLD INDIAN LADY"
+  },
+  {
+   "t0": 20.45,
+   "lines": [
+    {
+     "kind": "punch",
+     "text": "BUTTERING THAT BAGEL.",
+     "words": [
+      {
+       "w": "BUTTERING",
+       "t": 20.45,
+       "e": 20.73
+      },
+      {
+       "w": "THAT",
+       "t": 20.73,
+       "e": 20.79
+      },
+      {
+       "w": "BAGEL.",
+       "t": 20.79,
+       "e": 21.15
+      }
+     ],
+     "t": 20.45
+    }
+   ],
+   "t1": 21.25,
+   "text": "*BUTTERING THAT BAGEL.*"
+  },
+  {
+   "t0": 21.25,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "YOU KNOW WHAT I'M SAYING?",
+     "words": [
+      {
+       "w": "YOU",
+       "t": 21.25,
+       "e": 21.31
+      },
+      {
+       "w": "KNOW",
+       "t": 21.31,
+       "e": 21.41
+      },
+      {
+       "w": "WHAT",
+       "t": 21.41,
+       "e": 21.49
+      },
+      {
+       "w": "I'M",
+       "t": 21.49,
+       "e": 21.57
+      },
+      {
+       "w": "SAYING?",
+       "t": 21.57,
+       "e": 21.67
+      }
+     ],
+     "t": 21.25
+    },
+    {
+     "kind": "small",
+     "text": "IT FEELS RIGHT.",
+     "words": [
+      {
+       "w": "IT",
+       "t": 21.79,
+       "e": 21.87
+      },
+      {
+       "w": "FEELS",
+       "t": 21.87,
+       "e": 22.01
+      },
+      {
+       "w": "RIGHT.",
+       "t": 22.01,
+       "e": 22.35
+      }
+     ],
+     "t": 21.79
+    }
+   ],
+   "t1": 23.03,
+   "text": "YOU KNOW WHAT I'M SAYING? IT FEELS RIGHT."
+  },
+  {
+   "t0": 23.03,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "IT FEELS",
+     "words": [
+      {
+       "w": "IT",
+       "t": 23.03,
+       "e": 23.31
+      },
+      {
+       "w": "FEELS",
+       "t": 23.31,
+       "e": 23.53
+      }
+     ],
+     "t": 23.03
+    },
+    {
+     "kind": "lime",
+     "text": "RIGHT TO ME.",
+     "words": [
+      {
+       "w": "RIGHT",
+       "t": 23.53,
+       "e": 23.71
+      },
+      {
+       "w": "TO",
+       "t": 23.71,
+       "e": 23.83
+      },
+      {
+       "w": "ME.",
+       "t": 23.83,
+       "e": 23.91
+      }
+     ],
+     "t": 23.53
+    }
+   ],
+   "t1": 24.35,
+   "text": "IT FEELS *RIGHT TO ME.*"
+  },
+  {
+   "t0": 24.35,
+   "lines": [
+    {
+     "kind": "dim",
+     "text": "RIGHT?",
+     "words": [
+      {
+       "w": "RIGHT?",
+       "t": 24.35,
+       "e": 24.63
+      }
+     ],
+     "t": 24.35
+    }
+   ],
+   "t1": 25.33,
+   "text": "*RIGHT?*"
+  },
+  {
+   "t0": 26.99,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "THIS IS WHAT I'M USED TO.",
+     "words": [
+      {
+       "w": "THIS",
+       "t": 27.19,
+       "e": 27.47
+      },
+      {
+       "w": "IS",
+       "t": 27.47,
+       "e": 27.55
+      },
+      {
+       "w": "WHAT",
+       "t": 27.55,
+       "e": 27.69
+      },
+      {
+       "w": "I'M",
+       "t": 27.69,
+       "e": 27.79
+      },
+      {
+       "w": "USED",
+       "t": 27.79,
+       "e": 27.93
+      },
+      {
+       "w": "TO.",
+       "t": 27.93,
+       "e": 28.11
+      }
+     ],
+     "t": 27.19
+    },
+    {
+     "kind": "dim",
+     "text": "RIGHT?",
+     "words": [
+      {
+       "w": "RIGHT?",
+       "t": 28.15,
+       "e": 28.35
+      }
+     ],
+     "t": 28.15
+    }
+   ],
+   "t1": 28.49,
+   "text": "THIS IS WHAT I'M USED TO. *RIGHT?*"
+  },
+  {
+   "t0": 28.49,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "THIS IS WHAT I'M USED TO.",
+     "words": [
+      {
+       "w": "THIS",
+       "t": 28.49,
+       "e": 28.67
+      },
+      {
+       "w": "IS",
+       "t": 28.67,
+       "e": 28.75
+      },
+      {
+       "w": "WHAT",
+       "t": 28.75,
+       "e": 28.89
+      },
+      {
+       "w": "I'M",
+       "t": 28.89,
+       "e": 29.01
+      },
+      {
+       "w": "USED",
+       "t": 29.01,
+       "e": 29.07
+      },
+      {
+       "w": "TO.",
+       "t": 29.07,
+       "e": 29.29
+      }
+     ],
+     "t": 28.49
+    },
+    {
+     "kind": "dim",
+     "text": "OKAY?",
+     "words": [
+      {
+       "w": "OKAY?",
+       "t": 29.55,
+       "e": 29.83
+      }
+     ],
+     "t": 29.55
+    }
+   ],
+   "t1": 30.53,
+   "text": "THIS IS WHAT I'M USED TO. *OKAY?*"
+  },
+  {
+   "t0": 30.85,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "BUT THIS IS HOW",
+     "words": [
+      {
+       "w": "BUT",
+       "t": 31.05,
+       "e": 31.19
+      },
+      {
+       "w": "THIS",
+       "t": 31.19,
+       "e": 31.39
+      },
+      {
+       "w": "IS",
+       "t": 31.39,
+       "e": 31.53
+      },
+      {
+       "w": "HOW",
+       "t": 31.53,
+       "e": 31.61
+      }
+     ],
+     "t": 31.05
+    },
+    {
+     "kind": "big",
+     "text": "F*CKED UP OUR ECONOMY IS.",
+     "words": [
+      {
+       "w": "F*CKED",
+       "t": 31.61,
+       "e": 32.29
+      },
+      {
+       "w": "UP",
+       "t": 32.29,
+       "e": 32.39
+      },
+      {
+       "w": "OUR",
+       "t": 32.39,
+       "e": 32.51
+      },
+      {
+       "w": "ECONOMY",
+       "t": 32.51,
+       "e": 32.79
+      },
+      {
+       "w": "IS.",
+       "t": 32.79,
+       "e": 33.01
+      }
+     ],
+     "t": 31.61
+    }
+   ],
+   "t1": 33.09,
+   "text": "BUT THIS IS HOW *F*CKED UP OUR ECONOMY IS.*"
+  },
+  {
+   "t0": 33.09,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I WAS AT TIM HORTONS",
+     "words": [
+      {
+       "w": "I",
+       "t": 33.09,
+       "e": 33.17
+      },
+      {
+       "w": "WAS",
+       "t": 33.17,
+       "e": 33.29
+      },
+      {
+       "w": "AT",
+       "t": 33.29,
+       "e": 33.43
+      },
+      {
+       "w": "TIM",
+       "t": 33.43,
+       "e": 33.99
+      },
+      {
+       "w": "HORTONS",
+       "t": 33.99,
+       "e": 34.19
+      }
+     ],
+     "t": 33.09
+    },
+    {
+     "kind": "small",
+     "text": "IN BRAMPTON A COUPLE WEEKS AGO",
+     "words": [
+      {
+       "w": "IN",
+       "t": 34.19,
+       "e": 34.29
+      },
+      {
+       "w": "BRAMPTON",
+       "t": 34.29,
+       "e": 34.49
+      },
+      {
+       "w": "A",
+       "t": 34.49,
+       "e": 34.65
+      },
+      {
+       "w": "COUPLE",
+       "t": 34.65,
+       "e": 34.73
+      },
+      {
+       "w": "WEEKS",
+       "t": 34.73,
+       "e": 34.89
+      },
+      {
+       "w": "AGO",
+       "t": 34.89,
+       "e": 35.07
+      }
+     ],
+     "t": 34.19
+    }
+   ],
+   "t1": 35.73,
+   "text": "I WAS AT TIM HORTONS IN BRAMPTON A COUPLE WEEKS AGO"
+  },
+  {
+   "t0": 35.73,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND THERE WAS A",
+     "words": [
+      {
+       "w": "AND",
+       "t": 35.73,
+       "e": 36.09
+      },
+      {
+       "w": "THERE",
+       "t": 36.09,
+       "e": 36.45
+      },
+      {
+       "w": "WAS",
+       "t": 36.45,
+       "e": 36.85
+      },
+      {
+       "w": "A",
+       "t": 36.85,
+       "e": 36.89
+      }
+     ],
+     "t": 35.73
+    },
+    {
+     "kind": "lime",
+     "text": "22-YEAR-OLD",
+     "words": [
+      {
+       "w": "22-YEAR-OLD",
+       "t": 36.89,
+       "e": 37.51
+      }
+     ],
+     "t": 36.89
+    }
+   ],
+   "t1": 37.51,
+   "text": "AND THERE WAS A *22-YEAR-OLD*"
+  },
+  {
+   "t0": 37.51,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "WHITE GIRL",
+     "words": [
+      {
+       "w": "WHITE",
+       "t": 37.51,
+       "e": 37.69
+      },
+      {
+       "w": "GIRL",
+       "t": 37.69,
+       "e": 37.81
+      }
+     ],
+     "t": 37.51
+    },
+    {
+     "kind": "small",
+     "text": "WORKING THERE.",
+     "words": [
+      {
+       "w": "WORKING",
+       "t": 37.81,
+       "e": 38.03
+      },
+      {
+       "w": "THERE.",
+       "t": 38.03,
+       "e": 38.21
+      }
+     ],
+     "t": 37.81
+    }
+   ],
+   "t1": 38.91,
+   "text": "WHITE GIRL WORKING THERE."
+  },
+  {
+   "t0": 40.45,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND I WAS LIKE,",
+     "words": [
+      {
+       "w": "AND",
+       "t": 40.65,
+       "e": 41.01
+      },
+      {
+       "w": "I",
+       "t": 41.01,
+       "e": 41.23
+      },
+      {
+       "w": "WAS",
+       "t": 41.23,
+       "e": 41.35
+      },
+      {
+       "w": "LIKE,",
+       "t": 41.35,
+       "e": 41.53
+      }
+     ],
+     "t": 40.65
+    },
+    {
+     "kind": "dim",
+     "text": "GODDAMMIT,",
+     "words": [
+      {
+       "w": "GODDAMMIT,",
+       "t": 41.53,
+       "e": 42.21
+      }
+     ],
+     "t": 41.53
+    }
+   ],
+   "t1": 42.21,
+   "text": "AND I WAS LIKE, *GODDAMMIT,*"
+  },
+  {
+   "t0": 42.21,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "THEY'RE",
+     "words": [
+      {
+       "w": "THEY'RE",
+       "t": 42.21,
+       "e": 42.35
+      }
+     ],
+     "t": 42.21
+    },
+    {
+     "kind": "punch",
+     "text": "STEALING OUR JOBS.",
+     "words": [
+      {
+       "w": "STEALING",
+       "t": 42.35,
+       "e": 42.59
+      },
+      {
+       "w": "OUR",
+       "t": 42.59,
+       "e": 42.85
+      },
+      {
+       "w": "JOBS.",
+       "t": 42.85,
+       "e": 43.13
+      }
+     ],
+     "t": 42.35
+    }
+   ],
+   "t1": 43.83,
+   "text": "THEY'RE *STEALING OUR JOBS.*"
+  },
+  {
+   "t0": 46.95,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "WHERE THE HELL'S",
+     "words": [
+      {
+       "w": "WHERE",
+       "t": 47.15,
+       "e": 47.51
+      },
+      {
+       "w": "THE",
+       "t": 47.51,
+       "e": 47.67
+      },
+      {
+       "w": "HELL'S",
+       "t": 47.67,
+       "e": 47.91
+      }
+     ],
+     "t": 47.15
+    },
+    {
+     "kind": "small",
+     "text": "MY AUNT GONNA WORK?",
+     "words": [
+      {
+       "w": "MY",
+       "t": 47.91,
+       "e": 48.03
+      },
+      {
+       "w": "AUNT",
+       "t": 48.03,
+       "e": 48.27
+      },
+      {
+       "w": "GONNA",
+       "t": 48.27,
+       "e": 48.45
+      },
+      {
+       "w": "WORK?",
+       "t": 48.45,
+       "e": 48.69
+      }
+     ],
+     "t": 47.91
+    }
+   ],
+   "t1": 49.39,
+   "text": "WHERE THE HELL'S MY AUNT GONNA WORK?"
+  },
+  {
+   "t0": 49.75,
+   "lines": [
+    {
+     "kind": "lime",
+     "text": "COFFEE TIME?",
+     "words": [
+      {
+       "w": "COFFEE",
+       "t": 49.95,
+       "e": 50.31
+      },
+      {
+       "w": "TIME?",
+       "t": 50.31,
+       "e": 50.65
+      }
+     ],
+     "t": 49.95
+    }
+   ],
+   "t1": 51.35,
+   "text": "*COFFEE TIME?*"
+  },
+  {
+   "t0": 52.87,
+   "lines": [
+    {
+     "kind": "lime",
+     "text": "STARBUCKS?",
+     "words": [
+      {
+       "w": "STARBUCKS?",
+       "t": 53.07,
+       "e": 53.43
+      }
+     ],
+     "t": 53.07
+    }
+   ],
+   "t1": 53.53,
+   "text": "*STARBUCKS?*"
+  },
+  {
+   "t0": 53.53,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "THEY'RE NOT GONNA HIRE HER?",
+     "words": [
+      {
+       "w": "THEY'RE",
+       "t": 53.53,
+       "e": 53.81
+      },
+      {
+       "w": "NOT",
+       "t": 53.81,
+       "e": 53.85
+      },
+      {
+       "w": "GONNA",
+       "t": 53.85,
+       "e": 53.91
+      },
+      {
+       "w": "HIRE",
+       "t": 53.91,
+       "e": 54.13
+      },
+      {
+       "w": "HER?",
+       "t": 54.13,
+       "e": 54.35
+      }
+     ],
+     "t": 53.53
+    },
+    {
+     "kind": "dim",
+     "text": "COME ON.",
+     "words": [
+      {
+       "w": "COME",
+       "t": 54.49,
+       "e": 54.69
+      },
+      {
+       "w": "ON.",
+       "t": 54.69,
+       "e": 54.93
+      }
+     ],
+     "t": 54.49
+    }
+   ],
+   "t1": 55.79,
+   "text": "THEY'RE NOT GONNA HIRE HER? *COME ON.*"
+  },
+  {
+   "t0": 55.79,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I WANT TO GIVE HER ADVICE.",
+     "words": [
+      {
+       "w": "I",
+       "t": 55.79,
+       "e": 55.97
+      },
+      {
+       "w": "WANT",
+       "t": 55.97,
+       "e": 56.15
+      },
+      {
+       "w": "TO",
+       "t": 56.15,
+       "e": 56.43
+      },
+      {
+       "w": "GIVE",
+       "t": 56.43,
+       "e": 56.51
+      },
+      {
+       "w": "HER",
+       "t": 56.51,
+       "e": 56.69
+      },
+      {
+       "w": "ADVICE.",
+       "t": 56.69,
+       "e": 56.95
+      }
+     ],
+     "t": 55.79
+    },
+    {
+     "kind": "small",
+     "text": "I WANT TO BE LIKE,",
+     "words": [
+      {
+       "w": "I",
+       "t": 57.05,
+       "e": 57.09
+      },
+      {
+       "w": "WANT",
+       "t": 57.09,
+       "e": 57.13
+      },
+      {
+       "w": "TO",
+       "t": 57.13,
+       "e": 57.25
+      },
+      {
+       "w": "BE",
+       "t": 57.25,
+       "e": 57.29
+      },
+      {
+       "w": "LIKE,",
+       "t": 57.29,
+       "e": 57.39
+      }
+     ],
+     "t": 57.05
+    }
+   ],
+   "t1": 57.51,
+   "text": "I WANT TO GIVE HER ADVICE. I WANT TO BE LIKE,"
+  },
+  {
+   "t0": 57.51,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "GO, GO, GO,",
+     "words": [
+      {
+       "w": "GO,",
+       "t": 57.51,
+       "e": 57.71
+      },
+      {
+       "w": "GO,",
+       "t": 57.83,
+       "e": 58.17
+      },
+      {
+       "w": "GO,",
+       "t": 58.19,
+       "e": 58.43
+      }
+     ],
+     "t": 57.51
+    },
+    {
+     "kind": "small",
+     "text": "MAKE SOME TIPS, YOU KNOW?",
+     "words": [
+      {
+       "w": "MAKE",
+       "t": 58.43,
+       "e": 58.89
+      },
+      {
+       "w": "SOME",
+       "t": 58.89,
+       "e": 59.11
+      },
+      {
+       "w": "TIPS,",
+       "t": 59.11,
+       "e": 59.37
+      },
+      {
+       "w": "YOU",
+       "t": 59.49,
+       "e": 59.63
+      },
+      {
+       "w": "KNOW?",
+       "t": 59.63,
+       "e": 59.73
+      }
+     ],
+     "t": 58.43
+    }
+   ],
+   "t1": 60.55,
+   "text": "GO, GO, GO, MAKE SOME TIPS, YOU KNOW?"
+  },
+  {
+   "t0": 60.55,
+   "lines": [
+    {
+     "kind": "punch",
+     "text": "GO BACK TO BARRIE.",
+     "words": [
+      {
+       "w": "GO",
+       "t": 60.55,
+       "e": 60.91
+      },
+      {
+       "w": "BACK",
+       "t": 60.91,
+       "e": 61.09
+      },
+      {
+       "w": "TO",
+       "t": 61.09,
+       "e": 61.25
+      },
+      {
+       "w": "BARRIE.",
+       "t": 61.25,
+       "e": 61.49
+      }
+     ],
+     "t": 60.55
+    }
+   ],
+   "t1": 61.65,
+   "text": "*GO BACK TO BARRIE.*"
+  },
+  {
+   "t0": 61.65,
+   "lines": [
+    {
+     "kind": "dim",
+     "text": "I WOULDN'T SAY THAT.",
+     "words": [
+      {
+       "w": "I",
+       "t": 61.65,
+       "e": 61.85
+      },
+      {
+       "w": "WOULDN'T",
+       "t": 61.85,
+       "e": 61.99
+      },
+      {
+       "w": "SAY",
+       "t": 61.99,
+       "e": 62.37
+      },
+      {
+       "w": "THAT.",
+       "t": 62.37,
+       "e": 62.63
+      }
+     ],
+     "t": 61.65
+    }
+   ],
+   "t1": 63.33,
+   "text": "*I WOULDN'T SAY THAT.*"
+  }
+ ]
+}

@@ -1,0 +1,519 @@
+{
+ "captions": [
+  {
+   "t0": 0.0,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "IF YOU EVER GET THE CHANCE",
+     "t": 0.0
+    },
+    {
+     "kind": "small",
+     "text": "TO",
+     "t": 0.84
+    },
+    {
+     "kind": "lime",
+     "text": "FIGHT YOUR DAD,",
+     "t": 1.08
+    }
+   ],
+   "text": "IF YOU EVER GET THE CHANCE TO FIGHT YOUR DAD,",
+   "t1": 2.68
+  },
+  {
+   "t0": 2.68,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "JUMP ON THAT",
+     "t": 2.68
+    },
+    {
+     "kind": "big",
+     "text": "OPPORTUNITY.",
+     "t": 3.64
+    },
+    {
+     "kind": "small",
+     "text": "ALL RIGHT?",
+     "t": 4.56
+    }
+   ],
+   "text": "JUMP ON THAT OPPORTUNITY. ALL RIGHT?",
+   "t1": 5.46
+  },
+  {
+   "t0": 5.46,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "YOU DON'T KNOW THIS,",
+     "t": 5.46
+    },
+    {
+     "kind": "small",
+     "text": "BUT YOUR DAD IS LIKE",
+     "t": 6.3
+    },
+    {
+     "kind": "lime",
+     "text": "FREAKISHLY STRONG.",
+     "t": 7.06
+    },
+    {
+     "kind": "small",
+     "text": "ALL RIGHT?",
+     "t": 8.68
+    }
+   ],
+   "text": "YOU DON'T KNOW THIS, BUT YOUR DAD IS LIKE FREAKISHLY STRONG. ALL RIGHT?",
+   "t1": 9.6
+  },
+  {
+   "t0": 9.6,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND IT'S 'CAUSE HE'S",
+     "t": 9.6
+    },
+    {
+     "kind": "big",
+     "text": "PENT UP AS HELL,",
+     "t": 10.54
+    },
+    {
+     "kind": "small",
+     "text": "ALL RIGHT?",
+     "t": 11.38
+    }
+   ],
+   "text": "AND IT'S 'CAUSE HE'S PENT UP AS HELL, ALL RIGHT?",
+   "t1": 12.88
+  },
+  {
+   "t0": 12.88,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "LIKE, ANYONE CAN WIN",
+     "t": 12.88
+    },
+    {
+     "kind": "small",
+     "text": "IN A FIGHT AGAINST A",
+     "t": 13.92
+    },
+    {
+     "kind": "big",
+     "text": "STRANGER,",
+     "t": 14.96
+    }
+   ],
+   "text": "LIKE, ANYONE CAN WIN IN A FIGHT AGAINST A STRANGER,",
+   "t1": 15.28
+  },
+  {
+   "t0": 15.28,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "BUT CAN YOU BEAT UP",
+     "t": 15.28
+    },
+    {
+     "kind": "small",
+     "text": "A GUY WHO'S BEEN",
+     "t": 16.26
+    }
+   ],
+   "text": "BUT CAN YOU BEAT UP A GUY WHO'S BEEN",
+   "t1": 17.46
+  },
+  {
+   "t0": 17.46,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "SPECIFICALLY ANNOYED",
+     "t": 17.46
+    },
+    {
+     "kind": "small",
+     "text": "AT YOU FOR",
+     "t": 19.06
+    },
+    {
+     "kind": "lime",
+     "text": "30 YEARS?",
+     "t": 19.86
+    }
+   ],
+   "text": "SPECIFICALLY ANNOYED AT YOU FOR 30 YEARS?",
+   "t1": 21.06
+  },
+  {
+   "t0": 22.42,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "JUST AN ARM AROUND",
+     "t": 22.42
+    },
+    {
+     "kind": "small",
+     "text": "YOUR NECK GOING,",
+     "t": 23.84
+    }
+   ],
+   "text": "JUST AN ARM AROUND YOUR NECK GOING,",
+   "t1": 24.68
+  },
+  {
+   "t0": 24.68,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "\"YOU'RE THE REASON",
+     "t": 24.68
+    },
+    {
+     "kind": "lime",
+     "text": "LINDA",
+     "t": 25.2
+    },
+    {
+     "kind": "small",
+     "text": "DOESN'T FUCK ME",
+     "t": 25.46
+    }
+   ],
+   "text": "\"YOU'RE THE REASON LINDA DOESN'T FUCK ME",
+   "t1": 26.32
+  },
+  {
+   "t0": 26.32,
+   "lines": [
+    {
+     "kind": "punch",
+     "text": "ANYMORE!\"",
+     "t": 26.32
+    }
+   ],
+   "text": "ANYMORE!\"",
+   "t1": 27.22
+  },
+  {
+   "t0": 32.24,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND LINDA IS",
+     "t": 32.24
+    },
+    {
+     "kind": "big",
+     "text": "NOT MY MOM'S NAME,",
+     "t": 33.3
+    }
+   ],
+   "text": "AND LINDA IS NOT MY MOM'S NAME,",
+   "t1": 34.46
+  },
+  {
+   "t0": 34.46,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "SO THAT WAS",
+     "t": 34.46
+    }
+   ],
+   "text": "SO THAT WAS",
+   "t1": 35.78
+  },
+  {
+   "t0": 38.06,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "A VERY",
+     "t": 38.06
+    },
+    {
+     "kind": "big",
+     "text": "UNCOMFORTABLE",
+     "t": 38.98
+    },
+    {
+     "kind": "small",
+     "text": "MOMENT BETWEEN ME",
+     "t": 39.54
+    },
+    {
+     "kind": "small",
+     "text": "AND DADDY RIGHT THERE.",
+     "t": 40.48
+    }
+   ],
+   "text": "A VERY UNCOMFORTABLE MOMENT BETWEEN ME AND DADDY RIGHT THERE.",
+   "t1": 42.2
+  },
+  {
+   "t0": 42.96,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "BUT THE THING I REALIZED",
+     "t": 42.96
+    },
+    {
+     "kind": "small",
+     "text": "IS THAT MY DAD MIGHT BE",
+     "t": 44.38
+    },
+    {
+     "kind": "small",
+     "text": "THE ONLY PERSON",
+     "t": 45.58
+    },
+    {
+     "kind": "small",
+     "text": "ON THE WHOLE PLANET",
+     "t": 46.48
+    }
+   ],
+   "text": "BUT THE THING I REALIZED IS THAT MY DAD MIGHT BE THE ONLY PERSON ON THE WHOLE PLANET",
+   "t1": 47.32
+  },
+  {
+   "t0": 47.32,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "WHO KNOWS EXACTLY",
+     "t": 47.32
+    },
+    {
+     "kind": "small",
+     "text": "HOW MUCH OF A",
+     "t": 48.38
+    },
+    {
+     "kind": "big",
+     "text": "PUSSY",
+     "t": 49.16
+    },
+    {
+     "kind": "small",
+     "text": "I REALLY AM, RIGHT?",
+     "t": 49.4
+    }
+   ],
+   "text": "WHO KNOWS EXACTLY HOW MUCH OF A PUSSY I REALLY AM, RIGHT?",
+   "t1": 51.3
+  },
+  {
+   "t0": 51.3,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "LIKE, AT FIRST I WAS LIKE,",
+     "t": 51.3
+    },
+    {
+     "kind": "small",
+     "text": "\"I CAN TAKE HIM,\"",
+     "t": 52.36
+    },
+    {
+     "kind": "small",
+     "text": "RIGHT?",
+     "t": 53.3
+    }
+   ],
+   "text": "LIKE, AT FIRST I WAS LIKE, \"I CAN TAKE HIM,\" RIGHT?",
+   "t1": 53.74
+  },
+  {
+   "t0": 53.74,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND THEN I REALIZED",
+     "t": 53.74
+    },
+    {
+     "kind": "small",
+     "text": "HE WAS JUST HAVING",
+     "t": 54.42
+    },
+    {
+     "kind": "big",
+     "text": "FLASHBACKS",
+     "t": 55.12
+    }
+   ],
+   "text": "AND THEN I REALIZED HE WAS JUST HAVING FLASHBACKS",
+   "t1": 55.74
+  },
+  {
+   "t0": 55.74,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "TO THE 10 YEARS I",
+     "t": 55.74
+    },
+    {
+     "kind": "small",
+     "text": "CRIED THROUGH",
+     "t": 56.96
+    },
+    {
+     "kind": "lime",
+     "text": "PEE-WEE FOOTBALL,",
+     "t": 57.6
+    },
+    {
+     "kind": "small",
+     "text": "RIGHT?",
+     "t": 59.18
+    }
+   ],
+   "text": "TO THE 10 YEARS I CRIED THROUGH PEE-WEE FOOTBALL, RIGHT?",
+   "t1": 59.66
+  },
+  {
+   "t0": 59.66,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "LIKE, AT FIRST I WAS LIKE,",
+     "t": 59.66
+    },
+    {
+     "kind": "small",
+     "text": "\"OH, HE'S",
+     "t": 60.46
+    },
+    {
+     "kind": "lime",
+     "text": "62,",
+     "t": 60.7
+    },
+    {
+     "kind": "small",
+     "text": "LIKE, I DON'T WANT TO HURT HIM.\"",
+     "t": 61.4
+    }
+   ],
+   "text": "LIKE, AT FIRST I WAS LIKE, \"OH, HE'S 62, LIKE, I DON'T WANT TO HURT HIM.\"",
+   "t1": 62.88
+  },
+  {
+   "t0": 62.88,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND THEN HIS EYES",
+     "t": 62.88
+    },
+    {
+     "kind": "lime",
+     "text": "WENT ALL BLACK.",
+     "t": 63.86
+    }
+   ],
+   "text": "AND THEN HIS EYES WENT ALL BLACK.",
+   "t1": 65.28
+  },
+  {
+   "t0": 66.26,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND HE JUST STARTED GOING,",
+     "t": 66.26
+    },
+    {
+     "kind": "small",
+     "text": "\"SOME DADS GET A",
+     "t": 67.64
+    },
+    {
+     "kind": "big",
+     "text": "HEISMAN,",
+     "t": 68.4
+    },
+    {
+     "kind": "small",
+     "text": "I GOT A",
+     "t": 68.86
+    }
+   ],
+   "text": "AND HE JUST STARTED GOING, \"SOME DADS GET A HEISMAN, I GOT A",
+   "t1": 69.3
+  },
+  {
+   "t0": 69.3,
+   "lines": [
+    {
+     "kind": "punch",
+     "text": "LITTLE BITCH!\"",
+     "t": 69.3
+    }
+   ],
+   "text": "LITTLE BITCH!\"",
+   "t1": 70.32
+  },
+  {
+   "t0": 71.66,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "BEATING THE HELL",
+     "t": 71.66
+    },
+    {
+     "kind": "small",
+     "text": "OUT OF ME.",
+     "t": 72.48
+    }
+   ],
+   "text": "BEATING THE HELL OUT OF ME.",
+   "t1": 74.0
+  },
+  {
+   "t0": 74.0,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "IT WAS",
+     "t": 74.0
+    },
+    {
+     "kind": "big",
+     "text": "COOL.",
+     "t": 74.24
+    }
+   ],
+   "text": "IT WAS COOL.",
+   "t1": 75.02
+  },
+  {
+   "t0": 75.02,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I DON'T KNOW.",
+     "t": 75.02
+    }
+   ],
+   "text": "I DON'T KNOW.",
+   "t1": 76.22
+  }
+ ]
+}

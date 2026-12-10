@@ -19,7 +19,8 @@ connectors, then the local setup steps. Check what's already installed before su
 - Preview: `npm run dev` in `video/`, then open http://localhost:3000.
   In a cloud session the user can't open localhost: render the video or screenshot Studio
   and send the file instead.
-- Render: `npx remotion render <CompositionId> out/<name>.mp4` (output in `video/out/`, git-ignored).
+- Render: `npx remotion render <CompositionId> "out/<client>/final/<Client> - <set> - <title>.mp4"` (`video/out/` is git-ignored;
+  layout and naming in `FOLDERS.md`: one folder per client/sample with final, older-versions, covers, storyboards, _work).
 - `video/remotion.config.ts` points Remotion at the pre-installed Chromium when it exists
   (`/opt/pw-browsers/...`), because cloud sessions can't download Remotion's own browser.
   On a normal computer that path doesn't exist and Remotion downloads its browser as usual.
@@ -27,20 +28,49 @@ connectors, then the local setup steps. Check what's already installed before su
 - `ffmpeg`/`ffprobe` are available in cloud sessions for plain cuts, trims, joins and captions.
   Prefer them over Remotion for simple edits of real footage (cheaper, faster).
 
+## Project map (read first, saves tokens)
+
+- Where everything lives: `FOLDERS.md`.
+- Client work: `clients/<name>/README.md` maps each client's price, open orders, rules, style skill, code and clips.
+- Code: `graphify-out/GRAPH_REPORT.md` (built by the `graphify` skill, code only, local, no API cost).
+  Ask it before opening many files: `graphify query "<question>"` or `graphify explain "<File.tsx>"`.
+  After code changes run `graphify update .`. To see it: start the `graph` preview (`.claude/launch.json`,
+  http://localhost:8765/graph.html); `graphify watch .` rebuilds it on every code save (needs
+  `uv tool install graphifyy --with watchdog`). `.graphifyignore` keeps media, renders and third-party skills out.
+  `graphify-out/` is git-ignored, so in a cloud session run `uv tool install graphifyy` then
+  `graphify extract . --code-only && graphify cluster-only .` (about 10 s).
+
 ## Skills in this repo
 
-`.claude/skills/` holds all the user's skills (33), so they load in any session on this repo.
+`.claude/skills/` holds all the user's skills (58), so they load in any session on this repo.
 See `.claude/skills/README.md` for sources and licenses. The repo is private; keep it private.
 Plugins that need a service sign-in are listed in `MIGRATION.md`.
 "Jackie style" / "Jackie editing style" means the `jackie-edit-style` skill: the user's signature
 style for vertical stand-up clips.
+"AVE brand" / anything about AVE Studio itself (promos, website, social posts, decks) follows the `ave-brand` skill:
+Near Black #0B0B0A, Warm Off-White #F2F0EC, Acid Lime #C8FF2E (55/40/5), Satoshi + Geist Mono. Client clips keep their own styles.
 "Brenda style" means the `brenda-edit-style` skill: animated stand-up clips with cartoon characters and motion cards.
 
 ## Sound effects
 
-`video/public/sfx/` has 39 named SFX in 5 packs, listed in `sfx-index.json`
+`video/public/sfx/` has 62 named SFX in 8 packs, listed in `sfx-index.json`
 (use with `staticFile("sfx/<pack>/<file>.wav")`). They're third-party sounds: avoid the
-Mario/Sonic/Metal Gear ones in monetized work.
+Mario/Sonic/Metal Gear ones in monetized work. `cine-sfx`, `ui-saas-sfx-2` and `motion-sfx`
+were cut from free SFX-giveaway reels; `motion-sfx` entries with a `note` run into the next
+sound, so prefer the other packs. Dork Forest clips use `typography-sfx` (their own sound).
+
+## Music by content type
+
+Pick the music from what the video is, never one default track (sources and licences: `real-sound` skill):
+- Promo / ad / hype: punchy beat (115-130 BPM), the drop on the key line.
+- Storytelling: soft and cinematic (piano, strings), builds slowly, lifts at the turn.
+- Educational / explainer: light, steady groove that stays out of the voice's way.
+- Emotional: sparse piano or strings, slow, room to breathe; no drums under the key line.
+- Comedy / sass: playful and bouncy (plucks, claps); stop it dead for punchlines.
+- Podcast clips: little or no music under talk; stings at the start and end only.
+
+Promos and ads get a voiceover unless the user says otherwise (Fish TTS: quote with `dry_run` and get approval first).
+Music sits under any voice and stops or dips on the line that matters.
 
 ## Working preferences
 

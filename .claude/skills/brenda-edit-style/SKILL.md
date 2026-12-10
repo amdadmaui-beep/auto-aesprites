@@ -8,8 +8,8 @@ description: The "Brenda" editing style for animated vertical stand-up clips, ta
 The reference is the paid $50 clip for Brenda Pontiff (first animated client clip), built in code:
 - `video/src/BrendaJoke.tsx` (composition `BrendaJoke`): the full animated style.
 - `video/src/BrendaBonus.tsx` (composition `BrendaBonus`, `captions="stack"`): the captions-only variant.
-- Exports: `video/out/Brenda_Pontiff_My_Joke_My_Choice_AVE.mp4` and
-  `video/out/Brenda_Pontiff_Colonoscopist_BONUS.mp4`.
+- Exports: `video/out/brenda/final/Brenda - Asheville - My Joke My Choice.mp4` and
+  `video/out/brenda/final/Brenda - Asheville - Colonoscopist (bonus).mp4`.
 
 Start from those files ("don't start from scratch"): `BrendaKit` exports the caption, title and
 colour pieces so a new clip can reuse them.

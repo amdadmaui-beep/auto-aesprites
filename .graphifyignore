@@ -1,0 +1,9 @@
+# Keep the project map small: skip media, renders, third-party skill code and the old outreach copy.
+.claude/skills/
+.agents/
+ave-outreach/
+video/public/
+video/out/
+node_modules/
+src/
+build/

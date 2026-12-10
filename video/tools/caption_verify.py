@@ -3,6 +3,7 @@
 # so sound-alike mistakes (MOM / BOMB) are caught before delivery. Highlighted captions
 # (*lime* words) are marked, since those are what viewers read first.
 # Usage: python -I caption_verify.py <audio.wav|video.mp4> <captions.json> [--prompt "names, terms"] [--offset S]
+#   --lang tl: non-English audio (uses multilingual medium + large-v3).
 #   --offset: seconds to subtract from caption times (e.g. a cold open that isn't in the audio).
 import difflib, json, os, re, subprocess, sys, tempfile, wave
 import numpy as np
@@ -11,6 +12,7 @@ from faster_whisper import WhisperModel
 src, caps_path = sys.argv[1], sys.argv[2]
 prompt = sys.argv[sys.argv.index("--prompt") + 1] if "--prompt" in sys.argv else None
 offset = float(sys.argv[sys.argv.index("--offset") + 1]) if "--offset" in sys.argv else 0.0
+lang = sys.argv[sys.argv.index("--lang") + 1] if "--lang" in sys.argv else "en"  # e.g. tl (Tagalog): multilingual models only
 
 tmp = os.path.join(tempfile.mkdtemp(), "a.wav")
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-ac", "1", "-ar", "16000", tmp], check=True)
@@ -20,11 +22,12 @@ audio = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32)
 data = json.load(open(caps_path, encoding="utf-8"))
 caps = data["captions"] if isinstance(data, dict) else data
 
-runs = [("medium.en", None), ("large-v3", None)] + ([("medium.en", prompt)] if prompt else [])
+en = "medium.en" if lang == "en" else "medium"
+runs = [(en, None), ("large-v3", None)] + ([(en, prompt)] if prompt else [])
 heard = {}
 for model_name, p in runs:
     m = WhisperModel(model_name, device="cpu", compute_type="int8")
-    segs, _ = m.transcribe(audio, word_timestamps=True, beam_size=5, initial_prompt=p, language="en")
+    segs, _ = m.transcribe(audio, word_timestamps=True, beam_size=5, initial_prompt=p, language=lang)
     label = model_name + (" +prompt" if p else "")
     heard[label] = [(x.start, x.end, x.word.strip()) for s in segs for x in s.words]
     print(f"transcribed with {label}: {len(heard[label])} words", flush=True)

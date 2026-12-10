@@ -1,0 +1,2252 @@
+{
+ "captions": [
+  {
+   "t0": 0.0,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "MY NIECE,",
+     "words": [
+      {
+       "w": "MY",
+       "t": 0.3,
+       "e": 0.46
+      },
+      {
+       "w": "NIECE,",
+       "t": 0.46,
+       "e": 0.82
+      }
+     ],
+     "t": 0.3
+    },
+    {
+     "kind": "small",
+     "text": "SHE LIVES IN",
+     "words": [
+      {
+       "w": "SHE",
+       "t": 1.06,
+       "e": 1.46
+      },
+      {
+       "w": "LIVES",
+       "t": 1.46,
+       "e": 1.66
+      },
+      {
+       "w": "IN",
+       "t": 1.66,
+       "e": 1.86
+      }
+     ],
+     "t": 1.06
+    },
+    {
+     "kind": "lime",
+     "text": "TEXAS.",
+     "words": [
+      {
+       "w": "TEXAS.",
+       "t": 1.86,
+       "e": 2.18
+      }
+     ],
+     "t": 1.86
+    }
+   ],
+   "t1": 2.34,
+   "text": "MY NIECE, SHE LIVES IN *TEXAS.*"
+  },
+  {
+   "t0": 2.34,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "SHE CALLED ME",
+     "words": [
+      {
+       "w": "SHE",
+       "t": 2.34,
+       "e": 2.46
+      },
+      {
+       "w": "CALLED",
+       "t": 2.46,
+       "e": 2.7
+      },
+      {
+       "w": "ME",
+       "t": 2.7,
+       "e": 2.84
+      }
+     ],
+     "t": 2.34
+    },
+    {
+     "kind": "small",
+     "text": "A COUPLE OF MONTHS AGO",
+     "words": [
+      {
+       "w": "A",
+       "t": 2.84,
+       "e": 2.94
+      },
+      {
+       "w": "COUPLE",
+       "t": 2.94,
+       "e": 3.1
+      },
+      {
+       "w": "OF",
+       "t": 3.1,
+       "e": 3.24
+      },
+      {
+       "w": "MONTHS",
+       "t": 3.24,
+       "e": 3.4
+      },
+      {
+       "w": "AGO",
+       "t": 3.4,
+       "e": 3.7
+      }
+     ],
+     "t": 2.84
+    }
+   ],
+   "t1": 3.7,
+   "text": "SHE CALLED ME A COUPLE OF MONTHS AGO"
+  },
+  {
+   "t0": 3.7,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND SHE SAID,",
+     "words": [
+      {
+       "w": "AND",
+       "t": 3.7,
+       "e": 3.82
+      },
+      {
+       "w": "SHE",
+       "t": 3.82,
+       "e": 3.92
+      },
+      {
+       "w": "SAID,",
+       "t": 3.92,
+       "e": 4.12
+      }
+     ],
+     "t": 3.7
+    },
+    {
+     "kind": "small",
+     "text": "\"AUNT BRENDA,",
+     "words": [
+      {
+       "w": "\"AUNT",
+       "t": 4.26,
+       "e": 4.26
+      },
+      {
+       "w": "BRENDA,",
+       "t": 4.26,
+       "e": 4.54
+      }
+     ],
+     "t": 4.26
+    }
+   ],
+   "t1": 4.84,
+   "text": "AND SHE SAID, \"AUNT BRENDA,"
+  },
+  {
+   "t0": 4.84,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "CAN I COME STAY",
+     "words": [
+      {
+       "w": "CAN",
+       "t": 4.84,
+       "e": 5.0
+      },
+      {
+       "w": "I",
+       "t": 5.0,
+       "e": 5.1
+      },
+      {
+       "w": "COME",
+       "t": 5.1,
+       "e": 5.26
+      },
+      {
+       "w": "STAY",
+       "t": 5.26,
+       "e": 5.54
+      }
+     ],
+     "t": 4.84
+    },
+    {
+     "kind": "big",
+     "text": "WITH YOU",
+     "words": [
+      {
+       "w": "WITH",
+       "t": 5.54,
+       "e": 5.72
+      },
+      {
+       "w": "YOU",
+       "t": 5.72,
+       "e": 5.84
+      }
+     ],
+     "t": 5.54
+    },
+    {
+     "kind": "small",
+     "text": "FOR A WHILE?\"",
+     "words": [
+      {
+       "w": "FOR",
+       "t": 5.84,
+       "e": 6.0
+      },
+      {
+       "w": "A",
+       "t": 6.0,
+       "e": 6.18
+      },
+      {
+       "w": "WHILE?\"",
+       "t": 6.18,
+       "e": 6.34
+      }
+     ],
+     "t": 5.84
+    }
+   ],
+   "t1": 6.8,
+   "text": "CAN I COME STAY *WITH YOU* FOR A WHILE?\""
+  },
+  {
+   "t0": 6.8,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I GO, \"YES!",
+     "words": [
+      {
+       "w": "I",
+       "t": 6.8,
+       "e": 6.92
+      },
+      {
+       "w": "GO,",
+       "t": 6.92,
+       "e": 7.0
+      },
+      {
+       "w": "\"YES!",
+       "t": 7.16,
+       "e": 7.32
+      }
+     ],
+     "t": 6.8
+    },
+    {
+     "kind": "small",
+     "text": "I WOULD LOVE IT",
+     "words": [
+      {
+       "w": "I",
+       "t": 7.32,
+       "e": 7.48
+      },
+      {
+       "w": "WOULD",
+       "t": 7.48,
+       "e": 7.58
+      },
+      {
+       "w": "LOVE",
+       "t": 7.58,
+       "e": 7.84
+      },
+      {
+       "w": "IT",
+       "t": 7.84,
+       "e": 7.94
+      }
+     ],
+     "t": 7.32
+    },
+    {
+     "kind": "small",
+     "text": "IF YOU WOULD COME STAY WITH ME.\"",
+     "words": [
+      {
+       "w": "IF",
+       "t": 7.94,
+       "e": 8.02
+      },
+      {
+       "w": "YOU",
+       "t": 8.02,
+       "e": 8.11
+      },
+      {
+       "w": "WOULD",
+       "t": 8.11,
+       "e": 8.2
+      },
+      {
+       "w": "COME",
+       "t": 8.2,
+       "e": 8.34
+      },
+      {
+       "w": "STAY",
+       "t": 8.34,
+       "e": 8.58
+      },
+      {
+       "w": "WITH",
+       "t": 8.58,
+       "e": 8.74
+      },
+      {
+       "w": "ME.\"",
+       "t": 8.74,
+       "e": 9.02
+      }
+     ],
+     "t": 7.94
+    }
+   ],
+   "t1": 9.3,
+   "text": "I GO, \"YES! I WOULD LOVE IT IF YOU WOULD COME STAY WITH ME.\""
+  },
+  {
+   "t0": 9.3,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "SHE GOES, \"WELL,",
+     "words": [
+      {
+       "w": "SHE",
+       "t": 9.3,
+       "e": 9.46
+      },
+      {
+       "w": "GOES,",
+       "t": 9.46,
+       "e": 9.56
+      },
+      {
+       "w": "\"WELL,",
+       "t": 9.7,
+       "e": 9.8
+      }
+     ],
+     "t": 9.3
+    },
+    {
+     "kind": "small",
+     "text": "I NEED TO BE IN THE",
+     "words": [
+      {
+       "w": "I",
+       "t": 9.88,
+       "e": 10.0
+      },
+      {
+       "w": "NEED",
+       "t": 10.0,
+       "e": 10.12
+      },
+      {
+       "w": "TO",
+       "t": 10.12,
+       "e": 10.22
+      },
+      {
+       "w": "BE",
+       "t": 10.22,
+       "e": 10.32
+      },
+      {
+       "w": "IN",
+       "t": 10.32,
+       "e": 10.4
+      },
+      {
+       "w": "THE",
+       "t": 10.4,
+       "e": 10.52
+      }
+     ],
+     "t": 9.88
+    },
+    {
+     "kind": "lime",
+     "text": "STATE OF CALIFORNIA",
+     "words": [
+      {
+       "w": "STATE",
+       "t": 10.52,
+       "e": 10.62
+      },
+      {
+       "w": "OF",
+       "t": 10.62,
+       "e": 10.78
+      },
+      {
+       "w": "CALIFORNIA",
+       "t": 10.78,
+       "e": 11.4
+      }
+     ],
+     "t": 10.52
+    }
+   ],
+   "t1": 11.4,
+   "text": "SHE GOES, \"WELL, I NEED TO BE IN THE *STATE OF CALIFORNIA*"
+  },
+  {
+   "t0": 11.4,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "TO OBTAIN A",
+     "words": [
+      {
+       "w": "TO",
+       "t": 11.4,
+       "e": 11.94
+      },
+      {
+       "w": "OBTAIN",
+       "t": 11.94,
+       "e": 12.4
+      },
+      {
+       "w": "A",
+       "t": 12.4,
+       "e": 12.7
+      }
+     ],
+     "t": 11.4
+    },
+    {
+     "kind": "big",
+     "text": "LEGAL ABSORPTION.\"",
+     "words": [
+      {
+       "w": "LEGAL",
+       "t": 12.7,
+       "e": 12.98
+      },
+      {
+       "w": "ABSORPTION.\"",
+       "t": 12.98,
+       "e": 13.58
+      }
+     ],
+     "t": 12.7
+    }
+   ],
+   "t1": 14.28,
+   "text": "TO OBTAIN A *LEGAL ABSORPTION.\"*"
+  },
+  {
+   "t0": 14.82,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "OH, WELL,",
+     "words": [
+      {
+       "w": "OH,",
+       "t": 14.82,
+       "e": 15.16
+      },
+      {
+       "w": "WELL,",
+       "t": 15.22,
+       "e": 15.7
+      }
+     ],
+     "t": 14.82
+    },
+    {
+     "kind": "small",
+     "text": "COME ON OVER.",
+     "words": [
+      {
+       "w": "COME",
+       "t": 16.32,
+       "e": 16.56
+      },
+      {
+       "w": "ON",
+       "t": 16.56,
+       "e": 16.82
+      },
+      {
+       "w": "OVER.",
+       "t": 16.82,
+       "e": 17.2
+      }
+     ],
+     "t": 16.32
+    }
+   ],
+   "t1": 17.9,
+   "text": "OH, WELL, COME ON OVER."
+  },
+  {
+   "t0": 19.02,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I'LL TAKE YOU TO",
+     "words": [
+      {
+       "w": "I'LL",
+       "t": 19.02,
+       "e": 19.36
+      },
+      {
+       "w": "TAKE",
+       "t": 19.36,
+       "e": 19.54
+      },
+      {
+       "w": "YOU",
+       "t": 19.54,
+       "e": 19.68
+      },
+      {
+       "w": "TO",
+       "t": 19.68,
+       "e": 19.82
+      }
+     ],
+     "t": 19.02
+    },
+    {
+     "kind": "lime",
+     "text": "DISNEYLAND.",
+     "words": [
+      {
+       "w": "DISNEYLAND.",
+       "t": 19.82,
+       "e": 20.42
+      }
+     ],
+     "t": 19.82
+    }
+   ],
+   "t1": 21.26,
+   "text": "I'LL TAKE YOU TO *DISNEYLAND.*"
+  },
+  {
+   "t0": 21.26,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I'LL TAKE YOU TO THE",
+     "words": [
+      {
+       "w": "I'LL",
+       "t": 21.26,
+       "e": 21.6
+      },
+      {
+       "w": "TAKE",
+       "t": 21.6,
+       "e": 21.74
+      },
+      {
+       "w": "YOU",
+       "t": 21.74,
+       "e": 21.82
+      },
+      {
+       "w": "TO",
+       "t": 21.82,
+       "e": 21.92
+      },
+      {
+       "w": "THE",
+       "t": 21.92,
+       "e": 22.02
+      }
+     ],
+     "t": 21.26
+    },
+    {
+     "kind": "big",
+     "text": "ABSORPTION CLINIC.",
+     "words": [
+      {
+       "w": "ABSORPTION",
+       "t": 22.02,
+       "e": 22.38
+      },
+      {
+       "w": "CLINIC.",
+       "t": 22.38,
+       "e": 22.92
+      }
+     ],
+     "t": 22.02
+    }
+   ],
+   "t1": 23.18,
+   "text": "I'LL TAKE YOU TO THE *ABSORPTION CLINIC.*"
+  },
+  {
+   "t0": 23.18,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "YOU KNOW,",
+     "words": [
+      {
+       "w": "YOU",
+       "t": 23.18,
+       "e": 23.3
+      },
+      {
+       "w": "KNOW,",
+       "t": 23.3,
+       "e": 23.5
+      }
+     ],
+     "t": 23.18
+    },
+    {
+     "kind": "punch",
+     "text": "KILL TWO BIRDS.",
+     "words": [
+      {
+       "w": "KILL",
+       "t": 23.64,
+       "e": 23.78
+      },
+      {
+       "w": "TWO",
+       "t": 23.78,
+       "e": 24.02
+      },
+      {
+       "w": "BIRDS.",
+       "t": 24.02,
+       "e": 24.5
+      }
+     ],
+     "t": 23.64
+    }
+   ],
+   "t1": 25.2,
+   "text": "YOU KNOW, *KILL TWO BIRDS.*"
+  },
+  {
+   "t0": 27.4,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "BUT IT TOOK",
+     "words": [
+      {
+       "w": "BUT",
+       "t": 27.4,
+       "e": 27.8
+      },
+      {
+       "w": "IT",
+       "t": 27.8,
+       "e": 28.18
+      },
+      {
+       "w": "TOOK",
+       "t": 28.18,
+       "e": 28.32
+      }
+     ],
+     "t": 27.4
+    },
+    {
+     "kind": "small",
+     "text": "A LOT OUT OF ME.",
+     "words": [
+      {
+       "w": "A",
+       "t": 28.32,
+       "e": 28.42
+      },
+      {
+       "w": "LOT",
+       "t": 28.42,
+       "e": 28.56
+      },
+      {
+       "w": "OUT",
+       "t": 28.56,
+       "e": 28.76
+      },
+      {
+       "w": "OF",
+       "t": 28.76,
+       "e": 28.84
+      },
+      {
+       "w": "ME.",
+       "t": 28.84,
+       "e": 28.94
+      }
+     ],
+     "t": 28.32
+    },
+    {
+     "kind": "small",
+     "text": "IT REALLY DID.",
+     "words": [
+      {
+       "w": "IT",
+       "t": 29.04,
+       "e": 29.04
+      },
+      {
+       "w": "REALLY",
+       "t": 29.04,
+       "e": 29.22
+      },
+      {
+       "w": "DID.",
+       "t": 29.22,
+       "e": 29.48
+      }
+     ],
+     "t": 29.04
+    }
+   ],
+   "t1": 29.62,
+   "text": "BUT IT TOOK A LOT OUT OF ME. IT REALLY DID."
+  },
+  {
+   "t0": 29.62,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "MOSTLY BECAUSE",
+     "words": [
+      {
+       "w": "MOSTLY",
+       "t": 29.62,
+       "e": 29.82
+      },
+      {
+       "w": "BECAUSE",
+       "t": 29.82,
+       "e": 30.16
+      }
+     ],
+     "t": 29.62
+    },
+    {
+     "kind": "small",
+     "text": "I PAID FOR",
+     "words": [
+      {
+       "w": "I",
+       "t": 30.16,
+       "e": 30.4
+      },
+      {
+       "w": "PAID",
+       "t": 30.4,
+       "e": 30.66
+      },
+      {
+       "w": "FOR",
+       "t": 30.66,
+       "e": 30.92
+      }
+     ],
+     "t": 30.16
+    },
+    {
+     "kind": "lime",
+     "text": "EVERYTHING.",
+     "words": [
+      {
+       "w": "EVERYTHING.",
+       "t": 30.92,
+       "e": 31.44
+      }
+     ],
+     "t": 30.92
+    }
+   ],
+   "t1": 32.14,
+   "text": "MOSTLY BECAUSE I PAID FOR *EVERYTHING.*"
+  },
+  {
+   "t0": 33.18,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND LET ME TELL YOU,",
+     "words": [
+      {
+       "w": "AND",
+       "t": 33.18,
+       "e": 33.24
+      },
+      {
+       "w": "LET",
+       "t": 33.24,
+       "e": 33.34
+      },
+      {
+       "w": "ME",
+       "t": 33.34,
+       "e": 33.48
+      },
+      {
+       "w": "TELL",
+       "t": 33.48,
+       "e": 33.68
+      },
+      {
+       "w": "YOU,",
+       "t": 33.68,
+       "e": 33.92
+      }
+     ],
+     "t": 33.18
+    },
+    {
+     "kind": "big",
+     "text": "DISNEYLAND",
+     "words": [
+      {
+       "w": "DISNEYLAND",
+       "t": 34.14,
+       "e": 34.58
+      }
+     ],
+     "t": 34.14
+    },
+    {
+     "kind": "small",
+     "text": "IS WAY MORE EXPENSIVE",
+     "words": [
+      {
+       "w": "IS",
+       "t": 34.58,
+       "e": 34.98
+      },
+      {
+       "w": "WAY",
+       "t": 34.98,
+       "e": 35.34
+      },
+      {
+       "w": "MORE",
+       "t": 35.34,
+       "e": 35.62
+      },
+      {
+       "w": "EXPENSIVE",
+       "t": 35.62,
+       "e": 36.1
+      }
+     ],
+     "t": 34.58
+    }
+   ],
+   "t1": 36.1,
+   "text": "AND LET ME TELL YOU, *DISNEYLAND* IS WAY MORE EXPENSIVE"
+  },
+  {
+   "t0": 36.1,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "THAN AN",
+     "words": [
+      {
+       "w": "THAN",
+       "t": 36.1,
+       "e": 36.34
+      },
+      {
+       "w": "AN",
+       "t": 36.34,
+       "e": 36.5
+      }
+     ],
+     "t": 36.1
+    },
+    {
+     "kind": "punch",
+     "text": "ABSORPTION.",
+     "words": [
+      {
+       "w": "ABSORPTION.",
+       "t": 36.5,
+       "e": 36.98
+      }
+     ],
+     "t": 36.5
+    }
+   ],
+   "t1": 37.68,
+   "text": "THAN AN *ABSORPTION.*"
+  },
+  {
+   "t0": 39.42,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "WHEN SHE GOT BACK",
+     "words": [
+      {
+       "w": "WHEN",
+       "t": 39.42,
+       "e": 39.82
+      },
+      {
+       "w": "SHE",
+       "t": 39.82,
+       "e": 39.94
+      },
+      {
+       "w": "GOT",
+       "t": 39.94,
+       "e": 40.06
+      },
+      {
+       "w": "BACK",
+       "t": 40.06,
+       "e": 40.2
+      }
+     ],
+     "t": 39.42
+    },
+    {
+     "kind": "small",
+     "text": "TO TEXAS, SHE KEPT",
+     "words": [
+      {
+       "w": "TO",
+       "t": 40.2,
+       "e": 40.42
+      },
+      {
+       "w": "TEXAS,",
+       "t": 40.42,
+       "e": 40.64
+      },
+      {
+       "w": "SHE",
+       "t": 40.76,
+       "e": 40.84
+      },
+      {
+       "w": "KEPT",
+       "t": 40.84,
+       "e": 40.98
+      }
+     ],
+     "t": 40.2
+    },
+    {
+     "kind": "small",
+     "text": "TELLING EVERYBODY,",
+     "words": [
+      {
+       "w": "TELLING",
+       "t": 40.98,
+       "e": 41.16
+      },
+      {
+       "w": "EVERYBODY,",
+       "t": 41.16,
+       "e": 41.34
+      }
+     ],
+     "t": 40.98
+    }
+   ],
+   "t1": 41.42,
+   "text": "WHEN SHE GOT BACK TO TEXAS, SHE KEPT TELLING EVERYBODY,"
+  },
+  {
+   "t0": 41.42,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "\"OH, I WAS AT THE",
+     "words": [
+      {
+       "w": "\"OH,",
+       "t": 41.42,
+       "e": 41.62
+      },
+      {
+       "w": "I",
+       "t": 41.76,
+       "e": 42.22
+      },
+      {
+       "w": "WAS",
+       "t": 42.22,
+       "e": 42.36
+      },
+      {
+       "w": "AT",
+       "t": 42.36,
+       "e": 42.54
+      },
+      {
+       "w": "THE",
+       "t": 42.54,
+       "e": 42.56
+      }
+     ],
+     "t": 41.42
+    },
+    {
+     "kind": "lime",
+     "text": "HAPPIEST PLACE",
+     "words": [
+      {
+       "w": "HAPPIEST",
+       "t": 42.56,
+       "e": 42.82
+      },
+      {
+       "w": "PLACE",
+       "t": 42.82,
+       "e": 43.2
+      }
+     ],
+     "t": 42.56
+    },
+    {
+     "kind": "small",
+     "text": "ON EARTH.\"",
+     "words": [
+      {
+       "w": "ON",
+       "t": 43.2,
+       "e": 43.46
+      },
+      {
+       "w": "EARTH.\"",
+       "t": 43.46,
+       "e": 43.62
+      }
+     ],
+     "t": 43.2
+    }
+   ],
+   "t1": 43.62,
+   "text": "\"OH, I WAS AT THE *HAPPIEST PLACE* ON EARTH.\""
+  },
+  {
+   "t0": 43.62,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I'M NOT SURE IF SHE MEANT",
+     "words": [
+      {
+       "w": "I'M",
+       "t": 43.62,
+       "e": 43.86
+      },
+      {
+       "w": "NOT",
+       "t": 43.86,
+       "e": 44.0
+      },
+      {
+       "w": "SURE",
+       "t": 44.0,
+       "e": 44.24
+      },
+      {
+       "w": "IF",
+       "t": 44.24,
+       "e": 44.38
+      },
+      {
+       "w": "SHE",
+       "t": 44.38,
+       "e": 44.54
+      },
+      {
+       "w": "MEANT",
+       "t": 44.54,
+       "e": 44.72
+      }
+     ],
+     "t": 43.62
+    },
+    {
+     "kind": "big",
+     "text": "DISNEYLAND",
+     "words": [
+      {
+       "w": "DISNEYLAND",
+       "t": 44.72,
+       "e": 45.24
+      }
+     ],
+     "t": 44.72
+    },
+    {
+     "kind": "small",
+     "text": "OR THE ABSORPTION CLINIC.",
+     "words": [
+      {
+       "w": "OR",
+       "t": 45.24,
+       "e": 45.42
+      },
+      {
+       "w": "THE",
+       "t": 45.42,
+       "e": 45.54
+      },
+      {
+       "w": "ABSORPTION",
+       "t": 45.54,
+       "e": 45.84
+      },
+      {
+       "w": "CLINIC.",
+       "t": 45.84,
+       "e": 46.16
+      }
+     ],
+     "t": 45.24
+    }
+   ],
+   "t1": 47.08,
+   "text": "I'M NOT SURE IF SHE MEANT *DISNEYLAND* OR THE ABSORPTION CLINIC."
+  },
+  {
+   "t0": 47.08,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I THINK IF WE HAD",
+     "words": [
+      {
+       "w": "I",
+       "t": 47.08,
+       "e": 47.48
+      },
+      {
+       "w": "THINK",
+       "t": 47.48,
+       "e": 47.7
+      },
+      {
+       "w": "IF",
+       "t": 47.7,
+       "e": 47.84
+      },
+      {
+       "w": "WE",
+       "t": 47.84,
+       "e": 47.98
+      },
+      {
+       "w": "HAD",
+       "t": 47.98,
+       "e": 48.16
+      }
+     ],
+     "t": 47.08
+    },
+    {
+     "kind": "small",
+     "text": "TAKEN HER TO DISNEYLAND",
+     "words": [
+      {
+       "w": "TAKEN",
+       "t": 48.16,
+       "e": 48.34
+      },
+      {
+       "w": "HER",
+       "t": 48.34,
+       "e": 48.46
+      },
+      {
+       "w": "TO",
+       "t": 48.46,
+       "e": 48.6
+      },
+      {
+       "w": "DISNEYLAND",
+       "t": 48.6,
+       "e": 49.06
+      }
+     ],
+     "t": 48.16
+    },
+    {
+     "kind": "small",
+     "text": "YEARS AGO,",
+     "words": [
+      {
+       "w": "YEARS",
+       "t": 49.06,
+       "e": 49.44
+      },
+      {
+       "w": "AGO,",
+       "t": 49.44,
+       "e": 49.84
+      }
+     ],
+     "t": 49.06
+    }
+   ],
+   "t1": 49.84,
+   "text": "I THINK IF WE HAD TAKEN HER TO DISNEYLAND YEARS AGO,"
+  },
+  {
+   "t0": 49.84,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "SHE WOULD HAVE NEVER",
+     "words": [
+      {
+       "w": "SHE",
+       "t": 49.84,
+       "e": 50.06
+      },
+      {
+       "w": "WOULD",
+       "t": 50.06,
+       "e": 50.16
+      },
+      {
+       "w": "HAVE",
+       "t": 50.16,
+       "e": 50.24
+      },
+      {
+       "w": "NEVER",
+       "t": 50.24,
+       "e": 50.4
+      }
+     ],
+     "t": 49.84
+    },
+    {
+     "kind": "big",
+     "text": "GOTTEN PREGNANT",
+     "words": [
+      {
+       "w": "GOTTEN",
+       "t": 50.4,
+       "e": 50.64
+      },
+      {
+       "w": "PREGNANT",
+       "t": 50.64,
+       "e": 50.96
+      }
+     ],
+     "t": 50.4
+    },
+    {
+     "kind": "small",
+     "text": "IN THE FIRST PLACE.",
+     "words": [
+      {
+       "w": "IN",
+       "t": 50.96,
+       "e": 51.1
+      },
+      {
+       "w": "THE",
+       "t": 51.1,
+       "e": 51.16
+      },
+      {
+       "w": "FIRST",
+       "t": 51.16,
+       "e": 51.34
+      },
+      {
+       "w": "PLACE.",
+       "t": 51.34,
+       "e": 51.68
+      }
+     ],
+     "t": 50.96
+    }
+   ],
+   "t1": 51.74,
+   "text": "SHE WOULD HAVE NEVER *GOTTEN PREGNANT* IN THE FIRST PLACE."
+  },
+  {
+   "t0": 51.74,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "THAT'S WHAT I THINK.",
+     "words": [
+      {
+       "w": "THAT'S",
+       "t": 51.74,
+       "e": 51.96
+      },
+      {
+       "w": "WHAT",
+       "t": 51.96,
+       "e": 52.04
+      },
+      {
+       "w": "I",
+       "t": 52.04,
+       "e": 52.18
+      },
+      {
+       "w": "THINK.",
+       "t": 52.18,
+       "e": 52.44
+      }
+     ],
+     "t": 51.74
+    }
+   ],
+   "t1": 53.14,
+   "text": "THAT'S WHAT I THINK."
+  },
+  {
+   "t0": 54.68,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "BUT YOU KNOW,",
+     "words": [
+      {
+       "w": "BUT",
+       "t": 54.68,
+       "e": 55.12
+      },
+      {
+       "w": "YOU",
+       "t": 55.12,
+       "e": 55.34
+      },
+      {
+       "w": "KNOW,",
+       "t": 55.34,
+       "e": 55.5
+      }
+     ],
+     "t": 54.68
+    },
+    {
+     "kind": "small",
+     "text": "NO MATTER WHERE",
+     "words": [
+      {
+       "w": "NO",
+       "t": 55.58,
+       "e": 55.66
+      },
+      {
+       "w": "MATTER",
+       "t": 55.66,
+       "e": 55.88
+      },
+      {
+       "w": "WHERE",
+       "t": 55.88,
+       "e": 56.08
+      }
+     ],
+     "t": 55.58
+    },
+    {
+     "kind": "small",
+     "text": "YOU ARE POLITICALLY,",
+     "words": [
+      {
+       "w": "YOU",
+       "t": 56.08,
+       "e": 56.2
+      },
+      {
+       "w": "ARE",
+       "t": 56.2,
+       "e": 56.48
+      },
+      {
+       "w": "POLITICALLY,",
+       "t": 56.48,
+       "e": 57.06
+      }
+     ],
+     "t": 56.08
+    }
+   ],
+   "t1": 57.84,
+   "text": "BUT YOU KNOW, NO MATTER WHERE YOU ARE POLITICALLY,"
+  },
+  {
+   "t0": 57.84,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "IT WAS A CHALLENGE.",
+     "words": [
+      {
+       "w": "IT",
+       "t": 57.84,
+       "e": 58.16
+      },
+      {
+       "w": "WAS",
+       "t": 58.16,
+       "e": 58.64
+      },
+      {
+       "w": "A",
+       "t": 58.64,
+       "e": 58.86
+      },
+      {
+       "w": "CHALLENGE.",
+       "t": 58.86,
+       "e": 59.24
+      }
+     ],
+     "t": 57.84
+    },
+    {
+     "kind": "big",
+     "text": "IT WAS A LOSS.",
+     "words": [
+      {
+       "w": "IT",
+       "t": 59.58,
+       "e": 59.6
+      },
+      {
+       "w": "WAS",
+       "t": 59.6,
+       "e": 60.18
+      },
+      {
+       "w": "A",
+       "t": 60.18,
+       "e": 60.3
+      },
+      {
+       "w": "LOSS.",
+       "t": 60.3,
+       "e": 60.66
+      }
+     ],
+     "t": 59.58
+    }
+   ],
+   "t1": 61.5,
+   "text": "IT WAS A CHALLENGE. *IT WAS A LOSS.*"
+  },
+  {
+   "t0": 61.5,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I MEAN, OUR FAMILY",
+     "words": [
+      {
+       "w": "I",
+       "t": 61.5,
+       "e": 61.52
+      },
+      {
+       "w": "MEAN,",
+       "t": 61.52,
+       "e": 61.62
+      },
+      {
+       "w": "OUR",
+       "t": 61.7,
+       "e": 61.84
+      },
+      {
+       "w": "FAMILY",
+       "t": 61.84,
+       "e": 62.28
+      }
+     ],
+     "t": 61.5
+    },
+    {
+     "kind": "small",
+     "text": "WOULD HAVE HAD A",
+     "words": [
+      {
+       "w": "WOULD",
+       "t": 62.28,
+       "e": 62.5
+      },
+      {
+       "w": "HAVE",
+       "t": 62.5,
+       "e": 62.6
+      },
+      {
+       "w": "HAD",
+       "t": 62.6,
+       "e": 62.82
+      },
+      {
+       "w": "A",
+       "t": 62.82,
+       "e": 63.0
+      }
+     ],
+     "t": 62.28
+    },
+    {
+     "kind": "lime",
+     "text": "NEW BABY.",
+     "words": [
+      {
+       "w": "NEW",
+       "t": 63.0,
+       "e": 63.22
+      },
+      {
+       "w": "BABY.",
+       "t": 63.22,
+       "e": 63.68
+      }
+     ],
+     "t": 63.0
+    }
+   ],
+   "t1": 64.36,
+   "text": "I MEAN, OUR FAMILY WOULD HAVE HAD A *NEW BABY.*"
+  },
+  {
+   "t0": 64.36,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I WOULD HAVE BECOME",
+     "words": [
+      {
+       "w": "I",
+       "t": 64.36,
+       "e": 64.54
+      },
+      {
+       "w": "WOULD",
+       "t": 64.54,
+       "e": 64.7
+      },
+      {
+       "w": "HAVE",
+       "t": 64.7,
+       "e": 64.82
+      },
+      {
+       "w": "BECOME",
+       "t": 64.82,
+       "e": 65.22
+      }
+     ],
+     "t": 64.36
+    },
+    {
+     "kind": "big",
+     "text": "A GREAT AUNT.",
+     "words": [
+      {
+       "w": "A",
+       "t": 65.22,
+       "e": 65.5
+      },
+      {
+       "w": "GREAT",
+       "t": 65.5,
+       "e": 65.74
+      },
+      {
+       "w": "AUNT.",
+       "t": 65.74,
+       "e": 66.26
+      }
+     ],
+     "t": 65.22
+    }
+   ],
+   "t1": 66.96,
+   "text": "I WOULD HAVE BECOME *A GREAT AUNT.*"
+  },
+  {
+   "t0": 66.96,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "ALTHOUGH TECHNICALLY",
+     "words": [
+      {
+       "w": "ALTHOUGH",
+       "t": 66.96,
+       "e": 67.14
+      },
+      {
+       "w": "TECHNICALLY",
+       "t": 67.14,
+       "e": 67.5
+      }
+     ],
+     "t": 66.96
+    },
+    {
+     "kind": "small",
+     "text": "SPEAKING, I'M ALREADY",
+     "words": [
+      {
+       "w": "SPEAKING,",
+       "t": 67.5,
+       "e": 67.94
+      },
+      {
+       "w": "I'M",
+       "t": 68.06,
+       "e": 68.18
+      },
+      {
+       "w": "ALREADY",
+       "t": 68.18,
+       "e": 68.44
+      }
+     ],
+     "t": 67.5
+    },
+    {
+     "kind": "lime",
+     "text": "A GREAT AUNT",
+     "words": [
+      {
+       "w": "A",
+       "t": 68.44,
+       "e": 68.64
+      },
+      {
+       "w": "GREAT",
+       "t": 68.64,
+       "e": 68.8
+      },
+      {
+       "w": "AUNT",
+       "t": 68.8,
+       "e": 69.08
+      }
+     ],
+     "t": 68.44
+    }
+   ],
+   "t1": 69.08,
+   "text": "ALTHOUGH TECHNICALLY SPEAKING, I'M ALREADY *A GREAT AUNT*"
+  },
+  {
+   "t0": 69.08,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "BECAUSE I PAY FOR",
+     "words": [
+      {
+       "w": "BECAUSE",
+       "t": 69.08,
+       "e": 69.36
+      },
+      {
+       "w": "I",
+       "t": 69.36,
+       "e": 69.6
+      },
+      {
+       "w": "PAY",
+       "t": 69.6,
+       "e": 69.78
+      },
+      {
+       "w": "FOR",
+       "t": 69.78,
+       "e": 69.98
+      }
+     ],
+     "t": 69.08
+    },
+    {
+     "kind": "punch",
+     "text": "ABSORPTIONS.",
+     "words": [
+      {
+       "w": "ABSORPTIONS.",
+       "t": 69.98,
+       "e": 70.58
+      }
+     ],
+     "t": 69.98
+    }
+   ],
+   "t1": 71.28,
+   "text": "BECAUSE I PAY FOR *ABSORPTIONS.*"
+  },
+  {
+   "t0": 75.44,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I HAD A",
+     "words": [
+      {
+       "w": "I",
+       "t": 75.44,
+       "e": 75.84
+      },
+      {
+       "w": "HAD",
+       "t": 75.84,
+       "e": 76.24
+      },
+      {
+       "w": "A",
+       "t": 76.24,
+       "e": 76.62
+      }
+     ],
+     "t": 75.44
+    },
+    {
+     "kind": "small",
+     "text": "SEASONED COMIC TELL ME,",
+     "words": [
+      {
+       "w": "SEASONED",
+       "t": 76.62,
+       "e": 77.1
+      },
+      {
+       "w": "COMIC",
+       "t": 77.1,
+       "e": 77.6
+      },
+      {
+       "w": "TELL",
+       "t": 77.6,
+       "e": 78.02
+      },
+      {
+       "w": "ME,",
+       "t": 78.02,
+       "e": 78.54
+      }
+     ],
+     "t": 76.62
+    }
+   ],
+   "t1": 78.92,
+   "text": "I HAD A SEASONED COMIC TELL ME,"
+  },
+  {
+   "t0": 78.92,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "\"BRENDA, YOU CAN'T",
+     "words": [
+      {
+       "w": "\"BRENDA,",
+       "t": 78.92,
+       "e": 79.16
+      },
+      {
+       "w": "YOU",
+       "t": 79.56,
+       "e": 79.84
+      },
+      {
+       "w": "CAN'T",
+       "t": 79.84,
+       "e": 80.12
+      }
+     ],
+     "t": 78.92
+    },
+    {
+     "kind": "small",
+     "text": "BE DOING EDGY",
+     "words": [
+      {
+       "w": "BE",
+       "t": 80.12,
+       "e": 80.26
+      },
+      {
+       "w": "DOING",
+       "t": 80.26,
+       "e": 80.56
+      },
+      {
+       "w": "EDGY",
+       "t": 80.56,
+       "e": 81.16
+      }
+     ],
+     "t": 80.12
+    },
+    {
+     "kind": "big",
+     "text": "ABSORPTION MATERIAL.",
+     "words": [
+      {
+       "w": "ABSORPTION",
+       "t": 81.16,
+       "e": 81.98
+      },
+      {
+       "w": "MATERIAL.",
+       "t": 81.98,
+       "e": 82.48
+      }
+     ],
+     "t": 81.16
+    }
+   ],
+   "t1": 82.74,
+   "text": "\"BRENDA, YOU CAN'T BE DOING EDGY *ABSORPTION MATERIAL.*"
+  },
+  {
+   "t0": 82.74,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "YOU CAN'T DO THAT.",
+     "words": [
+      {
+       "w": "YOU",
+       "t": 82.74,
+       "e": 82.9
+      },
+      {
+       "w": "CAN'T",
+       "t": 82.9,
+       "e": 83.56
+      },
+      {
+       "w": "DO",
+       "t": 83.56,
+       "e": 83.74
+      },
+      {
+       "w": "THAT.",
+       "t": 83.74,
+       "e": 83.98
+      }
+     ],
+     "t": 82.74
+    },
+    {
+     "kind": "small",
+     "text": "GET RID OF IT.",
+     "words": [
+      {
+       "w": "GET",
+       "t": 84.2,
+       "e": 84.36
+      },
+      {
+       "w": "RID",
+       "t": 84.36,
+       "e": 84.52
+      },
+      {
+       "w": "OF",
+       "t": 84.52,
+       "e": 84.64
+      },
+      {
+       "w": "IT.",
+       "t": 84.64,
+       "e": 84.72
+      }
+     ],
+     "t": 84.2
+    },
+    {
+     "kind": "small",
+     "text": "GET RID OF IT.\"",
+     "words": [
+      {
+       "w": "GET",
+       "t": 84.82,
+       "e": 84.92
+      },
+      {
+       "w": "RID",
+       "t": 84.92,
+       "e": 85.08
+      },
+      {
+       "w": "OF",
+       "t": 85.08,
+       "e": 85.2
+      },
+      {
+       "w": "IT.\"",
+       "t": 85.2,
+       "e": 85.36
+      }
+     ],
+     "t": 84.82
+    }
+   ],
+   "t1": 85.68,
+   "text": "YOU CAN'T DO THAT. GET RID OF IT. GET RID OF IT.\""
+  },
+  {
+   "t0": 85.68,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I GO, \"I DON'T WANT TO",
+     "words": [
+      {
+       "w": "I",
+       "t": 85.68,
+       "e": 85.8
+      },
+      {
+       "w": "GO,",
+       "t": 85.8,
+       "e": 85.9
+      },
+      {
+       "w": "\"I",
+       "t": 86.02,
+       "e": 86.12
+      },
+      {
+       "w": "DON'T",
+       "t": 86.12,
+       "e": 86.2
+      },
+      {
+       "w": "WANT",
+       "t": 86.2,
+       "e": 86.38
+      },
+      {
+       "w": "TO",
+       "t": 86.38,
+       "e": 86.46
+      }
+     ],
+     "t": 85.68
+    },
+    {
+     "kind": "small",
+     "text": "GET RID OF MY",
+     "words": [
+      {
+       "w": "GET",
+       "t": 86.46,
+       "e": 86.58
+      },
+      {
+       "w": "RID",
+       "t": 86.58,
+       "e": 86.74
+      },
+      {
+       "w": "OF",
+       "t": 86.74,
+       "e": 86.86
+      },
+      {
+       "w": "MY",
+       "t": 86.86,
+       "e": 86.98
+      }
+     ],
+     "t": 86.46
+    },
+    {
+     "kind": "lime",
+     "text": "ABSORPTION JOKE.",
+     "words": [
+      {
+       "w": "ABSORPTION",
+       "t": 86.98,
+       "e": 87.44
+      },
+      {
+       "w": "JOKE.",
+       "t": 87.44,
+       "e": 87.64
+      }
+     ],
+     "t": 86.98
+    }
+   ],
+   "t1": 87.7,
+   "text": "I GO, \"I DON'T WANT TO GET RID OF MY *ABSORPTION JOKE.*"
+  },
+  {
+   "t0": 87.7,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "IT'S JUST A",
+     "words": [
+      {
+       "w": "IT'S",
+       "t": 87.7,
+       "e": 87.84
+      },
+      {
+       "w": "JUST",
+       "t": 87.84,
+       "e": 87.96
+      },
+      {
+       "w": "A",
+       "t": 87.96,
+       "e": 88.1
+      }
+     ],
+     "t": 87.7
+    },
+    {
+     "kind": "small",
+     "text": "LITTLE JOKE NOW.",
+     "words": [
+      {
+       "w": "LITTLE",
+       "t": 88.1,
+       "e": 88.26
+      },
+      {
+       "w": "JOKE",
+       "t": 88.26,
+       "e": 88.5
+      },
+      {
+       "w": "NOW.",
+       "t": 88.5,
+       "e": 88.9
+      }
+     ],
+     "t": 88.1
+    }
+   ],
+   "t1": 89.2,
+   "text": "IT'S JUST A LITTLE JOKE NOW."
+  },
+  {
+   "t0": 89.2,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "BUT IF I KEEP IT,",
+     "words": [
+      {
+       "w": "BUT",
+       "t": 89.2,
+       "e": 89.28
+      },
+      {
+       "w": "IF",
+       "t": 89.28,
+       "e": 89.38
+      },
+      {
+       "w": "I",
+       "t": 89.38,
+       "e": 89.52
+      },
+      {
+       "w": "KEEP",
+       "t": 89.52,
+       "e": 89.72
+      },
+      {
+       "w": "IT,",
+       "t": 89.72,
+       "e": 89.96
+      }
+     ],
+     "t": 89.2
+    },
+    {
+     "kind": "small",
+     "text": "SOMEDAY IT MAY GROW",
+     "words": [
+      {
+       "w": "SOMEDAY",
+       "t": 89.96,
+       "e": 90.24
+      },
+      {
+       "w": "IT",
+       "t": 90.28,
+       "e": 90.42
+      },
+      {
+       "w": "MAY",
+       "t": 90.42,
+       "e": 90.58
+      },
+      {
+       "w": "GROW",
+       "t": 90.58,
+       "e": 90.78
+      }
+     ],
+     "t": 89.96
+    }
+   ],
+   "t1": 90.78,
+   "text": "BUT IF I KEEP IT, SOMEDAY IT MAY GROW"
+  },
+  {
+   "t0": 90.78,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "INTO A",
+     "words": [
+      {
+       "w": "INTO",
+       "t": 90.78,
+       "e": 91.0
+      },
+      {
+       "w": "A",
+       "t": 91.0,
+       "e": 91.18
+      }
+     ],
+     "t": 90.78
+    },
+    {
+     "kind": "lime",
+     "text": "FULL-BLOWN BIT.\"",
+     "words": [
+      {
+       "w": "FULL-BLOWN",
+       "t": 91.18,
+       "e": 91.6
+      },
+      {
+       "w": "BIT.\"",
+       "t": 91.6,
+       "e": 92.04
+      }
+     ],
+     "t": 91.18
+    }
+   ],
+   "t1": 92.74,
+   "text": "INTO A *FULL-BLOWN BIT.\"*"
+  },
+  {
+   "t0": 94.0,
+   "lines": [
+    {
+     "kind": "big",
+     "text": "MY JOKE,",
+     "words": [
+      {
+       "w": "MY",
+       "t": 94.0,
+       "e": 94.4
+      },
+      {
+       "w": "JOKE,",
+       "t": 94.4,
+       "e": 94.74
+      }
+     ],
+     "t": 94.0
+    },
+    {
+     "kind": "punch",
+     "text": "MY CHOICE.",
+     "words": [
+      {
+       "w": "MY",
+       "t": 94.98,
+       "e": 95.14
+      },
+      {
+       "w": "CHOICE.",
+       "t": 95.14,
+       "e": 95.54
+      }
+     ],
+     "t": 94.98
+    }
+   ],
+   "t1": 96.25,
+   "text": "*MY JOKE,* *MY CHOICE.*"
+  },
+  {
+   "t0": 96.25,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "RIGHT?",
+     "words": [
+      {
+       "w": "RIGHT?",
+       "t": 96.25,
+       "e": 96.76
+      }
+     ],
+     "t": 96.25
+    }
+   ],
+   "t1": 97.46,
+   "text": "RIGHT?"
+  }
+ ]
+}

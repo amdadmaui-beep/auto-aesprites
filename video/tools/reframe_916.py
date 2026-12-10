@@ -1,7 +1,7 @@
 # Reframes a 16:9 clip to 9:16 (1080x1920) by following the speaker's face.
 # Splits the clip into shots, tracks the face in each shot, smooths the path,
 # and crops the full frame height around it. Audio is copied through.
-# Usage: python -I reframe_916.py <in.mp4> <out.mp4> [--debug path.json]
+# Usage: python -I reframe_916.py <in.mp4> <out.mp4> [--debug path.json] [--center T0-T1=X ...]
 # Needs opencv-python-headless 4.x (OpenCV 5 dropped the Haar cascades), e.g.
 #   uv run --with "opencv-python-headless==4.10.0.84" --with "numpy<2.1" python -I reframe_916.py ...
 import json, subprocess, sys
@@ -9,12 +9,14 @@ import cv2, numpy as np
 
 src, dst = sys.argv[1], sys.argv[2]
 debug = sys.argv[sys.argv.index("--debug") + 1] if "--debug" in sys.argv else None
+# --center T0-T1=X (repeatable): fixed crop centre (source px) for a shot the face detector misses.
+fixed = [(*map(float, a.split("=")[0].split("-")), float(a.split("=")[1])) for k, a in enumerate(sys.argv) if sys.argv[k - 1] == "--center"]
 
 cap = cv2.VideoCapture(src)
 W, H = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
 FPS = cap.get(cv2.CAP_PROP_FPS)
 CW = int(round(H * 9 / 16)) // 2 * 2  # crop width at full height
-SCALE = 640 / W  # analysis size
+SCALE = min(1.0, 1280 / W)  # analysis size (at 640 a 4K wide shot leaves the face ~13 px, too small to detect)
 
 face = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
 prof = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_profileface.xml")
@@ -39,7 +41,10 @@ while True:
     if not found:
         found = list(prof.detectMultiScale(g, 1.1, 5, minSize=(14, 14)))
         found += [(g.shape[1] - x - w, y, w, h) for x, y, w, h in prof.detectMultiScale(cv2.flip(g, 1), 1.1, 5, minSize=(14, 14))]
-    xs.append([(x + w / 2) / SCALE for x, y, w, h in found])  # all candidates; picked per shot below
+    # Candidates are picked per shot below. Small hits (badges or patterns on clothing) are
+    # dropped: the face is the biggest detection in the frame.
+    big = max((w for x, y, w, h in found), default=0)
+    xs.append([(x + w / 2) / SCALE for x, y, w, h in found if w >= 0.6 * big])
     i += 1
 N = i
 # A cut is a clear spike over the local level of change.
@@ -81,11 +86,22 @@ for a, b in zip(cuts[:-1], cuts[1:]):
     good = ok & (np.abs(seg - med) < W * 0.06)
     if good.sum():
         seg = np.interp(np.arange(len(raw)), np.flatnonzero(good), seg[good])
-    k = max(1, int(FPS * 0.25))
-    smooth = rolling(seg, k, np.mean)
-    margin = CW * 0.3
-    smooth = np.clip(smooth, seg - margin, seg + margin)
-    centers[a:b] = rolling(smooth, 2, np.mean)
+    # Steady camera, never chasing small head moves (a jittery crop reads as shaky footage):
+    # a locked frame when she stays put; otherwise the frame only moves once she walks past a
+    # dead zone, and those moves are eased over about a second.
+    path = rolling(seg, int(FPS * 0.5), np.median)
+    lo, hi = np.percentile(path, [5, 95])
+    if hi - lo < CW * 0.4:
+        centers[a:b] = (lo + hi) / 2
+        continue
+    dz, cam, held = CW * 0.18, path[0], []
+    for x in path:
+        cam = x - dz if x - cam > dz else x + dz if cam - x > dz else cam
+        held.append(cam)
+    k = int(FPS * 0.5)
+    centers[a:b] = rolling(rolling(np.array(held), k, np.mean), k, np.mean)
+for t0, t1, x in fixed:
+    centers[int(t0 * FPS):int(t1 * FPS)] = x
 lefts = np.clip(np.round(centers - CW / 2), 0, W - CW).astype(int)
 
 if debug:

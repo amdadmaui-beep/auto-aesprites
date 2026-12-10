@@ -1,0 +1,1382 @@
+{
+ "captions": [
+  {
+   "t0": 0.0,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I THINK WHAT",
+     "words": [
+      {
+       "w": "I",
+       "t": 0.12,
+       "e": 0.32
+      },
+      {
+       "w": "THINK",
+       "t": 0.32,
+       "e": 0.5
+      },
+      {
+       "w": "WHAT",
+       "t": 0.5,
+       "e": 0.64
+      }
+     ],
+     "t": 0.12
+    },
+    {
+     "kind": "small",
+     "text": "HAPPENED TO ME WAS",
+     "words": [
+      {
+       "w": "HAPPENED",
+       "t": 0.64,
+       "e": 0.86
+      },
+      {
+       "w": "TO",
+       "t": 0.86,
+       "e": 1.0
+      },
+      {
+       "w": "ME",
+       "t": 1.0,
+       "e": 1.06
+      },
+      {
+       "w": "WAS",
+       "t": 1.06,
+       "e": 1.24
+      }
+     ],
+     "t": 0.64
+    },
+    {
+     "kind": "small",
+     "text": "MY CRITERIA FOR MEN",
+     "words": [
+      {
+       "w": "MY",
+       "t": 1.24,
+       "e": 1.48
+      },
+      {
+       "w": "CRITERIA",
+       "t": 1.48,
+       "e": 2.06
+      },
+      {
+       "w": "FOR",
+       "t": 2.06,
+       "e": 2.32
+      },
+      {
+       "w": "MEN",
+       "t": 2.32,
+       "e": 2.58
+      }
+     ],
+     "t": 1.24
+    }
+   ],
+   "t1": 2.58,
+   "text": "I THINK WHAT HAPPENED TO ME WAS MY CRITERIA FOR MEN"
+  },
+  {
+   "t0": 2.58,
+   "lines": [
+    {
+     "kind": "lime",
+     "text": "CHANGED.",
+     "words": [
+      {
+       "w": "CHANGED.",
+       "t": 2.58,
+       "e": 3.14
+      }
+     ],
+     "t": 2.58
+    }
+   ],
+   "t1": 3.26,
+   "text": "*CHANGED.*"
+  },
+  {
+   "t0": 3.26,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "WHEN I WAS YOUNGER,",
+     "words": [
+      {
+       "w": "WHEN",
+       "t": 3.26,
+       "e": 3.32
+      },
+      {
+       "w": "I",
+       "t": 3.32,
+       "e": 3.44
+      },
+      {
+       "w": "WAS",
+       "t": 3.44,
+       "e": 3.62
+      },
+      {
+       "w": "YOUNGER,",
+       "t": 3.62,
+       "e": 3.98
+      }
+     ],
+     "t": 3.26
+    },
+    {
+     "kind": "small",
+     "text": "I'D LOOK AT GUYS AND I'D GO,",
+     "words": [
+      {
+       "w": "I'D",
+       "t": 4.16,
+       "e": 4.5
+      },
+      {
+       "w": "LOOK",
+       "t": 4.5,
+       "e": 4.58
+      },
+      {
+       "w": "AT",
+       "t": 4.58,
+       "e": 4.74
+      },
+      {
+       "w": "GUYS",
+       "t": 4.74,
+       "e": 4.98
+      },
+      {
+       "w": "AND",
+       "t": 4.98,
+       "e": 5.14
+      },
+      {
+       "w": "I'D",
+       "t": 5.14,
+       "e": 5.34
+      },
+      {
+       "w": "GO,",
+       "t": 5.34,
+       "e": 5.42
+      }
+     ],
+     "t": 4.16
+    }
+   ],
+   "t1": 6.08,
+   "text": "WHEN I WAS YOUNGER, I'D LOOK AT GUYS AND I'D GO,"
+  },
+  {
+   "t0": 6.08,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "\"OH, HE'D BE A",
+     "words": [
+      {
+       "w": "\"OH,",
+       "t": 6.08,
+       "e": 6.18
+      },
+      {
+       "w": "HE'D",
+       "t": 6.36,
+       "e": 6.52
+      },
+      {
+       "w": "BE",
+       "t": 6.52,
+       "e": 6.62
+      },
+      {
+       "w": "A",
+       "t": 6.62,
+       "e": 6.74
+      }
+     ],
+     "t": 6.08
+    },
+    {
+     "kind": "big",
+     "text": "GOOD DADDY FIGURE.",
+     "words": [
+      {
+       "w": "GOOD",
+       "t": 6.74,
+       "e": 6.9
+      },
+      {
+       "w": "DADDY",
+       "t": 6.9,
+       "e": 7.22
+      },
+      {
+       "w": "FIGURE.",
+       "t": 7.22,
+       "e": 7.58
+      }
+     ],
+     "t": 6.74
+    }
+   ],
+   "t1": 7.82,
+   "text": "\"OH, HE'D BE A *GOOD DADDY FIGURE.*"
+  },
+  {
+   "t0": 7.82,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "YEAH, HE'S A",
+     "words": [
+      {
+       "w": "YEAH,",
+       "t": 7.82,
+       "e": 7.98
+      },
+      {
+       "w": "HE'S",
+       "t": 8.2,
+       "e": 8.46
+      },
+      {
+       "w": "A",
+       "t": 8.46,
+       "e": 8.6
+      }
+     ],
+     "t": 7.82
+    },
+    {
+     "kind": "small",
+     "text": "GOOD FATHER TYPE.\"",
+     "words": [
+      {
+       "w": "GOOD",
+       "t": 8.6,
+       "e": 8.74
+      },
+      {
+       "w": "FATHER",
+       "t": 8.74,
+       "e": 9.14
+      },
+      {
+       "w": "TYPE.\"",
+       "t": 9.14,
+       "e": 9.58
+      }
+     ],
+     "t": 8.6
+    }
+   ],
+   "t1": 9.94,
+   "text": "YEAH, HE'S A GOOD FATHER TYPE.\""
+  },
+  {
+   "t0": 9.94,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND NOW WHEN I LOOK",
+     "words": [
+      {
+       "w": "AND",
+       "t": 9.94,
+       "e": 10.24
+      },
+      {
+       "w": "NOW",
+       "t": 10.24,
+       "e": 10.46
+      },
+      {
+       "w": "WHEN",
+       "t": 10.46,
+       "e": 10.6
+      },
+      {
+       "w": "I",
+       "t": 10.6,
+       "e": 10.68
+      },
+      {
+       "w": "LOOK",
+       "t": 10.68,
+       "e": 10.8
+      }
+     ],
+     "t": 9.94
+    },
+    {
+     "kind": "small",
+     "text": "AT GUYS, I'M LIKE,",
+     "words": [
+      {
+       "w": "AT",
+       "t": 10.8,
+       "e": 10.94
+      },
+      {
+       "w": "GUYS,",
+       "t": 10.94,
+       "e": 11.26
+      },
+      {
+       "w": "I'M",
+       "t": 11.4,
+       "e": 11.54
+      },
+      {
+       "w": "LIKE,",
+       "t": 11.54,
+       "e": 11.76
+      }
+     ],
+     "t": 10.8
+    }
+   ],
+   "t1": 12.38,
+   "text": "AND NOW WHEN I LOOK AT GUYS, I'M LIKE,"
+  },
+  {
+   "t0": 12.38,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "IS HE GOING TO BE ABLE",
+     "words": [
+      {
+       "w": "IS",
+       "t": 12.38,
+       "e": 12.68
+      },
+      {
+       "w": "HE",
+       "t": 12.68,
+       "e": 12.98
+      },
+      {
+       "w": "GOING",
+       "t": 12.98,
+       "e": 13.1
+      },
+      {
+       "w": "TO",
+       "t": 13.1,
+       "e": 13.18
+      },
+      {
+       "w": "BE",
+       "t": 13.18,
+       "e": 13.3
+      },
+      {
+       "w": "ABLE",
+       "t": 13.3,
+       "e": 13.5
+      }
+     ],
+     "t": 12.38
+    },
+    {
+     "kind": "small",
+     "text": "TO TURN ME IN MY",
+     "words": [
+      {
+       "w": "TO",
+       "t": 13.5,
+       "e": 13.78
+      },
+      {
+       "w": "TURN",
+       "t": 13.78,
+       "e": 14.16
+      },
+      {
+       "w": "ME",
+       "t": 14.16,
+       "e": 14.42
+      },
+      {
+       "w": "IN",
+       "t": 14.42,
+       "e": 14.58
+      },
+      {
+       "w": "MY",
+       "t": 14.58,
+       "e": 14.86
+      }
+     ],
+     "t": 13.5
+    },
+    {
+     "kind": "lime",
+     "text": "HOSPICE BED?",
+     "words": [
+      {
+       "w": "HOSPICE",
+       "t": 14.86,
+       "e": 15.32
+      },
+      {
+       "w": "BED?",
+       "t": 15.32,
+       "e": 15.8
+      }
+     ],
+     "t": 14.86
+    }
+   ],
+   "t1": 16.5,
+   "text": "IS HE GOING TO BE ABLE TO TURN ME IN MY *HOSPICE BED?*"
+  },
+  {
+   "t0": 16.9,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "THAT'S WHAT I'M LOOKING FOR,",
+     "words": [
+      {
+       "w": "THAT'S",
+       "t": 17.2,
+       "e": 17.64
+      },
+      {
+       "w": "WHAT",
+       "t": 17.64,
+       "e": 17.72
+      },
+      {
+       "w": "I'M",
+       "t": 17.72,
+       "e": 17.84
+      },
+      {
+       "w": "LOOKING",
+       "t": 17.84,
+       "e": 18.04
+      },
+      {
+       "w": "FOR,",
+       "t": 18.04,
+       "e": 18.3
+      }
+     ],
+     "t": 17.2
+    },
+    {
+     "kind": "small",
+     "text": "A DEPENDABLE",
+     "words": [
+      {
+       "w": "A",
+       "t": 18.42,
+       "e": 18.48
+      },
+      {
+       "w": "DEPENDABLE",
+       "t": 18.48,
+       "e": 18.82
+      }
+     ],
+     "t": 18.42
+    },
+    {
+     "kind": "big",
+     "text": "HOSPICE BED TURNER.",
+     "words": [
+      {
+       "w": "HOSPICE",
+       "t": 18.82,
+       "e": 19.28
+      },
+      {
+       "w": "BED",
+       "t": 19.28,
+       "e": 19.56
+      },
+      {
+       "w": "TURNER.",
+       "t": 19.56,
+       "e": 19.78
+      }
+     ],
+     "t": 18.82
+    }
+   ],
+   "t1": 20.48,
+   "text": "THAT'S WHAT I'M LOOKING FOR, A DEPENDABLE *HOSPICE BED TURNER.*"
+  },
+  {
+   "t0": 21.24,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "BUT I GOT ONE",
+     "words": [
+      {
+       "w": "BUT",
+       "t": 21.54,
+       "e": 21.98
+      },
+      {
+       "w": "I",
+       "t": 21.98,
+       "e": 22.42
+      },
+      {
+       "w": "GOT",
+       "t": 22.42,
+       "e": 22.66
+      },
+      {
+       "w": "ONE",
+       "t": 22.66,
+       "e": 23.0
+      }
+     ],
+     "t": 21.54
+    },
+    {
+     "kind": "small",
+     "text": "BECAUSE MY FIANCÉ",
+     "words": [
+      {
+       "w": "BECAUSE",
+       "t": 23.0,
+       "e": 23.42
+      },
+      {
+       "w": "MY",
+       "t": 23.42,
+       "e": 23.78
+      },
+      {
+       "w": "FIANCÉ",
+       "t": 23.78,
+       "e": 24.16
+      }
+     ],
+     "t": 23.0
+    },
+    {
+     "kind": "lime",
+     "text": "IS A DOCTOR.",
+     "words": [
+      {
+       "w": "IS",
+       "t": 24.16,
+       "e": 24.52
+      },
+      {
+       "w": "A",
+       "t": 24.52,
+       "e": 24.74
+      },
+      {
+       "w": "DOCTOR.",
+       "t": 24.74,
+       "e": 25.14
+      }
+     ],
+     "t": 24.16
+    }
+   ],
+   "t1": 25.84,
+   "text": "BUT I GOT ONE BECAUSE MY FIANCÉ *IS A DOCTOR.*"
+  },
+  {
+   "t0": 27.24,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "TO BE MORE SPECIFIC,",
+     "words": [
+      {
+       "w": "TO",
+       "t": 27.54,
+       "e": 28.1
+      },
+      {
+       "w": "BE",
+       "t": 28.1,
+       "e": 28.66
+      },
+      {
+       "w": "MORE",
+       "t": 28.66,
+       "e": 28.86
+      },
+      {
+       "w": "SPECIFIC,",
+       "t": 28.86,
+       "e": 29.3
+      }
+     ],
+     "t": 27.54
+    },
+    {
+     "kind": "small",
+     "text": "HE'S ACTUALLY A",
+     "words": [
+      {
+       "w": "HE'S",
+       "t": 29.5,
+       "e": 29.68
+      },
+      {
+       "w": "ACTUALLY",
+       "t": 29.68,
+       "e": 30.16
+      },
+      {
+       "w": "A",
+       "t": 30.16,
+       "e": 30.66
+      }
+     ],
+     "t": 29.5
+    },
+    {
+     "kind": "punch",
+     "text": "COLONOSCOPIST.",
+     "words": [
+      {
+       "w": "COLONOSCOPIST.",
+       "t": 30.66,
+       "e": 31.8
+      }
+     ],
+     "t": 30.66
+    }
+   ],
+   "t1": 32.5,
+   "text": "TO BE MORE SPECIFIC, HE'S ACTUALLY A *COLONOSCOPIST.*"
+  },
+  {
+   "t0": 32.82,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "YEAH, AND THAT'S",
+     "words": [
+      {
+       "w": "YEAH,",
+       "t": 33.12,
+       "e": 33.68
+      },
+      {
+       "w": "AND",
+       "t": 33.8,
+       "e": 34.46
+      },
+      {
+       "w": "THAT'S",
+       "t": 34.46,
+       "e": 34.7
+      }
+     ],
+     "t": 33.12
+    },
+    {
+     "kind": "big",
+     "text": "HOW WE MET.",
+     "words": [
+      {
+       "w": "HOW",
+       "t": 34.7,
+       "e": 34.84
+      },
+      {
+       "w": "WE",
+       "t": 34.84,
+       "e": 35.0
+      },
+      {
+       "w": "MET.",
+       "t": 35.0,
+       "e": 35.36
+      }
+     ],
+     "t": 34.7
+    }
+   ],
+   "t1": 36.06,
+   "text": "YEAH, AND THAT'S *HOW WE MET.*"
+  },
+  {
+   "t0": 38.28,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "HE GAVE ME MY",
+     "words": [
+      {
+       "w": "HE",
+       "t": 38.58,
+       "e": 39.14
+      },
+      {
+       "w": "GAVE",
+       "t": 39.14,
+       "e": 39.42
+      },
+      {
+       "w": "ME",
+       "t": 39.42,
+       "e": 39.66
+      },
+      {
+       "w": "MY",
+       "t": 39.66,
+       "e": 39.92
+      }
+     ],
+     "t": 38.58
+    },
+    {
+     "kind": "small",
+     "text": "VERY FIRST",
+     "words": [
+      {
+       "w": "VERY",
+       "t": 39.92,
+       "e": 40.18
+      },
+      {
+       "w": "FIRST",
+       "t": 40.18,
+       "e": 40.58
+      }
+     ],
+     "t": 39.92
+    },
+    {
+     "kind": "lime",
+     "text": "COLONOSCOPY.",
+     "words": [
+      {
+       "w": "COLONOSCOPY.",
+       "t": 40.58,
+       "e": 41.52
+      }
+     ],
+     "t": 40.58
+    }
+   ],
+   "t1": 42.22,
+   "text": "HE GAVE ME MY VERY FIRST *COLONOSCOPY.*"
+  },
+  {
+   "t0": 42.44,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "SO YOU KNOW THAT",
+     "words": [
+      {
+       "w": "SO",
+       "t": 42.74,
+       "e": 42.88
+      },
+      {
+       "w": "YOU",
+       "t": 42.88,
+       "e": 42.98
+      },
+      {
+       "w": "KNOW",
+       "t": 42.98,
+       "e": 43.08
+      },
+      {
+       "w": "THAT",
+       "t": 43.08,
+       "e": 43.24
+      }
+     ],
+     "t": 42.74
+    },
+    {
+     "kind": "small",
+     "text": "FIRST DATE KISS THAT",
+     "words": [
+      {
+       "w": "FIRST",
+       "t": 43.24,
+       "e": 43.58
+      },
+      {
+       "w": "DATE",
+       "t": 43.58,
+       "e": 43.86
+      },
+      {
+       "w": "KISS",
+       "t": 43.86,
+       "e": 44.44
+      },
+      {
+       "w": "THAT",
+       "t": 44.44,
+       "e": 44.66
+      }
+     ],
+     "t": 43.24
+    },
+    {
+     "kind": "small",
+     "text": "YOU'RE ALL NERVOUS ABOUT?",
+     "words": [
+      {
+       "w": "YOU'RE",
+       "t": 44.66,
+       "e": 44.8
+      },
+      {
+       "w": "ALL",
+       "t": 44.8,
+       "e": 45.0
+      },
+      {
+       "w": "NERVOUS",
+       "t": 45.0,
+       "e": 45.36
+      },
+      {
+       "w": "ABOUT?",
+       "t": 45.36,
+       "e": 45.98
+      }
+     ],
+     "t": 44.66
+    }
+   ],
+   "t1": 46.68,
+   "text": "SO YOU KNOW THAT FIRST DATE KISS THAT YOU'RE ALL NERVOUS ABOUT?"
+  },
+  {
+   "t0": 47.08,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "THAT IS NOTHING",
+     "words": [
+      {
+       "w": "THAT",
+       "t": 47.38,
+       "e": 47.76
+      },
+      {
+       "w": "IS",
+       "t": 47.76,
+       "e": 47.96
+      },
+      {
+       "w": "NOTHING",
+       "t": 47.96,
+       "e": 48.44
+      }
+     ],
+     "t": 47.38
+    },
+    {
+     "kind": "small",
+     "text": "WHEN SOMEONE'S BEEN",
+     "words": [
+      {
+       "w": "WHEN",
+       "t": 48.44,
+       "e": 48.68
+      },
+      {
+       "w": "SOMEONE'S",
+       "t": 48.68,
+       "e": 49.04
+      },
+      {
+       "w": "BEEN",
+       "t": 49.04,
+       "e": 49.14
+      }
+     ],
+     "t": 48.44
+    },
+    {
+     "kind": "small",
+     "text": "UP YOUR B*TTHOLE",
+     "words": [
+      {
+       "w": "UP",
+       "t": 49.14,
+       "e": 49.26
+      },
+      {
+       "w": "YOUR",
+       "t": 49.26,
+       "e": 49.42
+      },
+      {
+       "w": "B*TTHOLE",
+       "t": 49.42,
+       "e": 49.94
+      }
+     ],
+     "t": 49.14
+    }
+   ],
+   "t1": 49.94,
+   "text": "THAT IS NOTHING WHEN SOMEONE'S BEEN UP YOUR B*TTHOLE"
+  },
+  {
+   "t0": 49.94,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "WITH A",
+     "words": [
+      {
+       "w": "WITH",
+       "t": 49.94,
+       "e": 50.2
+      },
+      {
+       "w": "A",
+       "t": 50.2,
+       "e": 50.32
+      }
+     ],
+     "t": 49.94
+    },
+    {
+     "kind": "big",
+     "text": "LIGHT AND A CAMERA.",
+     "words": [
+      {
+       "w": "LIGHT",
+       "t": 50.32,
+       "e": 50.62
+      },
+      {
+       "w": "AND",
+       "t": 50.62,
+       "e": 50.8
+      },
+      {
+       "w": "A",
+       "t": 50.8,
+       "e": 51.02
+      },
+      {
+       "w": "CAMERA.",
+       "t": 51.02,
+       "e": 51.38
+      }
+     ],
+     "t": 50.32
+    }
+   ],
+   "t1": 52.08,
+   "text": "WITH A *LIGHT AND A CAMERA.*"
+  },
+  {
+   "t0": 53.1,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "AND HERE'S THE THING.",
+     "words": [
+      {
+       "w": "AND",
+       "t": 53.4,
+       "e": 53.88
+      },
+      {
+       "w": "HERE'S",
+       "t": 53.88,
+       "e": 54.06
+      },
+      {
+       "w": "THE",
+       "t": 54.06,
+       "e": 54.14
+      },
+      {
+       "w": "THING.",
+       "t": 54.14,
+       "e": 54.28
+      }
+     ],
+     "t": 53.4
+    },
+    {
+     "kind": "small",
+     "text": "HE'S BEEN UP",
+     "words": [
+      {
+       "w": "HE'S",
+       "t": 54.56,
+       "e": 54.74
+      },
+      {
+       "w": "BEEN",
+       "t": 54.74,
+       "e": 54.82
+      },
+      {
+       "w": "UP",
+       "t": 54.82,
+       "e": 55.04
+      }
+     ],
+     "t": 54.56
+    },
+    {
+     "kind": "small",
+     "text": "THOUSANDS OF B*TTHOLES",
+     "words": [
+      {
+       "w": "THOUSANDS",
+       "t": 55.04,
+       "e": 55.64
+      },
+      {
+       "w": "OF",
+       "t": 55.64,
+       "e": 56.06
+      },
+      {
+       "w": "B*TTHOLES",
+       "t": 56.06,
+       "e": 56.5
+      }
+     ],
+     "t": 55.04
+    }
+   ],
+   "t1": 56.5,
+   "text": "AND HERE'S THE THING. HE'S BEEN UP THOUSANDS OF B*TTHOLES"
+  },
+  {
+   "t0": 56.5,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "WITH A LIGHT",
+     "words": [
+      {
+       "w": "WITH",
+       "t": 56.5,
+       "e": 56.72
+      },
+      {
+       "w": "A",
+       "t": 56.72,
+       "e": 56.84
+      },
+      {
+       "w": "LIGHT",
+       "t": 56.84,
+       "e": 57.04
+      }
+     ],
+     "t": 56.5
+    },
+    {
+     "kind": "small",
+     "text": "AND A CAMERA.",
+     "words": [
+      {
+       "w": "AND",
+       "t": 57.04,
+       "e": 57.16
+      },
+      {
+       "w": "A",
+       "t": 57.16,
+       "e": 57.36
+      },
+      {
+       "w": "CAMERA.",
+       "t": 57.36,
+       "e": 57.66
+      }
+     ],
+     "t": 57.04
+    }
+   ],
+   "t1": 58.36,
+   "text": "WITH A LIGHT AND A CAMERA."
+  },
+  {
+   "t0": 58.36,
+   "lines": [
+    {
+     "kind": "punch",
+     "text": "HE LIKES MINE.",
+     "words": [
+      {
+       "w": "HE",
+       "t": 58.66,
+       "e": 58.9
+      },
+      {
+       "w": "LIKES",
+       "t": 58.9,
+       "e": 59.14
+      },
+      {
+       "w": "MINE.",
+       "t": 59.14,
+       "e": 59.62
+      }
+     ],
+     "t": 58.66
+    }
+   ],
+   "t1": 60.32,
+   "text": "*HE LIKES MINE.*"
+  },
+  {
+   "t0": 62.2,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "IT MAKES ME",
+     "words": [
+      {
+       "w": "IT",
+       "t": 62.5,
+       "e": 62.98
+      },
+      {
+       "w": "MAKES",
+       "t": 62.98,
+       "e": 63.2
+      },
+      {
+       "w": "ME",
+       "t": 63.2,
+       "e": 63.36
+      }
+     ],
+     "t": 62.5
+    },
+    {
+     "kind": "lime",
+     "text": "FEEL PRETTY.",
+     "words": [
+      {
+       "w": "FEEL",
+       "t": 63.36,
+       "e": 63.56
+      },
+      {
+       "w": "PRETTY.",
+       "t": 63.56,
+       "e": 64.02
+      }
+     ],
+     "t": 63.36
+    }
+   ],
+   "t1": 64.72,
+   "text": "IT MAKES ME *FEEL PRETTY.*"
+  },
+  {
+   "t0": 66.3,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "I THINK THIS MAN",
+     "words": [
+      {
+       "w": "I",
+       "t": 66.6,
+       "e": 67.08
+      },
+      {
+       "w": "THINK",
+       "t": 67.08,
+       "e": 67.3
+      },
+      {
+       "w": "THIS",
+       "t": 67.3,
+       "e": 67.58
+      },
+      {
+       "w": "MAN",
+       "t": 67.58,
+       "e": 67.82
+      }
+     ],
+     "t": 66.6
+    },
+    {
+     "kind": "small",
+     "text": "SEES SOMETHING DEEP",
+     "words": [
+      {
+       "w": "SEES",
+       "t": 67.82,
+       "e": 68.16
+      },
+      {
+       "w": "SOMETHING",
+       "t": 68.16,
+       "e": 68.52
+      },
+      {
+       "w": "DEEP",
+       "t": 68.52,
+       "e": 68.8
+      }
+     ],
+     "t": 67.82
+    },
+    {
+     "kind": "small",
+     "text": "INSIDE OF ME",
+     "words": [
+      {
+       "w": "INSIDE",
+       "t": 68.8,
+       "e": 69.26
+      },
+      {
+       "w": "OF",
+       "t": 69.26,
+       "e": 69.42
+      },
+      {
+       "w": "ME",
+       "t": 69.42,
+       "e": 69.54
+      }
+     ],
+     "t": 68.8
+    }
+   ],
+   "t1": 69.54,
+   "text": "I THINK THIS MAN SEES SOMETHING DEEP INSIDE OF ME"
+  },
+  {
+   "t0": 69.54,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "THAT NO MAN'S",
+     "words": [
+      {
+       "w": "THAT",
+       "t": 69.54,
+       "e": 69.72
+      },
+      {
+       "w": "NO",
+       "t": 69.72,
+       "e": 70.0
+      },
+      {
+       "w": "MAN'S",
+       "t": 70.0,
+       "e": 70.32
+      }
+     ],
+     "t": 69.54
+    },
+    {
+     "kind": "big",
+     "text": "EVER SEEN BEFORE.",
+     "words": [
+      {
+       "w": "EVER",
+       "t": 70.32,
+       "e": 70.52
+      },
+      {
+       "w": "SEEN",
+       "t": 70.52,
+       "e": 70.8
+      },
+      {
+       "w": "BEFORE.",
+       "t": 70.8,
+       "e": 71.32
+      }
+     ],
+     "t": 70.32
+    }
+   ],
+   "t1": 71.78,
+   "text": "THAT NO MAN'S *EVER SEEN BEFORE.*"
+  },
+  {
+   "t0": 71.78,
+   "lines": [
+    {
+     "kind": "small",
+     "text": "THANK YOU, ASHEVILLE.",
+     "words": [
+      {
+       "w": "THANK",
+       "t": 71.78,
+       "e": 72.08
+      },
+      {
+       "w": "YOU,",
+       "t": 72.08,
+       "e": 72.24
+      },
+      {
+       "w": "ASHEVILLE.",
+       "t": 72.4,
+       "e": 72.64
+      }
+     ],
+     "t": 71.78
+    },
+    {
+     "kind": "small",
+     "text": "I LOVE YOU.",
+     "words": [
+      {
+       "w": "I",
+       "t": 72.86,
+       "e": 72.92
+      },
+      {
+       "w": "LOVE",
+       "t": 72.92,
+       "e": 73.1
+      },
+      {
+       "w": "YOU.",
+       "t": 73.1,
+       "e": 73.36
+      }
+     ],
+     "t": 72.86
+    }
+   ],
+   "t1": 74.06,
+   "text": "THANK YOU, ASHEVILLE. I LOVE YOU."
+  }
+ ]
+}

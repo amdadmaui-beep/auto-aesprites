@@ -1,0 +1,23 @@
+{
+ "captions": [
+  {"text": "MY DAD, *ELLIOT KASHIAN*,/AGING HORN DOG."},
+  {"text": "MY FATHER, LADIES' MAN,/*75* YEARS OLD."},
+  {"text": "LOVES THE LADIES,/LOVES THE LADIES,"},
+  {"text": "LOVES THE SALE./MY FATHER'S A *SALESMAN*."},
+  {"text": "HE SOLD EVERYTHING/IN HIS WHOLE LIFE."},
+  {"text": "HE LOVES THE SALE,/LOVES THE PITCH."},
+  {"text": "AND THIS IS HOW HE LIKES/TO HIT ON WOMEN, THOUGH."},
+  {"text": "75 YEARS OLD."},
+  {"text": "HE LIKES TO GO/TO THE GROCERY STORE,"},
+  {"text": "HE LIKES TO GET/A *FROZEN DINNER*.", "fx": "dinner", "fxWord": "DINNER"},
+  {"text": "HE LIKES TO GO UP TO A WOMAN/IN HER LATE 20S, EARLY 30S,"},
+  {"text": "BECAUSE THAT'S HIS CUTOFF."},
+  {"text": "AND HE LIKES TO SAY,"},
+  {"text": "\"IS THIS ENOUGH FOOD/!FOR A SINGLE MAN?\"", "box": "SINGLE MAN", "who": "DAD"},
+  {"text": "THAT'S IT. THAT IS THE/ENTIRE *PICKUP LINE*, MY FRIENDS."},
+  {"text": "THAT'S THE WHOLE PITCH./THAT'S IT."},
+  {"text": "AND I WAS LIKE, \"YEAH,/THAT'S THE WORST LINE EVER.\""},
+  {"text": "HE GOES, \"YEAH,/!SOMETIMES IT WORKS.\"", "box": "WORKS", "fx": "heart"}
+ ],
+ "tags": [["he likes to hit on women", "sometimes it works", "DAD'S PICKUP LINE"]]
+}
