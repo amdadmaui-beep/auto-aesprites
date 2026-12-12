@@ -356,6 +356,11 @@ class Ad:
 
     # typed line: each word enters with blur + slide + fade (measured 7 frames)
     def line(self, base, t, words, x, y, kind, size, color, keys=(), keycol=RED, center=False, dur=0.24):
+        if center and words:   # a centred line never runs past a 120 px margin: shrink the type to fit
+            f = font(kind, size)
+            est = sum(f.getlength(w) for _, w in words) + size * 0.26 * (len(words) - 1) + 16 * len(words)
+            if est > W - 240:
+                size = max(40, int(size * (W - 240) / est))
         ims = []
         for s, w in words:
             c = keycol if w.lower().strip(".,!?") in keys else color
