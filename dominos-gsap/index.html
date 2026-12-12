@@ -360,7 +360,7 @@ function paint(t) {
     const vx6 = Math.abs(camX6(t) - camX6(Math.max(t - 1 / 30, t < 10.87 ? 9.97 : 10.87))), vz6 = t < 9.97 ? Math.abs(camF('s6', t).s - camF('s6', t - 1 / 30).s) * 400 : 0;
     if (!window._g6) window._g6 = hblur($('cam6'));
     const whipY = t > 10.8 && t < 10.95 ? Math.sin(Math.PI * (t - 10.8) / .15) : 0;
-    $('cam6').style.filter = `url(#${window._g6.parentNode.id})`; setHB(window._g6, Math.min(22, vx6 * .55 + vz6) , Math.min(26, 26 * whipY + vz6 * .5));
+    $('cam6').style.filter = `url(#${window._g6.parentNode.id})`; setHB(window._g6, 0, 0); $('cam6').style.filter = '';
     // hand clicks ORDER NOW
     const h = P(t, 12.15, .25, EZ.o3); show($('hand'), t >= 12.15);
     const press = Math.sin(Math.PI * clamp((t - 12.42) / .16));
