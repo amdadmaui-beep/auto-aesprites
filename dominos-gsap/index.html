@@ -1,0 +1,350 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Domino's spec ad (AVE Studio), rebuilt frame by frame on the reference's timeline. 1280x720, 30 fps, 612 frames.
+     Every frame is a pure function of t: window.seek(t). Eases come from GSAP (gsap.parseEase).
+     Word timings: words.js (our voiceover, placed at the reference's phrase starts by align.py). -->
+<script src="gsap.min.js"></script>
+<script src="words.js"></script>
+<style>
+:root{--red:#e3173e;--blue:#0b6aa2;--sky:#1a8fd8;--ink:#111}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#000;font-family:'Inter Display',Inter,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+.a{position:absolute}
+.scene{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.full{position:absolute;inset:0}
+/* kinetic line (scenes 1 and 7) */
+.kl{position:absolute;left:640px;top:360px;white-space:nowrap;transform-origin:0 50%}
+.kl .w{display:inline-block;position:relative;font-weight:600;font-size:40px;letter-spacing:-.025em;color:#fff;margin-right:.24em;
+  text-shadow:0 0 14px rgba(255,255,255,.38),0 0 2px rgba(255,255,255,.25);transform-origin:0 100%}
+.card{position:absolute;background:#fff;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.18),0 4px 14px rgba(0,0,0,.08);overflow:hidden}
+.btn{background:var(--red);color:#fff;border-radius:999px;font-weight:800;font-size:9px;letter-spacing:.06em;display:flex;align-items:center;justify-content:center}
+.disc{position:absolute;border-radius:50%;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs id="defs"></defs></svg>
+
+<!-- S1 + S7 dark scenes share the teal-light background -->
+<div id="dark" class="scene" style="background:#000">
+  <div id="glow" class="full"></div>
+  <div id="kl1" class="kl"></div>
+  <div id="emoji" class="a" style="left:640px;top:360px;font-size:380px;line-height:1;transform-origin:50% 50%">🤤</div>
+  <div id="crave" class="a" style="left:0;width:1280px;top:318px;text-align:center;font-weight:600;font-size:66px;letter-spacing:-.04em;color:#fff;white-space:pre;
+    text-shadow:0 0 18px rgba(255,255,255,.35)"></div>
+  <div id="kl7" class="kl"></div>
+</div>
+
+<!-- S3 logo page + S4 pizzas & search bar -->
+<div id="white" class="scene" style="background:#fff">
+  <div id="logoGrp" class="a" style="left:640px;top:360px;transform-origin:0 0">
+    <svg id="tile" class="a" width="64" height="64" viewBox="-32 -32 64 64" style="left:-32px;top:-32px;overflow:visible">
+      <g transform="rotate(-45)"><rect x="-14" y="-29" width="28" height="28" rx="5" fill="#e3173e"/><rect x="-14" y="1" width="28" height="28" rx="5" fill="#0b6aa2"/>
+      <circle cx="0" cy="-15" r="4.6" fill="#fff"/><circle cx="-6" cy="15" r="4.6" fill="#fff"/><circle cx="6" cy="15" r="4.6" fill="#fff"/></g></svg>
+    <div id="wm" class="a" style="left:30px;top:-15px;font-weight:700;font-size:22px;letter-spacing:.42em;color:#0b6aa2;white-space:nowrap">DOMINO'S</div>
+    <div id="wm2" class="a" style="left:30px;top:8px;font-weight:700;font-size:15px;letter-spacing:.42em;color:#0b6aa2;white-space:nowrap">PIZZA</div>
+  </div>
+  <div id="cam4" class="a" style="left:0;top:0;width:1280px;height:720px;transform-origin:0 0">
+    <img id="pzL" class="disc" src="plates/disc3.png" style="width:300px;height:300px">
+    <img id="pzR" class="disc" src="plates/disc7.png" style="width:300px;height:300px">
+    <div id="bar" class="a" style="height:52px;border-radius:999px;background:linear-gradient(180deg,#fff,#f1f1f1);box-shadow:0 14px 34px rgba(0,0,0,.16),inset 0 0 0 1.5px #e6e6e6;overflow:hidden">
+      <svg class="a" style="left:18px;top:14px" width="24" height="24" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5" fill="none" stroke="#8a8a8a" stroke-width="2.4"/><path d="M15 15l5 5" stroke="#8a8a8a" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <div id="q" class="a" style="left:54px;top:9px;font-weight:600;font-size:28px;letter-spacing:-.035em;color:#1b1b1b;white-space:pre"></div>
+    </div>
+  </div>
+  <div id="swoosh" class="full"></div>
+</div>
+
+<!-- S5 website card -->
+<div id="site" class="scene" style="background:#fff">
+  <div id="pill" class="a" style="height:34px;border-radius:12px;background:#1a8fd8;box-shadow:0 14px 30px rgba(26,143,216,.35)"></div>
+  <div id="cam5" class="a" style="left:0;top:0;width:1280px;height:720px;transform-origin:0 0">
+    <div id="webcard" class="card" style="left:370px;top:170px;width:540px;height:350px;border-radius:16px">
+      <div class="a" style="left:0;top:0;width:540px;height:52px;background:#1a8fd8;display:flex;align-items:center;gap:26px;padding-left:22px;color:#fff;font-weight:600;font-size:13px">
+        <svg width="26" height="26" viewBox="-32 -32 64 64"><g transform="rotate(-45)"><rect x="-14" y="-29" width="28" height="28" rx="5" fill="#e3173e"/><rect x="-14" y="1" width="28" height="28" rx="5" fill="#fff"/><circle cx="0" cy="-15" r="4.6" fill="#fff"/><circle cx="-6" cy="15" r="4.6" fill="#0b6aa2"/><circle cx="6" cy="15" r="4.6" fill="#0b6aa2"/></g></svg>
+        <span style="line-height:1.05">Order<br>online</span><span>Menus</span><span>Promos</span><span>Stores</span></div>
+      <div class="a" style="left:12px;top:62px;width:330px;height:276px;border-radius:10px;background:linear-gradient(160deg,#1f9ae6,#0b6aa2);overflow:hidden">
+        <div class="a" style="left:16px;top:16px;font-weight:900;font-size:30px;line-height:.95;color:#fff;letter-spacing:-.02em;transform:rotate(-4deg)">THE BIG<br><span style="color:#ffd84a">TABLE DEAL</span></div>
+        <div class="a" style="left:18px;top:98px;background:#e3173e;color:#fff;font-weight:900;font-size:13px;padding:5px 9px;border-radius:6px">2 LARGE + SIDES</div>
+        <img class="disc" src="plates/disc3.png" style="left:120px;top:96px;width:200px;height:200px">
+        <div class="a" style="left:250px;top:14px;background:#e3173e;color:#fff;font-weight:900;font-size:12px;padding:4px 8px;border-radius:5px;transform:rotate(6deg)">NEW</div>
+      </div>
+      <div class="a" style="left:352px;top:62px;width:176px;height:134px;border-radius:10px;overflow:hidden;background:#c4122f">
+        <img src="plates/photo2.jpg" style="position:absolute;left:-40px;top:0;height:134px">
+        <div class="a" style="left:8px;top:8px;background:#fff;color:#c4122f;font-weight:900;font-size:10px;padding:3px 6px;border-radius:4px">BUY 1 GET 1</div></div>
+      <div class="a" style="left:352px;top:204px;width:176px;height:134px;border-radius:10px;overflow:hidden;background:#1a8fd8">
+        <div class="a" style="left:10px;top:10px;color:#fff;font-weight:900;font-size:14px;line-height:1">DOUBLE<br>DELICIOUS<br><span style="color:#ffd84a">PAN PIZZA</span></div>
+        <img class="disc" src="plates/disc1.png" style="left:70px;top:46px;width:110px;height:110px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- S6 menu grid -->
+<div id="menu" class="scene" style="background:#fff">
+  <div class="full" style="background:radial-gradient(60% 70% at 100% 100%,rgba(120,200,245,.55),transparent 70%),radial-gradient(40% 50% at 0% 100%,rgba(120,200,245,.35),transparent 70%)"></div>
+  <div id="cam6" class="a" style="left:0;top:0;width:1280px;height:720px;transform-origin:0 0">
+    <div id="grid" class="a" style="left:240px;top:150px;width:800px;height:430px;border-radius:20px;background:#ececec;box-shadow:0 30px 70px rgba(0,0,0,.14)">
+      <svg class="a" style="left:22px;top:14px" width="18" height="18" viewBox="-32 -32 64 64"><g transform="rotate(-45)"><rect x="-14" y="-29" width="28" height="28" rx="5" fill="#e3173e"/><rect x="-14" y="1" width="28" height="28" rx="5" fill="#0b6aa2"/></g></svg>
+      <div class="a" style="left:44px;top:16px;font-weight:700;font-size:10px;letter-spacing:.35em;color:#0b6aa2">DOMINO'S</div>
+      <div id="items"></div>
+    </div>
+  </div>
+  <svg id="hand" class="a" width="40" height="44" viewBox="0 0 40 44" style="left:0;top:0;visibility:hidden"><path d="M14 4c0-2 3-2 3 0v14l1-6c0-2 3-2 3 0v6l1-4c0-2 3-2 3 0v5l1-3c0-2 3-2 3 0v10c0 7-4 12-10 12h-3c-4 0-6-2-8-5l-6-9c-1-2 1-4 3-2l5 5z" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>
+  <div id="wipe" class="a" style="left:-300px;top:0;width:1900px;height:720px;background:linear-gradient(90deg,#0a2a33,#000 40%);transform-origin:0 100%"></div>
+</div>
+
+<!-- S8 sides panel -->
+<div id="sides" class="scene" style="background:#000">
+  <div class="full" style="background:radial-gradient(70% 90% at 15% 0%,rgba(20,120,170,.55),transparent 65%),radial-gradient(50% 60% at 100% 100%,rgba(20,110,160,.35),transparent 70%)"></div>
+  <div id="panel" class="a" style="left:510px;top:120px;width:260px;height:400px;border-radius:24px;background:#2c2c30;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5)">
+    <div class="a" style="left:0;width:260px;top:16px;text-align:center;font-weight:700;font-size:10px;letter-spacing:.42em;color:#fff">DOMINO'S</div>
+    <div id="rows" class="a" style="left:14px;top:44px;width:232px"></div>
+  </div>
+  <div id="flash" class="full" style="background:#fff;opacity:0"></div>
+</div>
+
+<!-- S9-S12 white end -->
+<div id="end" class="scene" style="background:#fff">
+  <div id="sat" class="a" style="left:0;width:1280px;top:350px;text-align:center;font-weight:500;font-size:34px;letter-spacing:-.035em;color:#111;white-space:pre"></div>
+  <div id="spark" class="a" style="width:22px;height:22px"></div>
+  <div id="say" class="a" style="left:640px;top:360px;height:60px;transform-origin:50% 50%"></div>
+  <img id="ave" src="../brand/logos/ave-wordmark-black.png" class="a" style="left:640px;top:360px;height:40px;transform:translate(-50%,-50%);visibility:hidden">
+  <div id="endflash" class="full" style="background:#4a4a4a;opacity:0"></div>
+</div>
+
+<script>
+const N = 612, FPS = 30; window.DUR = N / FPS;
+const $ = id => document.getElementById(id);
+const pe = s => gsap.parseEase(s);
+const EZ = { o2: pe('power2.out'), o3: pe('power3.out'), o4: pe('power4.out'), io2: pe('power2.inOut'), io3: pe('power3.inOut'), i2: pe('power2.in'), i3: pe('power3.in'),
+  expo: pe('expo.out'), eio: pe('expo.inOut'), back: pe('back.out(1.7)'), back3: pe('back.out(3)'), sine: pe('sine.inOut') };
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const P = (t, a, d, e = EZ.o3) => e(clamp((t - a) / d));          // eased progress of a tween starting at a lasting d
+const show = (el, on) => { el.style.visibility = on ? 'visible' : 'hidden'; };
+const scene = (el, on) => { el.style.visibility = 'visible'; el.style.display = on ? 'block' : 'none'; };
+const WD = window.WORDS.map(([s, e, w]) => ({ s, e, w, k: w.toLowerCase().replace(/[^a-z']/g, '') }));
+const at = (k, n = 0) => { const f = WD.filter(x => x.k === k); return f[n] ? f[n].s : 0; };
+
+/* directional (horizontal) blur filters */
+let fid = 0;
+function hblur(el) { const id = 'hb' + (fid++); $('defs').insertAdjacentHTML('beforeend', `<filter id="${id}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="0 0"/></filter>`);
+  el.style.filter = `url(#${id})`; return $('defs').lastChild.firstChild; }
+const setHB = (g, x, y = 0) => g.setAttribute('stdDeviation', `${Math.max(0, x).toFixed(2)} ${Math.max(0, y).toFixed(2)}`);
+
+/* ---------- kinetic line: newest word arrives raised + tinted + streaking, then drops onto the line ---------- */
+function makeLine(el, words, tint) {
+  return words.map(w => { const sp = document.createElement('span'); sp.className = 'w'; sp.textContent = w.w; el.appendChild(sp);
+    return { ...w, el: sp, hb: hblur(sp), tint }; });
+}
+function paintLine(el, L, t, fit, pull) {
+  let visR = 0, visL = 1e9;
+  L.forEach((w, i) => {
+    const p = P(t, w.s - .03, .34, EZ.expo), d = P(t, w.s + .1, .3, EZ.io3), on = t >= w.s - .03;
+    w.el.style.opacity = on ? clamp(p * 1.8) : 0;
+    w.el.style.transform = `translate(${lerp(70, 0, p)}px,${lerp(-0.42, 0, d) * 40}px) scale(${lerp(1.16, 1, d)})`;
+    w.el.style.color = d < 1 ? `color-mix(in srgb, ${w.tint} ${Math.round((1 - d) * 100)}%, #fff)` : '#fff';
+    setHB(w.hb, lerp(16, 0, p));
+    if (on) { visL = Math.min(visL, w.el.offsetLeft); visR = Math.max(visR, w.el.offsetLeft + w.el.offsetWidth); }
+  });
+  if (visR === 0) return;
+  // camera: keep the visible part centred and pull back as the line grows (eased toward the newest width)
+  const target = clamp(fit / (visR - visL), .55, 1.75) * pull;
+  el._k = el._k === undefined ? target : lerp(el._k, target, .35);
+  el._c = el._c === undefined ? (visL + visR) / 2 : lerp(el._c, (visL + visR) / 2, .35);
+  el.style.transform = `scale(${el._k}) translate(${-el._c}px,-24px)`;
+}
+// deterministic smoothing: replay from scene start each seek
+function paintLineAt(el, L, t, t0, fit, pullFn) { el._k = undefined; el._c = undefined; for (let u = t0; u < t; u += 1 / 60) paintLine(el, L, u, fit, pullFn(u)); paintLine(el, L, t, fit, pullFn(t)); }
+
+const LEAD = .25, lead = w => ({ ...w, s: w.s - LEAD });
+const L1 = makeLine($('kl1'), WD.filter(w => w.s < 2.0).map(lead), '#69c8ff');
+const L7 = makeLine($('kl7'), WD.filter(w => w.s >= 12.85 && w.s < 14.6).map(lead), '#ff2b4f');
+const klHB1 = hblur($('kl1')), klHB7 = hblur($('kl7'));
+
+/* ---------- menu grid items ---------- */
+const NAMES = ['BBQ Chicken', 'Pepperoni Passion', 'Veggie Deluxe', 'Hawaiian', 'Margherita', 'Peri Peri Chicken', 'Chicken Supreme', 'Meat Feast', 'BBQ Steak', 'Cheese Lovers',
+  'Mexican Wave', 'Chicken Tikka', 'Four Seasons', 'Beef Suya', 'Pepperoni Classic'];
+const IMG = ['disc1', 'disc7', 'disc2', 'disc3'];
+const ITEMS = NAMES.map((n, i) => { const c = i % 5, r = Math.floor(i / 5); const d = document.createElement('div'); d.className = 'a';
+  d.style.cssText = `left:${40 + c * 148}px;top:${46 + r * 128}px;width:128px;height:118px;text-align:center`;
+  d.innerHTML = `<img src="plates/${IMG[(i * 3) % 4]}.png" style="width:74px;height:74px;border-radius:50%;box-shadow:0 8px 16px rgba(0,0,0,.22);transform:rotate(${i * 47}deg)">
+    <div style="font-weight:600;font-size:10px;color:#222;margin-top:4px;letter-spacing:-.01em">${n}</div><div class="btn" style="margin:6px auto 0;width:84px;height:18px">ORDER NOW</div>`;
+  $('items').appendChild(d); return { el: d, c, r, i }; });
+
+/* ---------- sides rows ---------- */
+const SIDES = [['side_wings', 'BBQ Chicken Wings'], ['side_ham', 'Peri Peri Chicken'], ['side_slice', 'Garlic Bread Sticks'], ['side_slice', 'Chocolate Pockets'],
+  ['side_icecream', 'Ice Cream Chocolate'], ['side_neapolitan', 'Ice Cream Vanilla'], ['side_wings', 'Spicy Wings']];
+SIDES.forEach(([img, n], i) => $('rows').insertAdjacentHTML('beforeend', `<div class="a" style="left:0;top:${i * 46}px;width:232px;height:38px;border-radius:11px;background:#46464b;display:flex;align-items:center;gap:10px;padding-left:6px">
+  <img src="plates/${img}.jpg" style="width:30px;height:30px;border-radius:7px;object-fit:cover"><span style="font-weight:600;font-size:11px;color:#fff">${n}</span></div>`));
+const rowsHB = hblur($('rows'));
+
+/* ---------- end words ---------- */
+const SAY = [['You', at('you')], ["can't", at("can't")], ['say', at('say')]], WITH = [['without', at('without')], ['saying....', at('saying')]];
+$('say').innerHTML = SAY.map(w => `<span class="sw" style="font-weight:600;font-size:21px;letter-spacing:-.025em;margin-right:6px">${w[0]}</span>`).join('') +
+  `<svg id="tile2" width="74" height="74" viewBox="-32 -32 64 64" style="vertical-align:middle;margin:0 8px;overflow:visible"><g transform="rotate(-45)"><rect x="-14" y="-29" width="28" height="28" rx="5" fill="#e3173e"/><rect x="-14" y="1" width="28" height="28" rx="5" fill="#0b6aa2"/><circle cx="0" cy="-15" r="4.6" fill="#fff"/><circle cx="-6" cy="15" r="4.6" fill="#fff"/><circle cx="6" cy="15" r="4.6" fill="#fff"/></g></svg>` +
+  WITH.map(w => `<span class="sw" style="font-weight:600;font-size:21px;letter-spacing:-.025em;margin-right:6px">${w[0]}</span>`).join('');
+$('say').style.display = 'flex'; $('say').style.alignItems = 'center';
+const sayHB = hblur($('say')), satHB = hblur($('sat'));
+const SATW = WD.filter(w => w.s >= 16.45 && w.s < 17.5);
+
+/* ======================= paint ======================= */
+const CUT = { emoji: 1.93, white: 2.4, pizzas: 3.72, zoom: 4.33, site: 6.1, menu: 8.6, dark7: 12.9, sides: 15.0, end: 16.45 };
+function paint(t) {
+  const dk = t < CUT.white || (t >= CUT.dark7 && t < CUT.sides);
+  scene($('dark'), dk); scene($('white'), t >= CUT.white && t < CUT.site); scene($('site'), t >= CUT.site && t < CUT.menu);
+  scene($('menu'), t >= CUT.menu && t < CUT.dark7 + .02); scene($('sides'), t >= CUT.sides && t < CUT.end); scene($('end'), t >= CUT.end);
+
+  /* S1 question line + S2 emoji / "Crave no more with.." */
+  if (t < CUT.white) {
+    const lit = P(t, .2, 1.1, EZ.io2);
+    $('glow').style.background = `radial-gradient(${lerp(30, 75, lit)}% ${lerp(40, 95, lit)}% at ${lerp(80, 22, P(t, 0, 2.3, EZ.sine))}% ${lerp(110, 0, lit)}%,rgba(14,120,170,${.85 * lit}),transparent 70%)`;
+    const out = P(t, 1.42, .45, EZ.i2);
+    show($('kl1'), t < CUT.emoji + .05);
+    paintLineAt($('kl1'), L1, t, 0, 640, u => 1 - .4 * P(u, .95, .6, EZ.io2));
+    $('kl1').style.transform += ` scale(${1 - .45 * out}, ${1 - .55 * out})`; $('kl1').style.opacity = 1 - P(t, 1.75, .18);
+    setHB(klHB1, 40 * out);
+    $('kl1').style.marginLeft = (-420 * out) + 'px';
+    // emoji drifts in from the right, blurred, and grows behind the text
+    const e = P(t, 1.45, .7, EZ.o3), eo = P(t, 2.28, .12, EZ.i2);
+    show($('emoji'), t >= 1.45);
+    $('emoji').style.transform = `translate(-50%,-50%) translate(${lerp(460, 30, e)}px,${lerp(0, 30, e)}px) scale(${lerp(.4, 1.45, e)}) rotate(${lerp(-12, 0, e)}deg)`;
+    $('emoji').style.opacity = lerp(.35, .85, e); $('emoji').style.filter = `blur(${lerp(10, 3, e)}px) brightness(.62) saturate(.55)`;
+    // typed "Crave no more with.." synced to the voice, with caret
+    const txt = 'Crave no more with..', t0 = at('crave') - .2, t1 = at('domino\'s') - .3;
+    const nC = t < t0 ? 0 : Math.round(lerp(5, txt.length, clamp((t - t0) / Math.max(.2, t1 - t0 - .05))));
+    $('crave').textContent = t >= t0 - .06 ? txt.slice(0, Math.max(nC, 0)) + ((Math.floor(t * 4) % 2 || nC < txt.length) ? '|' : ' ') : '';
+    const cb = 1 - P(t, t0 - .06, .2, EZ.o3); $('crave').style.filter = `blur(${8 * cb}px)`;
+    // whip: the dark frame tilts and flies off left, revealing white
+    const wp = P(t, 2.27, .14, EZ.i3);
+    $('dark').style.transform = `translateX(${-1500 * wp}px) rotate(${-28 * wp}deg) scale(${1 - .3 * wp})`; $('dark').style.transformOrigin = '0 100%';
+  } else $('dark').style.transform = '';
+
+  /* S3 logo page */
+  if (t >= CUT.white && t < CUT.site) {
+    const lp = P(t, CUT.white + .02, .35, EZ.back), slide = P(t, 2.55, .45, EZ.io3), zoom = 1 + .12 * P(t, 2.5, 1.2, EZ.sine);
+    const lo = P(t, 3.5, .22, EZ.i3);
+    show($('logoGrp'), t < CUT.pizzas + .05);
+    $('logoGrp').style.transform = `translate(${lerp(0, -230, slide) + 1400 * lo}px,0) scale(${2.3 * zoom})`;
+    $('tile').style.transform = `scale(${lp}) rotate(${lerp(-90, 0, lp)}deg)`;
+    const wmP = P(t, 2.62, .4, EZ.expo);
+    $('wm').style.clipPath = `inset(-20% ${100 - 100 * wmP}% -20% 0)`; $('wm').style.opacity = clamp(wmP * 2);
+    $('wm2').style.clipPath = `inset(-20% ${100 - 100 * P(t, 3.02, .35, EZ.expo)}% -20% 0)`;
+    $('logoGrp').style.filter = `blur(${12 * lo}px)`;
+    /* S4 pizzas + search bar */
+    const on4 = t >= CUT.pizzas; show($('cam4'), on4);
+    if (on4) {
+      if (t < CUT.zoom) {     // two pizzas spin in, bar between them
+        const a = P(t, CUT.pizzas, .45, EZ.o4);
+        $('cam4').style.transform = ''; $('cam4').style.filter = '';
+        place($('pzL'), lerp(330, 420, a), 300, lerp(.6, 1.3, a), lerp(-160, 0, a)); place($('pzR'), lerp(1000, 905, a), 360, lerp(.6, 1.22, a), lerp(160, 0, a));
+        $('pzL').style.filter = $('pzR').style.filter = `blur(${lerp(9, 0, a)}px)`;
+        const b = P(t, 3.95, .3, EZ.o3); Object.assign($('bar').style, { left: '470px', top: '318px', width: lerp(120, 380, b) + 'px', opacity: b });
+        $('q').textContent = '';
+      } else {                // big push-in: left pizza huge, bar types and the camera tracks the caret
+        const qtxt = "World's largest & best pizza in Kenya", q0 = at("world's"), q1 = at('kenya') + .25;
+        const n = Math.round(qtxt.length * clamp((t - q0 + .45) / (q1 - q0 + .45)));
+        $('q').textContent = qtxt.slice(0, Math.max(1, n));
+        place($('pzL'), 330, 300, 2.3, -8 * (t - 4.3)); place($('pzR'), 1500, 390, 2.2, 10 * (t - 4.3));
+        $('pzL').style.filter = $('pzR').style.filter = 'blur(1.5px)';
+        Object.assign($('bar').style, { left: '360px', top: '356px', width: '1400px', opacity: 1 });
+        const caret = 360 + 54 + Math.min($('q').offsetWidth, 1300);
+        const k = 2.15, camX = clamp(caret - 980, 0, 1100);
+        const whip = P(t, 5.62, .22, EZ.i3);
+        $('cam4').style.transform = `translate(${-camX * k + 130 - 360 * k + 360 * k - 330 * k + 330 * k - 360 * k - 900 * whip + 360 * k - 230 * k}px,${400 - 382 * k}px) scale(${k})`;
+        const speed = Math.abs(caret - (window._pc || caret)); window._pc = caret;
+        $('cam4').style.filter = `blur(${Math.min(6, (t < 4.45 ? 6 * (1 - P(t, 4.33, .12)) : 0) + 14 * whip)}px)`;
+      }
+    }
+    // swoosh arc to the website (5.8-6.1)
+    const sw = P(t, 5.78, .32, EZ.io2);
+    $('swoosh').style.background = sw > 0 && sw < 1 ? `radial-gradient(circle at ${lerp(20, 60, sw)}% 50%,transparent ${lerp(10, 70, sw)}%,rgba(210,240,120,.55) ${lerp(11, 71, sw)}%,rgba(255,255,255,.95) ${lerp(14, 74, sw)}%,#fff 100%)` : 'none';
+  }
+
+  /* S5 website card */
+  if (t >= CUT.site && t < CUT.menu) {
+    const pw = P(t, CUT.site, .3, EZ.o3), pc = P(t, 6.36, .22, EZ.io3);
+    show($('pill'), t < 6.55);
+    Object.assign($('pill').style, { width: lerp(80, 560, pw) + 'px', height: '56px', borderRadius: '16px', left: 640 - lerp(80, 560, pw) / 2 + 'px', top: 332 + 'px', opacity: 1 - pc });
+    const c = P(t, 6.38, .4, EZ.o4); show($('webcard'), t >= 6.38);
+    $('webcard').style.transform = `translateY(${lerp(30, 0, c)}px) scale(${lerp(.75, 1, c)})`; $('webcard').style.opacity = c; $('webcard').style.filter = `blur(${lerp(8, 0, c)}px)`;
+    // camera: settle, zoom into the nav, pan down the hero, pull back
+    const z1 = P(t, 7.2, .3, EZ.io3), pan = P(t, 7.45, .6, EZ.io2), back = P(t, 8.05, .3, EZ.io3), out = P(t, 8.45, .15, EZ.i3);
+    let k = 1.45 + 1.6 * z1 - 1.75 * back - .25 * out, fx = lerp(640, lerp(700, 600, pan), z1 * (1 - back)), fy = lerp(345, lerp(200, 330, pan), z1 * (1 - back));
+    $('cam5').style.transform = `translate(${640 - fx * k}px,${360 - fy * k + 600 * out}px) scale(${k})`;
+    $('cam5').style.filter = `blur(${(z1 > 0 && z1 < 1 ? 5 : 0) + (pan > 0.05 && pan < .95 ? 4 : 0) + 12 * out}px)`;
+  }
+
+  /* S6 menu grid */
+  if (t >= CUT.menu && t < CUT.dark7 + .02) {
+    ITEMS.forEach(it => { const a = P(t, 8.65 + it.r * .14 + it.c * .05, .35, EZ.o3);
+      it.el.style.opacity = a; it.el.style.transform = `translateY(${lerp(18, 0, a)}px) scale(${lerp(.9, 1, a)})`; it.el.style.filter = `blur(${lerp(6, 0, a)}px)`; });
+    const g = P(t, 8.6, .4, EZ.o3); $('grid').style.opacity = g;
+    // camera keys: full card -> zoom row 1 -> pan along named pizzas -> whip down -> slow pan -> click
+    const cam = gsap.utils.interpolate([
+      { k: 1.25, x: 610, y: 330 }, { k: 1.4, x: 600, y: 330 }, { k: 2.3, x: 400, y: 270 }, { k: 2.4, x: 760, y: 270 }, { k: 2.4, x: 780, y: 470 }, { k: 2.6, x: 640, y: 470 }, { k: 2.65, x: 840, y: 485 }]);
+    const key = [8.6, 9.6, 10.05, 10.75, 10.95, 11.4, 12.55];
+    let i = key.findIndex((k, j) => t < (key[j + 1] || 99)); i = Math.max(0, Math.min(key.length - 2, i));
+    const segP = EZ.io3(clamp((t - key[i]) / (key[i + 1] - key[i])));
+    const C = cam((i + segP) / (key.length - 1));
+    $('cam6').style.transform = `translate(${640 - C.x * C.k}px,${360 - C.y * C.k}px) scale(${C.k})`;
+    const whipY = t > 10.72 && t < 10.98 ? Math.sin(Math.PI * (t - 10.72) / .26) : 0;
+    $('cam6').style.filter = `blur(${10 * whipY}px)`;
+    // hand clicks ORDER NOW
+    const h = P(t, 12.15, .25, EZ.o3); show($('hand'), t >= 12.15);
+    const press = Math.sin(Math.PI * clamp((t - 12.42) / .16));
+    $('hand').style.transform = `translate(${lerp(980, 900, h)}px,${lerp(660, 590, h)}px) scale(${1.4 * (1 - .15 * press)})`;
+    // dark diagonal wipe to the next scene
+    const w = P(t, 12.6, .3, EZ.io3);
+    $('wipe').style.transform = `translate(${lerp(-2900, 0, w)}px,0) skewX(-30deg)`; show($('wipe'), w > 0);
+  }
+
+  /* S7 "Tasty toppings that hit just right." */
+  show($('kl7'), t >= CUT.dark7 && t < CUT.sides); show($('emoji'), $('emoji').style.visibility === 'visible' && t < CUT.white);
+  if (t >= CUT.dark7 && t < CUT.sides) {
+    show($('emoji'), false); $('crave').textContent = ''; show($('kl1'), false);
+    const lit = P(t, 13.4, 1.2, EZ.io2);
+    $('glow').style.background = `radial-gradient(${lerp(30, 70, lit)}% ${lerp(40, 90, lit)}% at ${lerp(5, 30, lit)}% ${lerp(-10, 0, lit)}%,rgba(14,120,170,${.85 * lit}),transparent 70%),radial-gradient(45% 55% at 100% 100%,rgba(14,110,160,${.5 * lit}),transparent 70%)`;
+    paintLineAt($('kl7'), L7, t, CUT.dark7, 660, u => 1 - .25 * P(u, 14.1, .7, EZ.io2));
+    const out = P(t, 14.78, .22, EZ.i2); $('kl7').style.opacity = 1 - out; setHB(klHB7, 30 * out);
+  }
+
+  /* S8 sides panel */
+  if (t >= CUT.sides && t < CUT.end) {
+    const up = P(t, CUT.sides, .32, EZ.o4), sc = P(t, 15.3, .75, EZ.io3), fl = P(t, 16.05, .4, EZ.io2);
+    $('panel').style.transform = `translateY(${lerp(260, 60, up) - 170 * P(t, 15.2, .3, EZ.io3)}px) scale(${lerp(.85, 1, up) * (1 + 1.1 * P(t, 15.2, .3, EZ.io3)) * (1 + .08 * sc)})`; $('panel').style.transformOrigin = '50% 0'; $('panel').style.filter = `blur(${lerp(8, 0, up) + 6 * fl}px)`;
+    $('rows').style.transform = `translateY(${-150 * sc}px)`; setHB(rowsHB, 0, 10 * Math.sin(Math.PI * sc));
+    $('flash').style.opacity = fl; $('flash').style.background = fl < .6 ? '#5a5a5e' : '#fff';
+  }
+
+  /* S9 "Satisfaction is assured." written with a sparkle at the pen */
+  if (t >= CUT.end) {
+    const txt = 'Satisfaction is assured.', s0 = SATW.length ? SATW[0].s - .05 : 16.5, s1 = 17.35;
+    const n = Math.round(txt.length * clamp((t - s0) / (s1 - s0)));
+    const satOn = t < 17.55; show($('sat'), satOn); show($('spark'), satOn && n > 0 && n < txt.length + 2 && t < s1 + .15);
+    $('sat').textContent = txt.slice(0, n); $('sat').style.opacity = 1 - P(t, 17.45, .1);
+    if (satOn && n > 0) { const w = $('sat').scrollWidth, rr = $('sat').getBoundingClientRect(); const x = 640 + ($('sat').firstChild ? 0 : 0);
+      const range = document.createRange(); range.selectNodeContents($('sat')); const b = range.getBoundingClientRect();
+      $('spark').style.left = (b.right - 4) + 'px'; $('spark').style.top = (b.top - 10) + 'px';
+      const ph = t * 40; $('spark').innerHTML = `<svg width="22" height="22" viewBox="-11 -11 22 22">${[0, 1, 2, 3].map(j => { const a = ph + j * 1.7; return `<line x1="${Math.cos(a) * 3}" y1="${Math.sin(a) * 3}" x2="${Math.cos(a) * 9}" y2="${Math.sin(a) * 9}" stroke="#9a9a9a" stroke-width="1.4" stroke-linecap="round"/>`; }).join('')}</svg>`; }
+    /* S10 "You can't say [tile] without saying...." */
+    const sayOn = t >= 17.55; show($('say'), sayOn && t < 19.75);
+    if (sayOn) {
+      const spans = [...$('say').querySelectorAll('.sw')], times = [...SAY, ...WITH].map(w => w[1]);
+      spans.forEach((sp, j) => { const p = P(t, times[j] - .04, .3, EZ.o3); sp.style.opacity = p; sp.style.color = j === 4 ? '#b5b5b5' : `rgb(${lerp(185, 17, P(t, times[j] + .12, .3, EZ.o2))},${lerp(185, 17, P(t, times[j] + .12, .3, EZ.o2))},${lerp(185, 17, P(t, times[j] + .12, .3, EZ.o2))})`;
+        sp.style.transform = `translateX(${lerp(10, 0, p)}px)`; });
+      const tp = P(t, at("domino's", 1) - .06, .5, EZ.back3);
+      $('tile2').style.transform = `scale(${tp}) rotate(${lerp(-200, 0, P(t, at("domino's", 1) - .06, .5, EZ.o4))}deg)`;
+      const sq = P(t, 19.0, .4, EZ.i3), ln = P(t, 19.2, .45, EZ.o2);
+      $('say').style.transform = `translate(-50%,-50%) scale(${1.85 * (1 + 1.4 * ln)}, ${1.85 * (1 - .97 * sq)})`; $('say').style.opacity = 1 - P(t, 19.55, .2);
+      setHB(sayHB, 40 * sq);
+    }
+    /* S12 AVE wordmark + grey flash */
+    const av = P(t, 19.72, .2, EZ.back); show($('ave'), t >= 19.72);
+    $('ave').style.transform = `translate(-50%,-50%) scale(${lerp(.6, 1, av)})`; $('ave').style.opacity = av;
+    $('endflash').style.opacity = P(t, 20.05, .12, EZ.i2);
+  }
+}
+function place(el, cx, cy, s, rot) { const w = el.offsetWidth || 300; el.style.left = (cx - w / 2) + 'px'; el.style.top = (cy - w / 2) + 'px'; el.style.transform = `scale(${s}) rotate(${rot}deg)`; }
+
+window.seek = async t => { paint(t); await new Promise(r => requestAnimationFrame(() => r())); };
+window.ready = (async () => { await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); paint(0); })();
+</script>
+</body></html>
