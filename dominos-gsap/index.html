@@ -24,11 +24,11 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#000;fon
 <svg width="0" height="0" style="position:absolute"><defs id="defs"></defs></svg>
 
 <!-- S1 + S7 dark scenes share the teal-light background -->
-<div id="dark" class="scene" style="background:#000">
+<div id="dark" class="scene" style="background:#000;z-index:5;transform-origin:640px 330px">
   <div id="glow" class="full"></div>
   <div id="kl1" class="kl"></div>
   <div id="emoji" class="a" style="left:640px;top:360px;font-size:380px;line-height:1;transform-origin:50% 50%">🤤</div>
-  <div id="crave" class="a" style="left:0;width:1280px;top:318px;text-align:center;font-weight:600;font-size:66px;letter-spacing:-.04em;color:#fff;white-space:pre;
+  <div id="crave" class="a" style="left:0;width:1280px;top:296px;text-align:center;font-weight:600;font-size:104px;letter-spacing:-.045em;color:#fff;white-space:pre;
     text-shadow:0 0 4px rgba(255,255,255,.8),0 0 14px rgba(255,255,255,.55),0 0 34px rgba(210,235,255,.4),0 0 70px rgba(150,205,255,.25)"></div>
   <div id="kl7" class="kl"></div>
 </div>
@@ -51,10 +51,14 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#000;fon
     </div>
   </div>
   <div id="swoosh" class="full"></div>
+  <div id="glitch" class="full" style="pointer-events:none"></div>
 </div>
 
 <!-- S5 website card -->
 <div id="site" class="scene" style="background:#fff">
+  <img id="pzEdge" class="a" src="plates/pz_mush.png" style="width:900px;height:900px;left:0;top:-90px">
+  <svg id="arcs" class="a" width="1280" height="720" style="left:0;top:0;overflow:visible"><g id="arcg" fill="none" stroke-width="7" stroke-linecap="round">
+    <circle r="470" stroke="#f3ef9c"/><circle r="492" stroke="#bdeeaa" stroke-width="4"/><circle r="512" stroke="#f4b7c4" stroke-width="3"/><circle r="540" stroke="#9fc9f0" stroke-width="2"/></g></svg>
   <div id="pill" class="a" style="height:34px;border-radius:12px;background:#1a8fd8;box-shadow:0 14px 30px rgba(26,143,216,.35)"></div>
   <div id="cam5" class="a" style="left:0;top:0;width:1280px;height:720px;transform-origin:0 0">
     <div id="webcard" class="card" style="left:370px;top:170px;width:540px;height:350px;border-radius:16px">
@@ -106,6 +110,8 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#000;fon
   <div id="sat" class="a" style="left:0;width:1280px;top:350px;text-align:center;font-weight:500;font-size:34px;letter-spacing:-.035em;color:#111;white-space:pre"></div>
   <div id="spark" class="a" style="width:22px;height:22px"></div>
   <div id="say" class="a" style="left:640px;top:360px;height:60px;transform-origin:50% 50%"></div>
+  <div id="rule" class="a" style="height:3px;background:#6e6e6e;visibility:hidden"></div>
+  <img id="avew" src="../brand/logos/ave-wordmark-paper.png" class="a" style="left:640px;top:360px;height:40px;transform:translate(-50%,-50%);visibility:hidden">
   <img id="ave" src="../brand/logos/ave-wordmark-black.png" class="a" style="left:640px;top:360px;height:40px;transform:translate(-50%,-50%);visibility:hidden">
   <div id="endflash" class="full" style="background:#4a4a4a;opacity:0"></div>
 </div>
@@ -134,6 +140,7 @@ const setHB = (g, x, y = 0) => g.setAttribute('stdDeviation', `${Math.max(0, x).
 const camF = (k, t) => { const c = CAM[k], u = t * 30 - c.f0, n = c.s.length - 1, i = clamp(Math.floor(u), 0, n), j = Math.min(i + 1, n), f = clamp(u - i, 0, 1);
   const g = a => a[i] + (a[j] - a[i]) * f; return { s: g(c.s), x: g(c.x), y: g(c.y), r: g(c.r) }; };
 // screen-space move from the reference's anchor frame to time t: x' = q*x + (tx,ty)
+const zoomT = (k, t, ta, cx = 640, cy = 360) => { const q = camF(k, t).s / camF(k, ta).s; return `translate(${cx}px,${cy}px) scale(${q.toFixed(5)}) translate(${-cx}px,${-cy}px)`; };
 const anchorT = (k, t, ta, useY = true) => { const A = camF(k, t), B = camF(k, ta), q = A.s / B.s;
   return `translate(${(A.x - q * B.x).toFixed(2)}px,${useY ? (A.y - q * B.y).toFixed(2) : 0}px) scale(${q.toFixed(5)})`; };
 
@@ -195,14 +202,19 @@ const sayHB = hblur($('say')), satHB = hblur($('sat'));
 const SATW = WD.filter(w => w.s >= 16.45 && w.s < 17.5);
 
 /* ======================= paint ======================= */
-const CUT = { emoji: 1.93, white: 2.4, pizzas: 3.72, zoom: 4.33, site: 6.1, menu: 8.6, dark7: 12.9, sides: 15.0, end: 16.45 };
+const CUT = { emoji: 1.93, white: 2.3, darkEnd: 2.5, pizzas: 3.75, zoom: 4.33, site: 5.98, siteEnd: 8.7, menu: 8.57, dark7: 12.9, sides: 15.0, end: 16.5 };
+const gLogo = () => window._gl || (window._gl = hblur($('logoGrp')));
+const gPill = () => window._gp || (window._gp = hblur($('pill')));
+const gEdge = () => window._ge || (window._ge = hblur($('pzEdge')));
+const gPanel = () => window._gpn || (window._gpn = hblur($('panel')));
+const gSay = () => sayHB;
 function paint(t) {
-  const dk = t < CUT.white || (t >= CUT.dark7 && t < CUT.sides);
-  scene($('dark'), dk); scene($('white'), t >= CUT.white && t < CUT.site); scene($('site'), t >= CUT.site && t < CUT.menu);
+  const dk = t < CUT.darkEnd || (t >= CUT.dark7 && t < CUT.sides);
+  scene($('dark'), dk); scene($('white'), t >= CUT.white && t < CUT.site + .2); scene($('site'), t >= CUT.site && t < CUT.siteEnd);
   scene($('menu'), t >= CUT.menu && t < CUT.dark7 + .02); scene($('sides'), t >= CUT.sides && t < CUT.end); scene($('end'), t >= CUT.end);
 
   /* S1 question line + S2 emoji / "Crave no more with.." */
-  if (t < CUT.white) {
+  if (t < CUT.darkEnd) {
     const lit = P(t, .2, 1.1, EZ.io2);
     $('glow').style.background = `radial-gradient(${lerp(30, 75, lit)}% ${lerp(40, 95, lit)}% at ${lerp(80, 22, P(t, 0, 2.3, EZ.sine))}% ${lerp(110, 0, lit)}%,rgba(14,120,170,${.85 * lit}),transparent 70%)`;
     const out = P(t, 1.42, .45, EZ.i2);
@@ -210,44 +222,54 @@ function paint(t) {
     const K1 = u => 2.35 * camF('s1', Math.max(u, .24)).s / camF('s1', .24).s;
     paintLineAt($('kl1'), L1, t, 0, K1);
     const ex = t > 1.3 ? camF('s1', t).x - camF('s1', 1.3).x : 0;                    // measured: accelerates off to the left
-    $('kl1').style.marginLeft = (ex * 1.4) + 'px'; $('kl1').style.opacity = 1 - P(t, 1.78, .15, EZ.i2);
-    setHB(klHB1, Math.min(60, Math.abs(ex) * .09)); $('kl1').style.transform += ` scale(1,${1 - .5 * clamp(-ex / 700)})`;
+    const v1 = t > 1.3 ? (camF('s1', t).x - camF('s1', t - 1 / 30).x) : 0;          // px per frame (measured)
+    $('kl1').style.marginLeft = (ex * 1.25) + 'px'; $('kl1').style.opacity = 1;
+    setHB(klHB1, Math.min(70, Math.abs(v1) * 1.1), 0);
     // emoji drifts in from the right, blurred, and grows behind the text
-    const e = P(t, 1.45, .7, EZ.o3), eo = P(t, 2.28, .12, EZ.i2);
-    show($('emoji'), t >= 1.45);
+    show($('emoji'), t >= 1.62); show($('kl1'), t < CUT.emoji);
     const d2 = t >= CUT.emoji ? camF('s2', t).x : 0;                                    // measured drift, exponential settle
-    $('emoji').style.transform = `translate(-50%,-50%) translate(${lerp(460, 220, e) + d2 * .6}px,${lerp(0, 30, e)}px) scale(${lerp(.4, 1.45, e)}) rotate(${lerp(-12, 0, e)}deg)`;
-    $('crave').style.transform = `translateX(${200 + d2 * .55}px)`;
-    $('emoji').style.opacity = lerp(.35, .85, e); $('emoji').style.filter = `blur(${lerp(10, 3, e)}px) brightness(.62) saturate(.55)`;
+    if (t < CUT.emoji) {   // small, far right, sliding in
+      const e = P(t, 1.62, .32, EZ.o2);
+      $('emoji').style.transform = `translate(-50%,-50%) translate(${lerp(640, 470, e)}px,-60px) scale(.3)`; $('emoji').style.filter = `blur(1.5px) brightness(.7) saturate(.6)`; $('emoji').style.opacity = .9;
+    } else {               // cut: 2.5x close-up, decelerating left with the text
+      $('emoji').style.transform = `translate(-50%,-50%) translate(${360 + d2 * 1.05}px,-40px) scale(1.5)`; $('emoji').style.filter = `blur(2.5px) brightness(.62) saturate(.55)`; $('emoji').style.opacity = .9;
+    }
+    $('crave').style.transform = `translateX(${260 + d2 * .92}px)` + (window._crs || '');
     // typed "Crave no more with.." synced to the voice, with caret
-    const txt = 'Crave no more with..', t0 = at('crave') - .2, t1 = at('domino\'s') - .3;
+    const txt = 'Crave no more with..', t0 = CUT.emoji - .02, t1 = 2.3;
     const nC = t < t0 ? 0 : Math.round(lerp(5, txt.length, clamp((t - t0) / Math.max(.2, t1 - t0 - .05))));
     $('crave').textContent = t >= t0 - .06 ? txt.slice(0, Math.max(nC, 0)) + ((Math.floor(t * 4) % 2 || nC < txt.length) ? '|' : ' ') : '';
-    const cb = 1 - P(t, t0 - .06, .2, EZ.o3); $('crave').style.filter = `blur(${8 * cb}px)`;
+    if (!window._gc) window._gc = hblur($('crave')); const cb = 1 - P(t, CUT.emoji, .2, EZ.expo); setHB(window._gc, 34 * cb, 0);
+    show($('crave'), t >= CUT.emoji);
     // whip: the dark frame tilts and flies off left, revealing white
-    const wp = P(t, 2.27, .14, EZ.i3);
-    $('dark').style.transform = `translateX(${-1500 * wp}px) rotate(${-28 * wp}deg) scale(${1 - .3 * wp})`; $('dark').style.transformOrigin = '0 100%';
-  } else $('dark').style.transform = '';
+    const SK = [[2.27, 1], [2.3, 1.5], [2.37, 1.08], [2.4, .8], [2.43, .54], [2.47, .3], [2.5, .07]];
+    const kk = t <= 2.27 ? 1 : (() => { for (let i = 1; i < SK.length; i++) if (t <= SK[i][0]) { const [a, va] = SK[i - 1], [b, vb] = SK[i]; return lerp(va, vb, (t - a) / (b - a)); } return .07; })();
+    const rot = -42 * EZ.io2(clamp((t - 2.27) / .14)), m = t > 2.27;
+    if (m) { const a = rot * Math.PI / 180, hw = 640 * kk, hh = 360 * kk, cx = 640, cy = 330;
+      const pts = [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]].map(([x, y]) => `${(cx + x * Math.cos(a) - y * Math.sin(a)).toFixed(1)}px ${(cy + x * Math.sin(a) + y * Math.cos(a)).toFixed(1)}px`);
+      $('dark').style.clipPath = `polygon(${pts.join(',')})`; $('dark').style.filter = `blur(${t > 2.32 ? lerp(2, 4, clamp((t - 2.32) / .12)) : 0}px)`; }
+    else { $('dark').style.clipPath = ''; $('dark').style.filter = ''; }
+    $('dark').style.transform = ''; window._crs = '';
+  } else { $('dark').style.transform = ''; $('dark').style.clipPath = ''; $('dark').style.filter = ''; window._crs = ''; }
 
   /* S3 logo page */
   if (t >= CUT.white && t < CUT.site) {
-    const lp = P(t, CUT.white + .02, .35, EZ.back), slide = P(t, 2.55, .45, EZ.io3), zoom = 1 + .12 * P(t, 2.5, 1.2, EZ.sine);
-    const lo = P(t, 3.5, .22, EZ.i3);
-    show($('logoGrp'), t < CUT.pizzas + .05);
-    $('logoGrp').style.transform = `${anchorT('s3', Math.min(t, 3.62), 3.0)} translate(${410 + 1400 * lo}px,360px) scale(2.3)`; $('logoGrp').style.left = '0px'; $('logoGrp').style.top = '0px';
-    $('tile').style.transform = `scale(${lp}) rotate(${lerp(-90, 0, lp)}deg)`;
+    const lp = t >= 2.49 ? 1 : 0, lo = P(t, 3.57, .24, EZ.i2);
+    show($('logoGrp'), t < 3.86);
+    $('logoGrp').style.transform = `${anchorT('s3', Math.min(t, 3.57), 3.0)} translate(410px,360px) scale(${2.3 * (1 + 1.3 * lo)})`; $('logoGrp').style.left = '0px'; $('logoGrp').style.top = '0px';
+    $('tile').style.transform = `scale(${lp})`;
     const wmP = P(t, 2.62, .4, EZ.expo);
     $('wm').style.clipPath = `inset(-20% ${100 - 100 * wmP}% -20% 0)`; $('wm').style.opacity = clamp(wmP * 2);
     $('wm2').style.clipPath = `inset(-20% ${100 - 100 * P(t, 3.02, .35, EZ.expo)}% -20% 0)`;
-    $('logoGrp').style.filter = `blur(${12 * lo}px)`;
+    setHB(gLogo(), 46 * lo, 3 * lo); $('logoGrp').style.opacity = 1 - P(t, 3.74, .1, EZ.i2);
     /* S4 pizzas + search bar */
     const on4 = t >= CUT.pizzas; show($('cam4'), on4);
     if (on4) {
       if (t < CUT.zoom) {     // two pizzas spin in, bar between them
-        const a = P(t, CUT.pizzas, .45, EZ.o4);
+        const a = P(t, CUT.pizzas + .02, .34, EZ.o3), sb = 1 - P(t, CUT.pizzas + .02, .4, EZ.o2);
         $('cam4').style.transform = ''; $('cam4').style.filter = '';
-        place($('pzL'), lerp(330, 420, a), 300, lerp(.6, 1.3, a), lerp(-160, 0, a)); place($('pzR'), lerp(1000, 905, a), 360, lerp(.6, 1.22, a), lerp(160, 0, a));
-        $('pzL').style.filter = $('pzR').style.filter = `blur(${lerp(9, 0, a)}px)`;
+        place($('pzL'), lerp(600, 420, a), lerp(350, 300, a), lerp(.13, 1.3, a), lerp(-220, 0, a)); place($('pzR'), lerp(665, 905, a), lerp(365, 360, a), lerp(.12, 1.22, a), lerp(220, 0, a));
+        $('pzL').style.filter = $('pzR').style.filter = `blur(${7 * sb}px)`;
         const b = P(t, 3.95, .3, EZ.o3); Object.assign($('bar').style, { left: '470px', top: '318px', width: lerp(120, 380, b) + 'px', opacity: b });
         $('q').textContent = '';
       } else {                // big push-in: left pizza huge, bar types and the camera tracks the caret
@@ -259,32 +281,40 @@ function paint(t) {
         Object.assign($('bar').style, { left: '360px', top: '356px', width: '1400px', opacity: 1 });
         const caret = 360 + 54 + Math.min($('q').offsetWidth, 1300);
         const k = 2.6, camX = clamp(caret - 980, 0, 1100);
-        const whip = P(t, 5.62, .22, EZ.i3);
+        const whip = P(t, 5.76, .24, EZ.io2);
         if (!window._qw) { const q = $('q'), o = q.textContent; q.textContent = qtxt; window._qw = q.offsetWidth; q.textContent = o; }
         const nx = clamp((camF('s4b', t).x - camF('s4b', 4.33).x) / (camF('s4b', 6.0).x - camF('s4b', 4.33).x));   // measured shape, 0..1
         const panC = nx * Math.max(0, 360 + 54 + window._qw - 760);
-        $('cam4').style.transform = `translate(${130 - 360 * k - panC * k - 900 * whip}px,${400 - 382 * k}px) scale(${k})`;
+        $('cam4').style.transform = `translate(${130 - 360 * k - panC * k - 220 * whip}px,${400 - 382 * k}px) scale(${k})`;
         const speed = Math.abs(caret - (window._pc || caret)); window._pc = caret;
-        $('cam4').style.filter = `blur(${Math.min(6, (t < 4.45 ? 6 * (1 - P(t, 4.33, .12)) : 0) + 14 * whip)}px)`;
+        if (!window._g4) window._g4 = hblur($('cam4')); $('cam4').style.filter = `url(#${window._g4.parentNode.id})`;
+        setHB(window._g4, (t < 4.45 ? 6 * (1 - P(t, 4.33, .12)) : 0) + 26 * Math.sin(Math.PI * clamp(whip * 1.4)) + 12 * whip, 0);
+        const gl = t > 5.66 && t < 5.95; $('glitch').innerHTML = gl ? [...Array(5)].map((_, j) => { const r = Math.sin(Math.round(t * 30) * 12.9898 + j * 78.233) * 43758.5453 % 1; return `<div class="a" style="left:0;top:${Math.abs(r) * 680}px;width:1280px;height:${6 + Math.abs(r * 7) % 9}px;background:rgba(255,255,255,.75)"></div>`; }).join('') : '';
       }
     }
     // swoosh arc to the website (5.8-6.1)
-    const sw = P(t, 5.78, .32, EZ.io2);
+    const sw = 0;
     $('swoosh').style.background = sw > 0 && sw < 1 ? `radial-gradient(circle at ${lerp(20, 60, sw)}% 50%,transparent ${lerp(10, 70, sw)}%,rgba(210,240,120,.55) ${lerp(11, 71, sw)}%,rgba(255,255,255,.95) ${lerp(14, 74, sw)}%,#fff 100%)` : 'none';
   }
 
   /* S5 website card */
   if (t >= CUT.site && t < CUT.menu) {
-    const pw = P(t, CUT.site, .3, EZ.o3), pc = P(t, 6.36, .22, EZ.io3);
-    show($('pill'), t < 6.55);
-    Object.assign($('pill').style, { width: lerp(80, 560, pw) + 'px', height: '56px', borderRadius: '16px', left: 640 - lerp(80, 560, pw) / 2 + 'px', top: 332 + 'px', opacity: 1 - pc });
+    const ep = P(t, CUT.site, .26, EZ.o2);                                              // pizza edge exits left
+    show($('pzEdge'), t < 6.3); $('pzEdge').style.transform = `translateX(${lerp(-80, -760, ep)}px) rotate(${40 * ep}deg)`; setHB(gEdge(), 30 * (1 - ep) + 6, 0);
+    const ac = P(t, CUT.site + .02, .3, EZ.o2); show($('arcs'), t < 6.35);
+    $('arcg').setAttribute('transform', `translate(${lerp(420, -260, ac)},360)`); $('arcs').style.opacity = 1 - P(t, 6.2, .14);
+    const pin = P(t, 6.08, .2, EZ.expo), pc = P(t, 6.36, .22, EZ.io3), pw = P(t, 6.16, .2, EZ.o3);
+    show($('pill'), t >= 6.08 && t < 6.55);
+    Object.assign($('pill').style, { width: lerp(150, 560, pw) + 'px', height: '56px', borderRadius: '16px', left: lerp(1150, 640, pin) - lerp(150, 560, pw) / 2 + 'px', top: 332 + 'px', opacity: 1 - pc });
+    setHB(gPill(), 40 * (1 - pin), 0);
     const c = P(t, 6.38, .4, EZ.o4); show($('webcard'), t >= 6.38);
     $('webcard').style.transform = `translateY(${lerp(30, 0, c)}px) scale(${lerp(.75, 1, c)})`; $('webcard').style.opacity = c; $('webcard').style.filter = `blur(${lerp(8, 0, c)}px)`;
     // camera: settle, zoom into the nav, pan down the hero, pull back
     let cam, bl = 0;
     if (t < 7.33) { const k = 1.45 + .05 * P(t, 6.4, .9, EZ.io2); cam = `translate(${640 - 640 * k}px,${360 - 345 * k}px) scale(${k})`; }
     else if (t < 8.05) { const pan = P(t, 7.4, .62, EZ.io3), k = 3.6, fy = lerp(262, 330, pan), fx = lerp(610, 580, pan); cam = `translate(${640 - fx * k}px,${360 - fy * k}px) scale(${k})`; bl = 8 * Math.sin(Math.PI * pan); }
-    else { const k = 1.45; cam = `${anchorT('s5', t, 8.07)} translate(${640 - 640 * k}px,${360 - 345 * k}px) scale(${k})`; bl = 10 * P(t, 8.42, .14, EZ.i2); }
+    else { const k = 2.7; cam = `${zoomT('s5', t, 8.07)} translate(${640 - 640 * k}px,${360 - 290 * k}px) scale(${k})`; bl = 9 * P(t, 8.4, .25, EZ.i2); if (t > 8.57) cam = `translate(640px,345px) scale(${lerp(1, .55, P(t, 8.57, .13, EZ.i2))}) translate(-640px,-345px) ` + cam; }
+    $('site').style.opacity = 1 - P(t, 8.6, .1, EZ.io2);
     $('cam5').style.transform = cam; $('cam5').style.filter = `blur(${bl}px)`;
   }
 
@@ -292,7 +322,7 @@ function paint(t) {
   if (t >= CUT.menu && t < CUT.dark7 + .02) {
     ITEMS.forEach(it => { const a = P(t, 8.65 + it.r * .14 + it.c * .05, .35, EZ.o3);
       it.el.style.opacity = a; it.el.style.transform = `translateY(${lerp(18, 0, a)}px) scale(${lerp(.9, 1, a)})`; it.el.style.filter = `blur(${lerp(6, 0, a)}px)`; });
-    const g = P(t, 8.6, .4, EZ.o3); $('grid').style.opacity = g;
+    const g = P(t, 8.6, .4, EZ.o3); $('grid').style.opacity = g; $('menu').style.opacity = P(t, 8.57, .12, EZ.io2);
     // camera keys: full card -> zoom row 1 -> pan along named pizzas -> whip down -> slow pan -> click
     let c6;
     if (t < 9.97) c6 = `${anchorT('s6', t, 9.8)} translate(${640 - 610 * 1.25}px,${360 - 330 * 1.25}px) scale(1.25)`;
@@ -306,12 +336,14 @@ function paint(t) {
     const press = Math.sin(Math.PI * clamp((t - 12.42) / .16));
     $('hand').style.transform = `translate(${lerp(980, 900, h)}px,${lerp(660, 590, h)}px) scale(${1.4 * (1 - .15 * press)})`;
     // dark diagonal wipe to the next scene
-    const w = P(t, 12.6, .3, EZ.io3);
-    $('wipe').style.transform = `translate(${lerp(-2900, 0, w)}px,0) skewX(-30deg)`; show($('wipe'), w > 0);
+    const w = P(t, 12.55, .34, EZ.i2);
+    $('wipe').style.cssText += ';left:0px;width:1700px;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.72) 40px,rgba(0,0,0,.78) 380px,#000 520px)';
+    $('wipe').style.transform = `translateX(${lerp(1300, -100, w)}px)`; show($('wipe'), w > 0);
+    $('cam6').style.transform = `translateX(${-260 * w}px) ` + $('cam6').style.transform;
   }
 
   /* S7 "Tasty toppings that hit just right." */
-  show($('kl7'), t >= CUT.dark7 && t < CUT.sides); show($('emoji'), $('emoji').style.visibility === 'visible' && t < CUT.white);
+  show($('kl7'), t >= CUT.dark7 && t < CUT.sides); show($('emoji'), $('emoji').style.visibility === 'visible' && t < CUT.darkEnd);
   if (t >= CUT.dark7 && t < CUT.sides) {
     show($('emoji'), false); $('crave').textContent = ''; show($('kl1'), false);
     const lit = P(t, 13.4, 1.2, EZ.io2);
@@ -323,10 +355,13 @@ function paint(t) {
 
   /* S8 sides panel */
   if (t >= CUT.sides && t < CUT.end) {
-    const up = P(t, CUT.sides, .32, EZ.o4), sc = P(t, 15.3, .75, EZ.io3), fl = P(t, 16.05, .4, EZ.io2);
-    $('panel').style.transform = `translateY(${lerp(260, 60, up) - 170 * P(t, 15.2, .3, EZ.io3)}px) scale(${lerp(.85, 1, up) * (1 + 1.1 * P(t, 15.2, .3, EZ.io3)) * (1 + .08 * sc)})`; $('panel').style.transformOrigin = '50% 0'; $('panel').style.filter = `blur(${lerp(8, 0, up) + 6 * fl}px)`;
+    const sc = P(t, 15.3, .75, EZ.io3), fl = P(t, 16.14, .36, EZ.io2);
+    const rise = P(t, CUT.sides, .14, EZ.o3), close = t >= 15.33 ? 1 : 0;
+    $('panel').style.transform = `translateY(${lerp(420, 60, rise) - 170 * close}px) scale(${(1 + 1.1 * close) * (1 + .06 * sc)})`;
+    setHB(gPanel(), 0, 26 * (1 - rise));
+    [...$('rows').children].forEach((row, i) => { const p = P(t, 15.1 + i * .12, .12, EZ.o3); row.style.opacity = p; row.style.transform = `translateX(${lerp(-110, 0, p)}px)`; row.style.filter = `blur(${4 * (1 - p)}px)`; }); $('panel').style.transformOrigin = '50% 0'; $('panel').style.opacity = 1 - .7 * fl;
     const dy8 = camF('s8', t).y - camF('s8', 15.34).y; $('rows').style.transform = `translateY(${dy8 / 2.2}px)`; setHB(rowsHB, 0, Math.min(3.5, Math.abs(camF('s8', t + 1 / 30).y - camF('s8', t).y) * .1));
-    $('flash').style.opacity = fl; $('flash').style.background = fl < .6 ? '#5a5a5e' : '#fff';
+    $('flash').style.opacity = fl; $('flash').style.background = '#f2f3f5';
   }
 
   /* S9 "Satisfaction is assured." written with a sparkle at the pen */
@@ -340,21 +375,22 @@ function paint(t) {
       $('spark').style.left = (b.right - 4) + 'px'; $('spark').style.top = (b.top - 10) + 'px';
       const ph = t * 40; $('spark').innerHTML = `<svg width="22" height="22" viewBox="-11 -11 22 22">${[0, 1, 2, 3].map(j => { const a = ph + j * 1.7; return `<line x1="${Math.cos(a) * 3}" y1="${Math.sin(a) * 3}" x2="${Math.cos(a) * 9}" y2="${Math.sin(a) * 9}" stroke="#9a9a9a" stroke-width="1.4" stroke-linecap="round"/>`; }).join('')}</svg>`; }
     /* S10 "You can't say [tile] without saying...." */
-    const sayOn = t >= 17.55; show($('say'), sayOn && t < 19.75);
+    const sayOn = t >= 17.55; show($('say'), sayOn && t < 19.87);
     if (sayOn) {
       const spans = [...$('say').querySelectorAll('.sw')], times = [...SAY, ...WITH].map(w => w[1]);
       spans.forEach((sp, j) => { const p = P(t, times[j] - .04, .3, EZ.o3); sp.style.opacity = p; sp.style.color = j === 4 ? '#b5b5b5' : `rgb(${lerp(185, 17, P(t, times[j] + .12, .3, EZ.o2))},${lerp(185, 17, P(t, times[j] + .12, .3, EZ.o2))},${lerp(185, 17, P(t, times[j] + .12, .3, EZ.o2))})`;
         sp.style.transform = `translateX(${lerp(10, 0, p)}px)`; });
       const tp = P(t, at("domino's", 1) - .06, .5, EZ.back3);
       $('tile2').style.transform = `scale(${tp}) rotate(${lerp(-200, 0, P(t, at("domino's", 1) - .06, .5, EZ.o4))}deg)`;
-      const sq = P(t, 19.0, .4, EZ.i3), ln = P(t, 19.2, .45, EZ.o2);
-      $('say').style.transform = `translate(-50%,-50%) scale(${1.85 * (1 + 1.4 * ln)}, ${1.85 * (1 - .97 * sq)})`; $('say').style.opacity = 1 - P(t, 19.55, .2);
-      setHB(sayHB, 40 * sq);
+      const go = t >= 18.97, dx = go ? -1650 * (t - 18.97) : 0;                         // measured: constant 55 px/frame
+      $('say').style.transform = `translate(calc(-50% + ${dx}px),-50%) scale(1.85)`; setHB(sayHB, go ? 9 : 0, 0);
+      const rr = $('say').getBoundingClientRect(); show($('rule'), go && t < 19.87);
+      Object.assign($('rule').style, { left: rr.right - 20 + 'px', top: '358px', width: Math.max(0, 1400 - rr.right) + 'px' });
     }
     /* S12 AVE wordmark + grey flash */
-    const av = P(t, 19.72, .2, EZ.back); show($('ave'), t >= 19.72);
-    $('ave').style.transform = `translate(-50%,-50%) scale(${lerp(.6, 1, av)})`; $('ave').style.opacity = av;
-    $('endflash').style.opacity = P(t, 20.05, .12, EZ.i2);
+    const blk = t >= 19.93 && t < 20.0;
+    show($('ave'), t >= 19.87 && !blk); show($('avew'), blk); $('ave').style.opacity = 1; $('avew').style.opacity = 1;
+    $('end').style.background = blk ? '#000' : '#fff'; $('endflash').style.opacity = 0;
   }
 }
 function place(el, cx, cy, s, rot) { const w = el.offsetWidth || 300; el.style.left = (cx - w / 2) + 'px'; el.style.top = (cy - w / 2) + 'px'; el.style.transform = `scale(${s}) rotate(${rot}deg)`; }
