@@ -1,0 +1,352 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- "Before / After edit" reel on Kate Rubins (NASA, public domain). 720x1280, 30 fps, 1002 frames.
+     Editing style rebuilt from the reference (../ten-vs-hundred); every cue is timed to her words (words.json).
+     Frame numbers are program frames (t = f/30). window.seek(t) paints one frame. -->
+<style>
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;src:url(fonts/InstrumentSerif-italic-400.woff2)}
+@font-face{font-family:'Anton';font-weight:400;src:url(fonts/Anton-400.woff2)}
+@font-face{font-family:'JetBrains Mono';font-weight:600;src:url(fonts/JetBrainsMono-normal-600.woff2)}
+:root{--lime:#c8ff2e;--paper:#f3f2ee;--bg:#e8e8e8;--card:#fafafa;--ink:#0b0b0b;--grey:#b0b0b0;--orange:#e07b39;--cream:#f9e2c6}
+html,body{margin:0;width:720px;height:1280px;overflow:hidden;background:var(--bg);font-family:'Inter Display',Inter,sans-serif;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+.a{position:absolute}
+.pill{position:absolute;background:#000;color:#fff;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;letter-spacing:-.2px}
+img{display:block}
+.cover{width:100%;height:100%;object-fit:cover}
+.tile{position:absolute;overflow:hidden;border-radius:14px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.cap{position:absolute;left:0;width:411px;text-align:center;white-space:nowrap;color:#fff;font-family:'Inter Display',Inter,sans-serif;font-feature-settings:'ss01','cv11'}
+.w{display:inline-block;white-space:pre}
+.c{display:inline-block;white-space:pre;will-change:transform,filter,opacity}
+/* small line: clean white, tight tracking, soft lift off the footage */
+.sm{font-weight:600;font-size:21px;line-height:1;letter-spacing:-.025em;text-shadow:0 2px 14px rgba(0,0,0,.42),0 1px 2px rgba(0,0,0,.25)}
+/* big line: heavy display caps, warm vertical gradient, soft glow (like the reference) */
+.bg{font-weight:900;font-size:36px;line-height:1;letter-spacing:-.035em;text-transform:uppercase}
+.bg .c{background:linear-gradient(180deg,#fffaf3 0%,#ffe9d2 38%,#ffc79c 78%,#f3a874 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 9px rgba(255,165,105,.42)) drop-shadow(0 2px 3px rgba(0,0,0,.28))}
+.lc{position:absolute;left:0;right:0;bottom:15px;text-align:center;font-family:'Inter Display',Inter,sans-serif;font-weight:600;font-size:14px;letter-spacing:-.02em;color:#fff;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.lc .hl{background:linear-gradient(180deg,#fff3e6,#ffb684);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{position:absolute;overflow:visible}
+.role .in{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:#333}
+.chip{height:32px;padding:0 14px 0 11px;border-radius:999px;display:flex;align-items:center;gap:8px;font:600 15px 'JetBrains Mono';letter-spacing:.14em}
+.chip i{width:8px;height:8px;border-radius:50%;display:block}
+/* phrase block: lead / key / payoff */
+.blk{position:absolute;left:205.5px;transform-origin:50% 60%;display:flex;flex-direction:column;align-items:stretch;white-space:nowrap}
+.blk{align-items:center}
+.blk .lead{font-family:'Inter Display';font-weight:600;font-size:24px;letter-spacing:-.025em;color:#fff;line-height:1;padding-bottom:6px;text-shadow:0 2px 14px rgba(0,0,0,.55)}
+/* key: heavy condensed caps, every line fitted to the same width, lime gradient + glow + depth shadow */
+.blk .key{display:flex;flex-direction:column;align-items:center}
+.blk .ln{position:relative;font-family:'Anton';font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.005em;white-space:nowrap;transform-origin:50% 60%}
+.blk .ln .g{position:absolute;left:0;top:0;color:#c8ff2e;filter:blur(13px);opacity:.95}
+.blk .ln .g2{position:absolute;left:0;top:0;color:#d9ff4d;filter:blur(4px);opacity:.75}
+.blk .ln .f{position:relative;background:linear-gradient(180deg,#fbffe0 0%,#eaff86 40%,#cdfa3a 75%,#b2ea1c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+/* running caption: normal size, bold, word by word */
+.run{position:absolute;left:20px;width:371px;top:600px;text-align:center;font-family:'Inter Display';font-weight:700;font-size:29px;line-height:1.12;letter-spacing:-.025em;color:#fff;
+  text-shadow:0 2px 10px rgba(0,0,0,.65),0 0 2px rgba(0,0,0,.4);white-space:normal}
+.run .w{display:inline-block;white-space:pre}
+.blk .pay{display:none;font-family:'Instrument Serif';font-style:italic;font-weight:400;font-size:31px;letter-spacing:-.01em;color:var(--lime);line-height:1;text-align:right;margin-top:2px;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.sub{position:absolute;left:0;width:411px;top:648px;text-align:center;font-family:'Inter Display';font-weight:600;font-size:17px;letter-spacing:-.01em;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.sub b{position:relative;display:inline-block;padding:5px 12px;font-weight:600}
+.sub b::before,.sub b::after{content:'';position:absolute;width:7px;height:7px;border:1.6px solid var(--lime)}
+.sub b::before{left:0;top:0;border-right:0;border-bottom:0}.sub b::after{right:0;bottom:0;border-left:0;border-top:0}
+.tag{height:25px;padding:0 9px;font-size:11.5px;right:-18px}
+</style></head><body>
+
+<div class="chip a" style="left:100px;top:382px;background:#d9d6cf;color:#0e0e0e"><i style="background:#8a877f"></i>BEFORE</div>
+<div class="chip a" style="left:383px;top:258px;background:var(--lime);color:#0e0e0e"><i style="background:#0e0e0e"></i>AFTER</div>
+<div class="a" style="left:72px;top:422px;width:260px;height:450px;border-radius:18px;overflow:hidden;background:#1d1b22">
+  <img id="raw" class="a" style="left:0;top:0;width:168px;height:450px">
+</div>
+
+<div id="card" class="a" style="left:233px;top:300px;width:411px;height:722px;border-radius:30px;overflow:hidden;background:var(--card)">
+  <div id="mainWrap" class="a" style="inset:0;overflow:hidden"><img id="main" class="a cover" style="left:0;top:0;width:411px;height:722px"></div>
+  <div id="cluster" class="a" style="inset:0"></div>
+
+  <!-- counter: flask + 0 -> 200, "experiments on any given mission" -->
+  <div id="counter" class="a" style="left:0;top:283px;width:411px;height:56px;display:flex;align-items:center;justify-content:center;gap:9px">
+    <svg width="34" height="44" viewBox="0 0 24 31"><path d="M8 2h8M9.5 2v9L3 25.5A2.6 2.6 0 0 0 5.4 29h13.2a2.6 2.6 0 0 0 2.4-3.5L14.5 11V2" fill="none" stroke="#000" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M6.2 20h11.6l2.2 5.2c.3.9-.3 1.8-1.2 1.8H5.2c-.9 0-1.5-.9-1.2-1.8z" fill="#000"/><circle cx="10" cy="23.5" r="1.3" fill="#fafafa"/></svg>
+    <span id="cnt" style="font-weight:800;font-size:50px;letter-spacing:-.045em;color:#0b0b0b;font-variant-numeric:tabular-nums">0</span>
+  </div>
+  <div id="cntLbl" class="a" style="left:0;width:411px;top:350px;text-align:center;font-weight:500;font-size:19px;letter-spacing:-.02em;color:#8d8d8d;white-space:nowrap"></div>
+
+  <!-- "It's a world-class laboratory" -->
+  <div id="type" class="a" style="top:307px;font-weight:600;font-size:27px;letter-spacing:-.045em;color:#111;white-space:nowrap">It's a world-class laboratory</div>
+  <div id="zoom" class="a" style="left:0;top:0;width:411px;height:722px">
+    <div id="zline" class="a" style="left:0;top:300px;white-space:nowrap;font-size:32px;letter-spacing:-.045em">
+      <span style="font-weight:600;color:var(--grey)">It's a </span><span id="rp" style="font-weight:800;color:#0b0b0b;position:relative">world-class laboratory<svg id="ell" class="a" viewBox="0 0 250 70" preserveAspectRatio="none" style="overflow:visible;top:-12px;height:62px"><path id="ellp" d="M125 6 C190 5 238 17 238 35 C238 54 186 64 122 63 C58 62 10 52 11 34 C12 16 62 6 128 7" fill="none" stroke="var(--orange)" stroke-width="1.7" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>
+    </div>
+    <div id="zline2" class="a" style="left:0;width:411px;top:354px;text-align:center;font-weight:700;font-size:23px;letter-spacing:-.035em;color:#0b0b0b;white-space:nowrap"></div>
+  </div>
+
+  <div id="caps" class="a" style="inset:0"></div>
+  <div id="blocks" class="a" style="inset:0"></div>
+  <div id="sub" class="sub"></div>
+  <div id="run" class="run"></div>
+  <svg id="arc" class="a" width="411" height="722" style="left:0;top:0;overflow:visible"><path id="arcp" d="M-4 292 C40 238 110 200 170 214 C222 226 246 214 274 170 C306 118 340 76 415 60" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>
+  <div id="fan" class="a" style="inset:0"></div>
+  <div id="inv" class="a" style="left:134px;top:532px;height:26px;border-radius:999px;background:#0a0a0a;overflow:hidden;white-space:nowrap;font-size:12px;font-weight:600;color:#fff;display:flex;align-items:center;padding-left:12px;box-shadow:0 0 0 1px rgba(255,255,255,.35)"></div>
+</div>
+
+<div id="stack" class="a" style="left:0;top:0;width:720px;height:1280px;pointer-events:none">
+  <div id="r2" class="role"><div class="in"><img class="cover"></div><div class="pill tag a">Space station</div></div>
+  <div id="r1" class="role"><div class="in"><img class="cover"></div><div class="pill tag a">University campus</div></div>
+  <div id="land" class="a" style="overflow:hidden;background:#222"><img id="landImg" class="a cover" style="left:0;top:0"><div id="lcap" class="lc"></div></div>
+</div>
+
+<script src="words.js"></script>
+<script>
+const N = 1002, FPS = 30;
+window.DUR = N / FPS;
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const E = { lin: p => p, p2o: p => 1 - (1 - p) ** 2, p3o: p => 1 - (1 - p) ** 3, p2i: p => p * p, p3i: p => p ** 3,
+  io: p => p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2, io3: p => p < .5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2,
+  expo: p => p >= 1 ? 1 : 1 - 2 ** (-10 * p), eio: p => p <= 0 ? 0 : p >= 1 ? 1 : p < .5 ? 2 ** (20 * p - 10) / 2 : (2 - 2 ** (-20 * p + 10)) / 2, back: p => { const c = 1.9; return 1 + (c + 1) * (p - 1) ** 3 + c * (p - 1) ** 2; } };
+const tw = (n, n0, n1, a, b, e = E.lin) => lerp(a, b, e(clamp((n - n0) / (n1 - n0))));
+const K = (keys, n) => {
+  if (n <= keys[0][0]) return keys[0][1];
+  for (let i = 1; i < keys.length; i++) if (n <= keys[i][0]) {
+    const [n0, a] = keys[i - 1], [n1, b] = keys[i], p = (n - n0) / (n1 - n0);
+    return Array.isArray(a) ? a.map((v, j) => lerp(v, b[j], p)) : lerp(a, b, p);
+  }
+  return keys[keys.length - 1][1];
+};
+const show = (el, on) => { el.style.visibility = on ? 'visible' : 'hidden'; };
+const pad = n => String(Math.max(0, Math.min(N + 3, Math.round(n)))).padStart(4, '0');
+const pending = [];
+function setSrc(img, src) { if (img.getAttribute('src') !== src) { img.src = src; pending.push(img.decode().catch(() => {})); } }
+
+/* beat map (program frames) */
+const B = { hook: [0, 120], tiles: [120, 240], counter: [240, 346], text: [346, 446], face: [446, 643], stack: [643, 852], end: [852, N] };
+const inB = (n, b) => n >= B[b][0] && n < B[b][1];
+
+/* ---------- tile ring (her experiments) ---------- */
+const TILES = [['t3', 44, 265, 120], ['t5', 125, 372, 121], ['t1', 96, 170, 121], ['t6', 231, 350, 122], ['t4', 268, 248, 122], ['t2', 204, 162, 123]];
+const tileEls = {};
+for (const [id] of TILES.slice().reverse()) { const d = document.createElement('div'); d.className = 'tile'; d.innerHTML = '<img class="cover">'; $('cluster').appendChild(d); tileEls[id] = d; }
+const TW = 106, TH = 110, CX = 214, CY = 316, R = 113;
+function cluster(n) {
+  const on = inB(n, 'tiles'); show($('cluster'), on); if (!on) return;
+  const drift = tw(n, 135, 226, 1, .96, E.io), exitP = tw(n, 224, 240, 0, 1, E.io3);
+  const gx = drift * lerp(1, .78, exitP), gy = drift * lerp(1, .42, exitP), oy = -16 * exitP, ts = lerp(1, .8, exitP);
+  for (const [id, x, y, s0] of TILES) {
+    const el = tileEls[id]; setSrc(el.firstChild, `plates/tiles/${id}/${pad(n)}.jpg`);
+    let cx = x + TW / 2, cy = y + TH / 2, w = TW, h = TH, sc = 1, op = 1;
+    if (id === 't3') {
+      const r = K([[120, [36, 98, 257, 458]], [121, [36, 160, 203, 347]], [122, [37, 201, 168, 256]], [123, [38, 222, 140, 200]], [125, [41, 248, 115, 135]], [130, [44, 265, 106, 110]]], n);
+      cx = r[0] + r[2] / 2; cy = r[1] + r[3] / 2; w = r[2]; h = r[3];
+    } else {
+      const a1 = Math.atan2(cy - CY, cx - CX), a0 = Math.PI * 178 / 180; let da = a1 - a0; while (da < 0) da += 2 * Math.PI;
+      const a = a0 + da * E.p3o(clamp((n - 121) / 31)); cx = CX + R * Math.cos(a); cy = CY + R * Math.sin(a);
+      sc = id === 't2' ? lerp(1.3, 1, E.p2o(clamp((n - 121) / 26))) : 1; op = n >= s0 ? 1 : 0;
+    }
+    cx = CX + (cx - CX) * gx; cy = CY + oy + (cy - CY) * gy;
+    el.style.cssText += `;left:${cx - w / 2}px;top:${cy - h / 2}px;width:${w}px;height:${h}px;opacity:${op};transform:scale(${sc * (id === 't3' && n < 130 ? 1 : ts * drift)});border-radius:${id === 't3' ? tw(n, 120, 130, 8, 14) : 14}px`;
+  }
+}
+
+/* ---------- counter: lands on 200 as she says it (f254) ---------- */
+const LBL = [['experiments', 265], [' on', 284], [' any', 292], [' given', 301], [' mission', 312]];
+function counter(n) {
+  const on = inB(n, 'counter'); show($('counter'), on); show($('cntLbl'), on); if (!on) return;
+  $('cnt').textContent = Math.round(200 * E.io3(clamp((n - 240) / 16)));
+  const el = $('counter');
+  el.style.transform = `translateX(${tw(n, 244, 336, -4, 4, E.io) + tw(n, 336, 346, 0, -26, E.p3i)}px) scale(${tw(n, 240, 254, 1.5, 1, E.expo)})`;
+  el.style.opacity = tw(n, 240, 247, .25, 1, E.p2o) * tw(n, 340, 346, 1, .0, E.p2i); el.style.filter = `blur(${tw(n, 240, 248, 4, 0, E.p2o) + tw(n, 340, 346, 0, 4, E.p2i)}px)`;
+  $('cntLbl').innerHTML = LBL.map(([w, f]) => `<span class="w" style="opacity:${tw(n, f, f + 6, 0, 1, E.p2o)};transform:translateY(${tw(n, f, f + 9, 9, 0, E.expo)}px);filter:blur(${tw(n, f, f + 7, 4, 0, E.p2o)}px)">${w}</span>`).join('');
+  $('cntLbl').style.transform = `translateX(${K([[336, 0], [346, -26]], n)}px)`;
+}
+
+/* ---------- "It's a world-class laboratory" typed, then zoom + ellipse ---------- */
+const ellLen = 520;
+function textBeat(n) {
+  const t1 = n >= 347 && n < 380; show($('type'), t1);
+  if (t1) {
+    const el = $('type'); el.style.left = tw(n, 347, 379, 60, 24, E.p2o) + 'px';
+    const edge = K([[347, 0], [353, 60], [356, 80], [362, 160], [369, 220], [379, 340]], n);
+    el.style.webkitMaskImage = `linear-gradient(90deg,#000 ${edge - 28}px,transparent ${edge}px)`;
+  }
+  const t2 = n >= 380 && n < 446; show($('zoom'), t2);
+  if (t2) {
+    const rp = $('rp'), ell = $('ell'), w = rp.offsetWidth;
+    ell.style.left = (-0.1 * w) + 'px'; ell.style.width = (1.2 * w) + 'px';
+    const right = K([[380, 392], [383, 372], [387, 355], [395, 342], [410, 334], [446, 330]], n);
+    const dy = tw(n, 430, 446, 0, -30, E.p2i);
+    $('zline').style.transform = `translate(${right - $('zline').offsetWidth}px,${dy}px)`;
+    $('ellp').style.strokeDasharray = ellLen; $('ellp').style.strokeDashoffset = ellLen * (1 - K([[380, 0], [381, .05], [383, .5], [386, 1]], n));
+    const words = [['absolutely ', 414], ['packed', 425]];
+    $('zline2').innerHTML = words.map(([w, f]) => `<span class="w" style="opacity:${tw(n, f, f + 6, 0, 1, E.p2o)};transform:translateY(${tw(n, f, f + 10, 12, 0, E.expo)}px) scale(${tw(n, f, f + 10, .9, 1, E.expo)});filter:blur(${tw(n, f, f + 7, 5, 0, E.p2o)}px)">${w}</span>`).join('');
+    $('zline2').style.transform = `translateY(${dy}px)`;
+  }
+}
+
+/* ---------- captions on the card (her words, word-timed) ---------- */
+// groups: [small words [[text, frame]], big words [[text, frame]], in, out, opts]
+const CAPS = [
+  [[['So ', 0], ["I'm ", 13], ['gonna ', 50], ['just ', 54], ['lay ', 68], ['my', 75]], [['NERD ', 80], ['CARDS', 87]], 0, 95, { sa: 'rise', ba: 'slam' }],
+  [[['out ', 95], ['on ', 101], ['the ', 105], ['table.', 108]], [], 95, 117, { sa: 'rise' }],
+  [[['You ', 451], ['know, ', 452], ['telling ', 458], ['the ', 466], ['program, ', 472], ['guys,', 481]], [], 450, 496, { sa: 'wipe' }],
+  [[['give ', 497], ['me', 499]], [['MORE ', 503], ['EXPERIMENTS', 508]], 496, 550, { sa: 'rise', ba: 'slam', pulse: 527 }],
+  [[["I'm ", 551], ['looking ', 561], ['forward ', 565], ['to ', 574], ['being ', 580], ['as', 585]], [['PRODUCTIVE', 590]], 550, 642, { sa: 'rise', ba: 'wipe' }],
+  [[["It's ", 852], ['really ', 866], ['fun ', 877], ['to ', 885], ['be ', 889], ['up ', 893], ['here.', 896]], [], 852, 903, { sa: 'focus' }],
+  [[['you ', 905], ['get ', 906], ['to ', 908], ['be ', 911], ['all ', 915], ['kinds ', 920], ['of', 927]], [['SCIENTISTS', 932]], 903, N + 1, { sa: 'focus', ba: 'slam' }],
+];
+const capEls = CAPS.map(([s, b]) => {
+  const g = document.createElement('div'); g.className = 'a'; g.style.inset = '0';
+  const mk = (words, cls, top) => { const line = document.createElement('div'); line.className = 'cap ' + cls; line.style.top = top + 'px';
+    words.forEach(w => { const sp = document.createElement('span'); sp.className = 'w'; w.ch = [...w[0]].map(ch => { const c = document.createElement('span'); c.className = 'c'; c.textContent = ch; sp.appendChild(c); return c; }); w.el = sp; line.appendChild(sp); }); g.appendChild(line); return line; };
+  mk(s, 'sm', 466); const big = mk(b, 'bg', 490); g.big = big;
+  $('caps').appendChild(g); return g;
+});
+const FAN = [['fan1', 110, 46, -14, 508], ['fan2', 172, 40, -3, 510], ['fan3', 232, 50, 12, 512]].map(([id, x, y, r, s0]) => {
+  const d = document.createElement('div'); d.className = 'tile'; d.style.cssText = 'width:72px;height:104px;border:3px solid #fff;border-radius:10px';
+  d.innerHTML = `<img class="cover" src="plates/still/${id}.jpg">`; $('fan').appendChild(d); return [d, x, y, r, s0];
+});
+const PILL = [['as ', 599], ['we ', 609], ['possibly ', 614], ['can', 625]];
+function captions(n) {
+  CAPS.forEach(([s, b, n0, n1, o], i) => {
+    const g = capEls[i]; show(g, false); return;
+    const q = E.p2i(clamp((n - (n1 - 6)) / 6)); // exit: eased lift + blur
+    const glow = ' drop-shadow(0 0 9px rgba(255,165,105,.42)) drop-shadow(0 2px 3px rgba(0,0,0,.28))';
+    const anim = (words, type, big) => words.forEach(w => w.ch.forEach((c, k) => {
+      let op, tf, bl;
+      if (type === 'slam') {        // emphasis: drops in from large, sharpens, tiny settle
+        const p = E.expo(clamp((n - w[1] - k * .5) / 8)); op = clamp(p * 2); tf = `scale(${lerp(1.7, 1, p)})`; bl = lerp(10, 0, p);
+      } else if (type === 'wipe') { // narration / progress: soft left-to-right reveal in place
+        const p = E.p2o(clamp((n - w[1] - k * .45) / 4)); op = p; tf = `translateX(${lerp(-6, 0, p)}px)`; bl = lerp(3, 0, p);
+      } else if (type === 'focus') {// calm lines: blur to sharp, no travel
+        const p = E.p2o(clamp((n - w[1]) / 11)); op = p; tf = `scale(${lerp(1.06, 1, p)})`; bl = lerp(10, 0, p);
+      } else {                      // rise: default speech
+        const p = E.expo(clamp((n - w[1] - k * .7) / 8)); op = p; tf = `translateY(${lerp(11, 0, p)}px) scale(${lerp(.92, 1, p)})`; bl = lerp(5, 0, p);
+      }
+      c.style.opacity = op * (1 - q); c.style.transform = `translateY(${-7 * q}px) ` + tf; c.style.transformOrigin = '50% 85%';
+      c.style.filter = `blur(${bl + 4 * q}px)` + (big ? glow : '');
+    }));
+    anim(s, (o && o.sa) || 'rise', false); anim(b, (o && o.ba) || 'slam', true);
+    g.big.style.transform = o && o.pulse ? `scale(${1 + .09 * Math.sin(Math.PI * clamp((n - o.pulse) / 12)) ** 2})` : '';
+  });
+  const aOn = false; show($('arc'), aOn); // arc removed
+  if (aOn) { const L = 560; $('arcp').style.strokeDasharray = L; $('arcp').style.strokeDashoffset = tw(n, 582, 600, L, 0, E.io3); }
+  const iOn = false; show($('inv'), iOn);
+  if (iOn) { $('inv').style.width = tw(n, 596, 606, 26, 142, E.expo) + 'px'; $('inv').style.opacity = tw(n, 596, 599, 0, 1) * tw(n, 636, 642, 1, 0);
+    $('inv').innerHTML = PILL.map(([w, f]) => `<span style="white-space:pre;opacity:${clamp((n - f + 1) / 3)}">${w}</span>`).join(''); }
+  const fOn = n >= 508 && n < 550; show($('fan'), fOn);
+  if (fOn) FAN.forEach(([el, x, y, r, s0]) => { const p = E.back(clamp((n - s0) / 11));
+    el.style.cssText += `;left:${x}px;top:${y + 60 * (1 - p)}px;transform:rotate(${r * p}deg) scale(${lerp(.6, 1, clamp(p))});opacity:${clamp((n - s0) / 3)}`; });
+}
+
+/* ---------- phrase blocks (lead / key / payoff), timed to her words ---------- */
+const BLOCKS = [ // lead [text, f], key [text, f], payoff [text, f], in, out, top
+  [['lay my', 68], ['nerd cards', 80], ['on the table', 101], 66, 118, 430],
+  [['give me more', 497], ['experiments', 508], ['more experiments', 527], 495, 550, 430],
+  [["I'm looking forward to being as", 551], ['productive', 590], ['as we possibly can', 599], 549, 642, 430],
+  [['you get to be all kinds of', 905], ['scientists', 932], ['at once', 944], 903, N + 1, 430],
+];
+const blkEls = BLOCKS.map(([l, k, p]) => {
+  const d = document.createElement('div'); d.className = 'blk';
+  d.innerHTML = `<div class="lead">${l[0]}</div><div class="key">${k[0].split(' ').map(w => `<div class="ln"><span class="g">${w}</span><span class="g2">${w}</span><span class="f">${w}</span></div>`).join('')}</div><div class="pay"></div>`;
+  $('blocks').appendChild(d); return d;
+});
+function blocks(n) {
+  BLOCKS.forEach(([l, k, p, n0, n1, top], i) => {
+    const d = blkEls[i], on = n >= n0 && n < n1; show(d, on); if (!on) return;
+    const q = E.p2i(clamp((n - (n1 - 7)) / 7));                         // exit: blur out and push past camera
+    d.style.top = top + 'px'; d.style.transform = `translateX(-50%) scale(${d.fit || 1})`;
+    const lp = E.p2o(clamp((n - l[1]) / 9));                             // lead: soft fade-up
+    const le = d.children[0]; le.style.opacity = lp * (1 - q); le.style.transform = `translateY(${lerp(8, 0, lp) - 6 * q}px) scale(${1 + .06 * q})`; le.style.filter = `blur(${lerp(6, 0, lp) + 8 * q}px)`;
+    const glow = '';
+    const push = 1 + .035 * E.io(clamp((n - k[1]) / (n1 - k[1])));          // slow push while it holds
+    [...d.children[1].children].forEach((ln, li) => {                      // key lines: blur-to-focus scale-in, line by line
+      const p = E.expo(clamp((n - k[1] - li * 3) / 13));
+      ln.style.opacity = clamp(p * 1.6) * (1 - q);
+      ln.style.transform = `scale(${lerp(1.28, 1, p) * push * (1 + .14 * q)})`;
+      ln.style.filter = `blur(${lerp(14, 0, p) + 12 * q}px)` + glow;
+    });
+  });
+}
+/* ---------- running one-word subtitle ---------- */
+let WORDS = [];
+let CHUNKS = null;
+function chunk() { // 1-3 words per chunk, break on punctuation or a pause
+  const C = []; let cur = [];
+  WORDS.forEach((w, i) => { cur.push(w); const nx = WORDS[i + 1];
+    if (cur.length >= 3 || /[.,!?]$/.test(w.w) || !nx || nx.s - w.e > .35) { C.push(cur); cur = []; } });
+  return C.map((c, i) => ({ words: c, s: c[0].s, e: C[i + 1] ? Math.min(C[i + 1][0].s, c[c.length - 1].e + .6) : c[c.length - 1].e + .8 }));
+}
+function subtitle(n) {
+  show($('sub'), false);
+  if (!CHUNKS) CHUNKS = chunk();
+  const t = n / FPS, el = $('run');
+  const blockOn = BLOCKS.some(b => n >= b[3] && n < b[4]);
+  const c = CHUNKS.find(c => t >= c.s - .05 && t < c.e);
+  const on = !!c && !blockOn && !inB(n, 'counter') && !inB(n, 'text') && n < 1000; show(el, on); if (!on) return;
+  const said = c.words.filter(w => t >= w.s - .05), key = c.s.toFixed(2) + ':' + said.length;
+  if (el.dataset.k !== key) { el.dataset.k = key; el.innerHTML = said.map((w, i) => `<span class="w">${w.w.replace(/^-/, '')}${i < said.length - 1 ? ' ' : ''}</span>`).join(''); }
+  [...el.children].forEach((sp, i) => { const w = said[i], p = E.expo(clamp((t - w.s + .05) * FPS / 6));
+    sp.style.opacity = clamp(p * 1.4); sp.style.transform = `translateY(${lerp(8, 0, p)}px) scale(${lerp(.9, 1, p)})`; sp.style.filter = `blur(${lerp(3, 0, p)}px)`; });
+  const light = inB(n, 'tiles') || (inB(n, 'stack') && n < 846);
+  el.style.color = light ? '#0e0e0e' : '#fff'; el.style.textShadow = light ? 'none' : '';
+  el.style.top = inB(n, 'stack') ? '575px' : '600px';
+}
+
+/* ---------- stack: landscape card, "University campus" -> shrinks -> "Space station", expand ---------- */
+const LCAPS = [[[['I ', 644], ['think ', 649], ["it's ", 655], ['like ', 664], ['taking', 671]], 643, 680],
+  [[['an ', 680], ['entire ', 691], ['university ', 703], ['campus,', 723]], 680, 741],
+  [[['a ', 741], ['world-class ', 743], ['university,', 758]], 741, 785],
+  [[['and ', 785], ['shrinking ', 791], ['it ', 799], ['down', 806]], 785, 811],
+  [[['to ', 811], ['the ', 816], ['size ', 819], ['of ', 825], ['the ', 829], ['space ', 832], ['station.', 838]], 811, 852]];
+const S0 = 643; // stack beat start (template frame 338)
+function stackBeat(n) {
+  const on = n >= S0 && n < 852; show($('land'), on);
+  show($('mainWrap'), !(inB(n, 'tiles') || inB(n, 'counter') || inB(n, 'text') || (n >= S0 + 2 && n < 852)));
+  let x, y, w, h; const m = n - S0;
+  if (m < 11) { const p = E.io3(m / 11); [x, y, w, h] = [233, 300, 411, 722].map((v, j) => lerp(v, [278, 580, 323, 152][j], p)); }
+  else {
+    x = 278; w = 323;
+    h = K([[11, 152], [12, 130], [13, 118], [14, 114], [15, 117], [16, 124], [17, 133], [18, 142], [19, 150], [20, 155], [21, 159], [23, 160], [25, 156], [27, 153], [31, 151]], m);
+    const top = K([[719, 580], [721, 557], [723, 520], [725, 502], [727, 495], [729, 494], [731, 496], [735, 499], [745, 497],
+                   [811, 497], [813, 490], [815, 474], [817, 452], [819, 441], [821, 436], [823, 434], [828, 436]], n);
+    y = top + 76 - h / 2;
+    if (n >= 836) { const p = E.io3(clamp((n - 836) / 16)); [x, y, w, h] = [lerp(278, 233, p), lerp(436, 300, p), lerp(323, 411, p), lerp(152, 722, p)]; }
+  }
+  const L = $('land');
+  L.style.cssText += `;left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${m < 11 ? lerp(30, 20, m / 11) : n >= 836 ? lerp(20, 30, clamp((n - 836) / 16)) : 20}px`;
+  const li = $('landImg'); setSrc(li, (n < 836 ? 'plates/land/' : 'plates/main/') + pad(n) + '.jpg'); li.style.width = w + 'px'; li.style.height = h + 'px';
+  let txt = '';
+  for (const [words, n0, n1] of LCAPS) if (n >= n0 && n < n1)
+    txt = words.map(([t, s0]) => `<span class="w ${/campus|station/.test(t) ? 'hl' : ''}">` + [...t].map((ch, k) => { const p = E.p2o(clamp((n - s0 - k * .45) / 4)); return `<span class="c" style="opacity:${p};transform:translateX(${lerp(-5, 0, p)}px);filter:blur(${lerp(3, 0, p)}px)">${ch}</span>`; }).join('') + '</span>').join('');
+  $('lcap').innerHTML = ''; // running caption carries her words here
+  // campus card: flips up on "campus", shrinks on "shrinking it down"
+  role($('r1'), n, 720, 'campus', [[720, [760, 23, 1.13]], [722, [701, 62, 1.06]], [724, [674, 81, 1.03]], [726, [655, 99, .99]], [728, [653, 103, .98]], [732, [661, 98, 1]], [742, [660, 96, 1]],
+    [811, [660, 96, 1]], [813, [653, 96, 1]], [815, [636, 96, 1]], [817, [615, 96, 1]], [819, [605, 96, 1]], [821, [600, 96, 1]], [823, [598, 96, 1]], [828, [600, 96, 1]]],
+    K([[790, 1], [806, .62], [812, .62], [820, 1]], n));
+  // space station card: flips up on "to the size of"
+  role($('r2'), n, 812, 'station', [[812, [816, 24, 1.13]], [814, [753, 63, 1.06]], [816, [723, 82, 1.03]], [818, [699, 100, .99]], [820, [695, 102, .98]], [825, [701, 97, 1]]], 1);
+}
+function role(el, n, n0, plate, keys, s) {
+  const on = n >= n0 && n < 852; show(el, on); if (!on) return;
+  setSrc(el.querySelector('img'), `plates/${plate}/${pad(Math.min(n, plate === 'station' ? 860 : 852))}.jpg`);
+  const [top, h, sx] = K(keys, n);
+  el.style.cssText += `;left:${278 + 323 * (1 - sx) / 2}px;top:${top}px;width:${323 * sx}px;height:${h}px;filter:blur(${tw(n, n0, n0 + 4, 3, 0)}px);transform:scale(${s})`;
+  el.querySelector('.tag').style.top = (h / 2 - 8.5) + 'px';
+}
+
+/* ---------- plates + talking-head moves ---------- */
+function paint(n) {
+  setSrc($('raw'), 'plates/raw/' + pad(n) + '.jpg');
+  setSrc($('main'), 'plates/main/' + pad(n) + '.jpg');
+  const flash = f0 => Math.sin(Math.PI * clamp((n - f0) / 10)) ** 2; // smooth there-and-back
+  const sc = n < 120 ? tw(n, 0, 12, 1.22, 1, E.expo) * tw(n, 110, 120, 1, .9, E.p2i) : n < 643 ? tw(n, 446, 460, 1.25, 1, E.expo) * (1 + .1 * flash(582)) : tw(n, 852, 864, 1.1, 1, E.expo);
+  const bl = n < 120 ? tw(n, 0, 8, 6, 0, E.p2o) + tw(n, 110, 120, 0, 9, E.p2i) : n < 643 ? tw(n, 446, 454, 6, 0, E.p2o) + 6 * flash(582) : tw(n, 852, 858, 4, 0, E.p2o);
+  const br = n < 120 ? tw(n, 110, 120, 1, 1.8, E.p2i) : n < 643 ? 1 + .55 * flash(582) : 1;
+  $('main').style.transform = `scale(${sc})`; $('main').style.filter = `blur(${bl}px) brightness(${br})`;
+  cluster(n); counter(n); textBeat(n); captions(n); stackBeat(n); blocks(n); subtitle(n);
+}
+window.seek = async t => { paint(Math.round(t * FPS * 1000) / 1000); await Promise.all(pending.splice(0)); };
+window.ready = (async () => { WORDS = window.WORDS_DATA || []; await document.fonts.ready;
+  blkEls.forEach(d => { show(d, true); [...d.children[1].children].forEach(ln => { ln.style.fontSize = '100px'; ln.style.fontSize = Math.min(124, 100 * 300 / ln.scrollWidth) + 'px'; }); d.fit = 1; });
+  capEls.forEach(g => { const w = g.big.scrollWidth; if (w > 352) g.big.style.fontSize = (36 * 352 / w) + 'px'; }); await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); await window.seek(0); })();
+</script>
+</body></html>

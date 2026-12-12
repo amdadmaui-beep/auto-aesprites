@@ -1,0 +1,54 @@
+{
+ "beats": [
+  {
+   "beat": "hook",
+   "src_in": 5.1,
+   "src_out": 9.1,
+   "start": 0.0,
+   "frames": 120
+  },
+  {
+   "beat": "tiles",
+   "src_in": 9.1,
+   "src_out": 13.1,
+   "start": 4.0,
+   "frames": 120
+  },
+  {
+   "beat": "counter",
+   "src_in": 48.0,
+   "src_out": 51.55,
+   "start": 8.0,
+   "frames": 106
+  },
+  {
+   "beat": "text",
+   "src_in": 36.95,
+   "src_out": 40.3,
+   "start": 11.533,
+   "frames": 100
+  },
+  {
+   "beat": "face",
+   "src_in": 15.75,
+   "src_out": 22.3,
+   "start": 14.867,
+   "frames": 197
+  },
+  {
+   "beat": "stack",
+   "src_in": 40.32,
+   "src_out": 47.3,
+   "start": 21.433,
+   "frames": 209
+  },
+  {
+   "beat": "end",
+   "src_in": 29.55,
+   "src_out": 34.55,
+   "start": 28.4,
+   "frames": 150
+  }
+ ],
+ "frames": 1002
+}

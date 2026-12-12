@@ -1,0 +1,292 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- "$10 vs $100 editor" comparison reel. 720x1280, 30 fps, 567 frames (18.9 s).
+     Every frame is a pure function of the frame number: window.seek(n) paints frame n.
+     Footage comes from plates/ (see make_plates.sh). Numbers in comments are measured
+     from the reference, frame indices are 0-based (t = n/30). -->
+<style>
+:root{--bg:#e8e8e8;--card:#fafafa;--ink:#0b0b0b;--grey:#b0b0b0;--orange:#e07b39;--cream:#f9e2c6}
+html,body{margin:0;width:720px;height:1280px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif}
+*{box-sizing:border-box}
+.a{position:absolute}
+.pill{position:absolute;background:#000;color:#fff;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:600;letter-spacing:-.2px}
+img{display:block}
+.cover{width:100%;height:100%;object-fit:cover}
+.tile{position:absolute;overflow:hidden;border-radius:14px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.cap{position:absolute;left:0;width:411px;text-align:center;white-space:nowrap;color:#fff}
+.w{display:inline-block;white-space:pre;transform-origin:50% 70%}
+.sm{font-weight:600;font-size:20px;letter-spacing:-.3px;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.bg{font-weight:800;font-size:31px;letter-spacing:-.6px;color:var(--cream);text-shadow:0 0 14px rgba(255,170,110,.45),0 1px 2px rgba(0,0,0,.25)}
+.lc{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-weight:600;font-size:13.5px;color:#fff;white-space:nowrap;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.role{position:absolute;overflow:visible}
+.role .in{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:#333}
+.tag{height:25px;padding:0 9px;font-size:11.5px;right:-18px}
+</style></head><body>
+
+<!-- labels and the $10 card never move -->
+<div class="pill" style="left:121px;top:380px;width:81px;height:34px;font-size:22px">$10</div>
+<div class="a" style="left:300px;top:253px;width:144px;text-align:right;font-weight:600;font-size:25px;letter-spacing:-.8px;color:var(--ink)">Alex</div>
+<div class="pill" style="left:451px;top:256px;width:91px;height:35px;font-size:22px">$100</div>
+<div class="a" style="left:72px;top:422px;width:260px;height:450px;border-radius:18px;overflow:hidden;background:#1d1b22">
+  <img id="raw" class="a" style="left:0;top:0;width:168px;height:450px">
+</div>
+
+<!-- the $100 card -->
+<div id="card" class="a" style="left:233px;top:300px;width:411px;height:722px;border-radius:30px;overflow:hidden;background:var(--card)">
+  <div id="mainWrap" class="a" style="inset:0;overflow:hidden"><img id="main" class="a cover" style="left:0;top:0;width:411px;height:722px"></div>
+
+  <!-- B: UGC tile cluster -->
+  <div id="cluster" class="a" style="inset:0"></div>
+
+  <!-- C: view counter -->
+  <div id="counter" class="a" style="left:0;top:293px;width:411px;height:50px;display:flex;align-items:center;justify-content:center;gap:8px">
+    <svg width="52" height="40" viewBox="0 0 31 24"><path d="M2 15 C7 4 24 4 29 15" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round"/><circle cx="15.5" cy="15.5" r="6.6" fill="#000"/><circle cx="13.3" cy="13.4" r="2" fill="#fafafa"/></svg>
+    <span id="cnt" style="font-weight:700;font-size:40px;letter-spacing:-1.3px;color:#000">0M</span>
+  </div>
+
+  <!-- D: "then you came to right place" -->
+  <div id="type" class="a" style="top:307px;font-weight:600;font-size:26.5px;letter-spacing:-1.3px;color:#111;white-space:nowrap">then you came to right place</div>
+  <div id="zoom" class="a" style="left:0;top:0;width:411px;height:722px">
+    <div id="zline" class="a" style="left:0;top:303px;white-space:nowrap;font-size:36.5px;letter-spacing:-1.3px">
+      <span style="font-weight:600;color:var(--grey)">then you came to </span><span id="rp" style="font-weight:700;color:#111;position:relative">right place<svg id="ell" class="a" width="250" height="70" viewBox="0 0 250 70" style="left:-27px;top:-13px;transform:scale(.97,1.1);overflow:visible"><path id="ellp" d="M125 6 C190 5 238 17 238 35 C238 54 186 64 122 63 C58 62 10 52 11 34 C12 16 62 6 128 7" fill="none" stroke="var(--orange)" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+    </div>
+  </div>
+
+  <!-- E / G captions on the talking head -->
+  <div id="caps" class="a" style="inset:0"></div>
+  <svg id="arc" class="a" width="411" height="722" style="left:0;top:0;overflow:visible"><path id="arcp" d="M-4 292 C40 238 110 200 170 214 C222 226 246 214 274 170 C306 118 340 76 415 60" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>
+  <div id="fan" class="a" style="inset:0"></div>
+  <div id="inv" class="a" style="left:184px;top:506px;height:24px;border-radius:999px;background:#0a0a0a;overflow:hidden;white-space:nowrap;font-size:11px;font-weight:600;color:#fff;display:flex;align-items:center;padding-left:12px;box-shadow:0 0 0 1px rgba(255,255,255,.35)">
+    <span id="inv1">On</span><span id="inv2" style="margin-left:4px">investment</span></div>
+  <div id="brk" class="a"></div>
+</div>
+
+<!-- F: landscape card + role cards (page coordinates, clipped by nothing) -->
+<div id="stack" class="a" style="left:0;top:0;width:720px;height:1280px;pointer-events:none">
+  <div id="r2" class="role"><div class="in"><img class="cover"></div><div class="pill tag a">Video Editor</div></div>
+  <div id="r1" class="role"><div class="in"><img class="cover"></div><div class="pill tag a">Scriptwriters</div></div>
+  <div id="land" class="a" style="overflow:hidden;background:#222">
+    <img id="landImg" class="a cover" style="left:0;top:0">
+    <div id="lcap" class="lc"></div>
+  </div>
+</div>
+
+<script>
+const N = 567, FPS = 30;
+window.DUR = N / FPS;
+const BAKED = new URLSearchParams(location.search).get('baked') === '1'; // 1 only for plates cut from the reference, which already contain the punch-ins/flashes
+const $ = id => document.getElementById(id);
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const E = {
+  lin: p => p, p2o: p => 1 - (1 - p) ** 2, p3o: p => 1 - (1 - p) ** 3, p2i: p => p * p, p3i: p => p ** 3,
+  expo: p => p >= 1 ? 1 : 1 - 2 ** (-10 * p), io: p => p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2,
+  back: p => { const c = 1.9; return 1 + (c + 1) * (p - 1) ** 3 + c * (p - 1) ** 2; },
+};
+const tw = (n, n0, n1, a, b, e = E.lin) => lerp(a, b, e(clamp((n - n0) / (n1 - n0))));
+// piecewise keyframes [[n, v], ...] (v may be an array), linear between keys
+const K = (keys, n) => {
+  if (n <= keys[0][0]) return keys[0][1];
+  for (let i = 1; i < keys.length; i++) if (n <= keys[i][0]) {
+    const [n0, a] = keys[i - 1], [n1, b] = keys[i], p = (n - n0) / (n1 - n0);
+    return Array.isArray(a) ? a.map((v, j) => lerp(v, b[j], p)) : lerp(a, b, p);
+  }
+  return keys[keys.length - 1][1];
+};
+const show = (el, on) => { el.style.visibility = on ? 'visible' : 'hidden'; };
+const pad = n => String(Math.max(0, Math.min(N - 1, Math.round(n)))).padStart(4, '0');
+
+/* ---------- B: tiles. targets measured at n59, card coords (page - 233,300) ---------- */
+const TILES = [ // id, target x,y, start frame (stagger)
+  ['t3', 44, 265, 30], ['t5', 125, 372, 31], ['t1', 96, 170, 31], ['t6', 231, 350, 32], ['t4', 268, 248, 32], ['t2', 204, 162, 33]];
+const tileEls = {};
+for (const [id] of TILES.slice().reverse()) {
+  const d = document.createElement('div'); d.className = 'tile';
+  d.innerHTML = `<img class="cover">`;
+  $('cluster').appendChild(d); tileEls[id] = d;
+}
+const girl = document.createElement('img'); girl.className = 'cover'; girl.src = 'plates/still/girl.jpg';
+girl.style.display = 'none'; tileEls.t3.appendChild(girl); girl.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover';
+const TW = 106, TH = 110, CX = 214, CY = 316, R = 113;
+
+function cluster(n) {
+  const on = n >= 30 && n < 105; show($('cluster'), on); if (!on) return;
+  const drift = tw(n, 45, 95, 1, .97, E.io);
+  const exitP = tw(n, 93, 105, 0, 1, E.p3i);
+  const gx = drift * lerp(1, .78, exitP), gy = drift * lerp(1, .42, exitP), oy = -16 * exitP, rot = 0; // ring flattens toward its centre (tile content cuts are footage, not motion)
+  const ts = lerp(1, .8, exitP);
+  for (const [id, x, y, s0] of TILES) {
+    const el = tileEls[id]; setSrc(el.firstChild, `plates/tiles/${id}/${pad(n)}.jpg`);
+    let cx = x + TW / 2, cy = y + TH / 2, w = TW, h = TH, sc = 1, op = 1;
+    if (id === 't3') { // the girl's 9:16 card shrinks into its tile (n30-n40), left edge anchored
+      const r = K([[30, [36, 98, 257, 458]], [31, [36, 160, 203, 347]], [32, [37, 201, 168, 256]], [33, [38, 222, 140, 200]],
+                   [35, [41, 248, 115, 135]], [40, [44, 265, 106, 110]]], n);
+      cx = r[0] + r[2] / 2; cy = r[1] + r[3] / 2; w = r[2]; h = r[3];
+      girl.style.opacity = tw(n, 33, 38, 1, 0);
+    } else { // tiles fan out from behind the girl clockwise round the ring to their slot (all arrive together)
+      const a1 = Math.atan2(cy - CY, cx - CX), a0 = Math.PI * 178 / 180;
+      let da = a1 - a0; while (da < 0) da += 2 * Math.PI;
+      const p = E.p3o(clamp((n - 31) / 31)), a = a0 + da * p;
+      cx = CX + R * Math.cos(a); cy = CY + R * Math.sin(a);
+      sc = id === 't2' ? lerp(1.3, 1, E.p2o(clamp((n - 31) / 26))) : 1;
+      op = n >= s0 ? 1 : 0;
+    }
+    if (rot) { const a = Math.atan2(cy - CY, cx - CX) + rot, r = Math.hypot(cx - CX, cy - CY); cx = CX + r * Math.cos(a); cy = CY + r * Math.sin(a); }
+    cx = CX + (cx - CX) * gx; cy = CY + oy + (cy - CY) * gy;
+    el.style.cssText += `;left:${cx - w / 2}px;top:${cy - h / 2}px;width:${w}px;height:${h}px;opacity:${op};transform:scale(${sc * (id === 't3' && n < 40 ? 1 : ts * drift)});border-radius:${id === 't3' ? tw(n, 30, 40, 8, 14) : 14}px`;
+  }
+}
+
+/* ---------- C: counter 0M -> 35M ---------- */
+function counter(n) {
+  const on = n >= 105 && n < 150; show($('counter'), on); if (!on) return;
+  const v = Math.floor(K([[105, 0], [107, 1.4], [108, 2], [110, 4], [116, 9], [120, 13], [135, 25], [147, 35]], n) + .3);
+  $('cnt').textContent = v + 'M';
+  const el = $('counter');
+  el.style.transform = `translateX(${K([[109, -15], [139, -6], [144, -8], [149, -34]], n)}px) scale(${K([[105, 1.5], [107, 1.42], [108, 1.15], [110, 1.08], [116, 1.04], [125, 1]], n)})`;
+  el.style.opacity = K([[105, .3], [107, .4], [108, 1]], n); el.style.filter = `blur(${K([[105, 2.5], [107, 2], [108, 0]], n)}px)`;
+}
+
+/* ---------- D: typed line, then the zoomed "right place" with the ellipse ---------- */
+const ellLen = 520;
+function rightPlace(n) {
+  const t1 = n >= 152 && n < 167; show($('type'), t1);
+  if (t1) {
+    const el = $('type'), p = clamp((n - 151) / 15);
+    el.style.left = tw(n, 152, 166, 62, 18, E.p2o) + 'px';
+    const edge = p * 390;
+    el.style.webkitMaskImage = `linear-gradient(90deg,#000 ${edge - 28}px,transparent ${edge}px)`;
+  }
+  const t2 = n >= 167 && n < 195.5; show($('zoom'), t2);
+  if (t2) {
+    const right = K([[167, 373], [170, 346], [174, 323], [179, 308], [189, 294], [195, 291]], n), dy = tw(n, 185, 195, 0, -38, E.p2i);
+    $('zline').style.transform = `translate(${right - $('zline').offsetWidth}px,${dy}px)`;
+    $('ellp').style.strokeDasharray = ellLen; $('ellp').style.strokeDashoffset = ellLen * (1 - K([[167, 0], [168, .05], [170, .5], [172, 1]], n));
+  }
+}
+
+/* ---------- E/G: captions on the talking head ---------- */
+// [text, line ('s' small | 'b' big), frame in, frame out]
+const CAPS = [
+  [[['If ', 's', 2], ["you're", 's', 4]], [['LOOKING ', 'b', 4], ['FOR', 'b', 7]], 0, 27],
+  [[["I'm ", 'm', 196], ['Sam', 'm', 198]], [], 195, 216],
+  [[['and ', 's', 217], ['I ', 's', 219], ['take', 's', 221]], [['PRIDE', 'b', 228]], 216, 245],
+  [[['in ', 's', 246], ['producing', 's', 249]], [['VIDEOS', 'b', 250]], 245, 288],
+  [[['an ', 's', 290], ['astounding', 's', 291]], [['RETURN', 'b', 290]], 289, 339],
+  [[['to ', 's', 493], ['ensure', 's', 495]], [['TOP ', 'b', 496], ['QUALITY', 'b', 499]], 492, 532],
+  [[['on ', 's', 532], ['time', 's', 534]], [['DELIVERY', 'b', 537]], 532, N],
+];
+const capEls = CAPS.map(([s, b]) => {
+  const g = document.createElement('div'); g.className = 'a'; g.style.inset = '0';
+  const mk = (words, cls, top) => {
+    const line = document.createElement('div'); line.className = 'cap ' + cls; line.style.top = top + 'px';
+    words.forEach(w => { const sp = document.createElement('span'); sp.className = 'w'; sp.textContent = w[0]; w.el = sp; line.appendChild(sp); });
+    g.appendChild(line); return line;
+  };
+  const small = s.length && s[0][1] === 'm' ? mk(s, 'sm', 476) : mk(s, 'sm', 470);
+  if (s.length && s[0][1] === 'm') small.style.fontSize = '24px';
+  mk(b, 'bg', 489);
+  $('caps').appendChild(g); return g;
+});
+function captions(n) {
+  CAPS.forEach(([s, b, n0, n1], i) => {
+    const g = capEls[i], on = n >= n0 && n < n1; show(g, on); if (!on) return;
+    const out = tw(n, n1 - 2, n1, 1, 0);
+    for (const w of s) { // small words pop up
+      const p = E.p3o(clamp((n - w[2]) / 4)), vis = n >= w[2];
+      w.el.style.opacity = vis ? p * out : 0;
+      w.el.style.transform = `translateY(${lerp(7, 0, p)}px) scale(${lerp(.7, 1, p)})`;
+      w.el.style.filter = `blur(${lerp(3, 0, p)}px)`;
+    }
+    for (const w of b) { // big words land from larger and blurred
+      const p = E.p3o(clamp((n - w[2]) / 5)), vis = n >= w[2];
+      w.el.style.opacity = vis ? p * out : 0;
+      w.el.style.transform = `scale(${lerp(1.5, 1, p)})`;
+      w.el.style.filter = `blur(${lerp(6, 0, p)}px)`;
+    }
+    if (i === 2 && n >= 240) s.forEach(w => w.el.style.opacity = tw(n, 240, 243, 1, 0)); // "and I take" leaves before PRIDE
+  });
+  // "I'm Tristan" corner marks
+  const bOn = n >= 199 && n < 216; show($('brk'), bOn);
+  if (bOn) { const p = E.p3o(clamp((n - 199) / 5)); $('brk').style.cssText += `;left:${152 - 6 * (1 - p)}px;top:${472 - 4 * (1 - p)}px;width:${108 + 12 * (1 - p)}px;height:${32 + 8 * (1 - p)}px;opacity:${p}`; }
+  // the arc for "an astounding RETURN"
+  const aOn = n >= 283 && n < 339; show($('arc'), aOn);
+  if (aOn) { const L = 560; $('arcp').style.strokeDasharray = L; $('arcp').style.strokeDashoffset = tw(n, 283, 297, L, 0, E.p2o); }
+  // "On investment" pill
+  const iOn = n >= 310 && n < 339; show($('inv'), iOn);
+  if (iOn) { $('inv').style.width = tw(n, 310, 316, 24, 122, E.p3o) + 'px'; $('inv1').style.opacity = tw(n, 313, 315, 0, 1); $('inv2').style.opacity = tw(n, 316, 319, 0, 1); }
+  // fanned cards under "VIDEOS"
+  const fOn = n >= 249 && n < 288; show($('fan'), fOn);
+  if (fOn) FAN.forEach(([el, x, y, r, s0]) => {
+    const p = E.back(clamp((n - s0) / 8));
+    el.style.cssText += `;left:${x}px;top:${y + 60 * (1 - p)}px;transform:rotate(${r * p}deg) scale(${lerp(.6, 1, clamp(p))});opacity:${clamp((n - s0) / 3)}`;
+  });
+}
+const FAN = [['fan1', 110, 542, -14, 249], ['fan2', 172, 536, -3, 251], ['fan3', 232, 546, 12, 253]].map(([id, x, y, r, s0]) => {
+  const d = document.createElement('div'); d.className = 'tile';
+  d.style.cssText = 'width:72px;height:104px;border:3px solid #fff;border-radius:10px';
+  d.innerHTML = `<img class="cover" src="plates/still/${id}.jpg">`; $('fan').appendChild(d); return [d, x, y, r, s0];
+});
+const BRK = $('brk'); BRK.innerHTML = [[0, 0], [1, 0], [0, 1], [1, 1]].map(([x, y]) =>
+  `<div class="a" style="${x ? 'right' : 'left'}:-3px;${y ? 'bottom' : 'top'}:-3px;width:6px;height:6px;border-radius:2px;background:var(--orange)"></div>`).join('');
+
+/* ---------- F: landscape card, role cards, expand back ---------- */
+const LCAPS = [[[['In ', 344], ['order ', 346], ['to ', 350], ['consistently', 352]], 343, 373],
+               [[['get ', 375], ['these ', 378], ['results', 380]], 374, 399],
+               [[['I ', 404], ['build ', 406], ['a ', 409], ['team ', 412], ['of', 420]], 403, 476]];
+function landCard(n) {
+  const on = n >= 338 && n < 493; show($('land'), on); show($('mainWrap'), !(n >= 340 && n < 493) && !(n >= 30 && n < 195));
+  // whole-card -> landscape (linear, n338-n349), then a squash-and-stretch on the height
+  let x, y, w, h;
+  if (n < 349) [x, y, w, h] = K([[338, [233, 300, 411, 722]], [349, [278, 580, 323, 152]]], n);
+  else {
+    x = 278; w = 323;
+    h = K([[349, 152], [350, 130], [351, 118], [352, 114], [353, 117], [354, 124], [355, 133], [356, 142], [357, 150], [358, 155], [359, 159], [361, 160], [363, 156], [365, 153], [369, 151]], n);
+    const top = K([[349, 580], [419, 580], [421, 557], [423, 520], [425, 502], [427, 495], [429, 494], [431, 496], [435, 499], [445, 497],
+                   [451, 490], [453, 474], [455, 452], [457, 441], [459, 436], [461, 434], [466, 436]], n);
+    y = top + 76 - h / 2;
+    if (n >= 476) { const p = E.p3i(clamp((n - 476) / 17)); [x, y, w, h] = [lerp(278, 233, p), lerp(436, 300, p), lerp(323, 411, p), lerp(152, 722, p)]; }
+  }
+  const L = $('land');
+  L.style.cssText += `;left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${n < 349 ? lerp(30, 20, (n - 338) / 11) : n >= 475 ? lerp(20, 30, clamp((n - 475) / 18)) : 20}px`;
+  const li = $('landImg');
+  const src = n < 349 ? 'plates/land/' + pad(349) + '.jpg' : n < 476 ? 'plates/land/' + pad(n) + '.jpg' : 'plates/main/' + pad(n) + '.jpg';
+  setSrc(li, src); li.style.width = w + 'px'; li.style.height = h + 'px';
+  li.style.objectFit = 'cover';
+  // captions in the landscape card
+  const lc = $('lcap'); let txt = '';
+  for (const [words, n0, n1] of LCAPS) if (n >= n0 && n < n1)
+    txt = words.map(([t, s0]) => `<span class="w" style="opacity:${clamp((n - s0 + 1) / 3)};${t === 'consistently' ? 'color:#ffc9a1' : ''}">${t}</span>`).join('');
+  lc.innerHTML = txt; lc.style.opacity = n < 475 ? 1 : 0;
+  // role cards flip up from below (squashed in Y, wider in X, overshoot)
+  role($('r1'), n, 422, [[422, [760, 23, 1.13]], [424, [701, 62, 1.06]], [426, [674, 81, 1.03]], [428, [655, 99, .99]], [430, [653, 103, .98]], [434, [661, 98, 1]], [444, [660, 96, 1]],
+                         [451, [653, 96, 1]], [453, [636, 96, 1]], [455, [615, 96, 1]], [457, [605, 96, 1]], [459, [600, 96, 1]], [461, [598, 96, 1]], [466, [600, 96, 1]]]);
+  role($('r2'), n, 453, [[453, [816, 24, 1.13]], [455, [753, 63, 1.06]], [457, [723, 82, 1.03]], [459, [699, 100, .99]], [461, [695, 102, .98]], [466, [701, 97, 1]]]);
+}
+function role(el, n, n0, keys) {
+  const on = n >= n0 && n < 493; show(el, on); if (!on) return;
+  setSrc(el.querySelector('img'), `plates/${el.id === 'r1' ? 'script' : 'editor'}/${pad(n)}.jpg`);
+  const [top, h, sx] = K(keys, n);
+  el.style.cssText += `;left:${278 + 323 * (1 - sx) / 2}px;top:${top}px;width:${323 * sx}px;height:${h}px;filter:blur(${tw(n, n0, n0 + 4, 3, 0)}px)`;
+  el.querySelector('.tag').style.top = (h / 2 - 8.5) + 'px';
+}
+
+/* ---------- plates ---------- */
+const pending = [];
+function setSrc(img, src) { if (img.getAttribute('src') !== src) { img.src = src; pending.push(img.decode().catch(() => {})); } }
+
+function paint(n) {
+  setSrc($('raw'), 'plates/raw/' + pad(n) + '.jpg');
+  setSrc($('main'), 'plates/main/' + pad(n) + '.jpg');
+  if (!BAKED) { // punch-ins and flashes on the talking head
+    const sc = n < 30 ? K([[0, 1.25], [6, 1], [26, 1], [29, .9]], n) : n < 210 ? K([[195, 1.3], [201, 1]], n) : K([[287, 1], [289, 1.18], [295, 1]], n);
+    const bl = n < 30 ? K([[0, 6], [6, 0], [26, 0], [29, 8]], n) : n < 210 ? K([[195, 5], [200, 0]], n) : K([[287, 0], [289, 7], [294, 0]], n);
+    const br = n < 30 ? K([[26, 1], [29, 1.8]], n) : n < 210 ? 1 : K([[287, 1], [289, 1.7], [294, 1]], n);
+    $('main').style.transform = `scale(${sc})`; $('main').style.filter = `blur(${bl}px) brightness(${br})`;
+  }
+  cluster(n); counter(n); rightPlace(n); captions(n); landCard(n);
+}
+window.seek = async t => { const n = Math.round(t * FPS * 1000) / 1000; paint(n); await Promise.all(pending.splice(0)); };
+window.ready = (async () => { await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode().catch(() => {}))); await window.seek(0); })();
+</script>
+</body></html>
