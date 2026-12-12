@@ -60,24 +60,24 @@ html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#000;fon
   <svg id="arcs" class="a" width="1280" height="720" style="left:0;top:0;overflow:visible"><g id="arcg" fill="none" stroke-width="7" stroke-linecap="round">
     <circle r="470" stroke="#f3ef9c"/><circle r="492" stroke="#bdeeaa" stroke-width="4"/><circle r="512" stroke="#f4b7c4" stroke-width="3"/><circle r="540" stroke="#9fc9f0" stroke-width="2"/></g></svg>
   <div id="cam5" class="a" style="left:0;top:0;width:1280px;height:720px;transform-origin:0 0">
-    <div id="pill" class="a" style="height:52px;border-radius:14px;background:#1a8fd8;box-shadow:0 18px 34px rgba(26,143,216,.35);overflow:hidden;z-index:3;white-space:nowrap">
-      <div id="pillNav" style="position:absolute;left:22px;top:0;height:52px;display:flex;align-items:center;gap:26px;color:#fff;font-weight:600;font-size:13px">
+    <div id="pill" class="a" style="height:74px;border-radius:14px;background:#1a8fd8;box-shadow:0 18px 34px rgba(26,143,216,.35);overflow:hidden;z-index:3;white-space:nowrap">
+      <div id="pillNav" style="position:absolute;left:24px;top:0;height:74px;display:flex;align-items:center;gap:30px;color:#fff;font-weight:600;font-size:15px">
         <svg id="pillLogo" width="26" height="26" viewBox="-32 -32 64 64"><g transform="rotate(45)"><rect x="-14" y="-29" width="28" height="28" rx="5" fill="#e3173e"/><rect x="-14" y="1" width="28" height="28" rx="5" fill="#fff"/><circle cx="0" cy="-15" r="4.6" fill="#fff"/><circle cx="-6" cy="15" r="4.6" fill="#0b6aa2"/><circle cx="6" cy="15" r="4.6" fill="#0b6aa2"/></g></svg>
         <span style="line-height:1.05">Order<br>online</span><span>Menus</span><span>Promos</span><span>Stores</span></div></div>
-    <div id="webcard" class="card" style="left:370px;top:170px;width:540px;height:350px;border-radius:16px">
-      <div class="a" style="left:0;top:0;width:540px;height:52px;background:#1a8fd8;display:flex;align-items:center;gap:26px;padding-left:22px;color:#fff;font-weight:600;font-size:13px">
+    <div id="webcard" class="card" style="left:371px;top:166px;width:541px;height:370px;border-radius:16px">
+      <div class="a" style="left:0;top:0;width:541px;height:74px;background:#1a8fd8;display:flex;align-items:center;gap:30px;padding-left:24px;color:#fff;font-weight:600;font-size:15px">
         <svg width="26" height="26" viewBox="-32 -32 64 64"><g transform="rotate(45)"><rect x="-14" y="-29" width="28" height="28" rx="5" fill="#e3173e"/><rect x="-14" y="1" width="28" height="28" rx="5" fill="#fff"/><circle cx="0" cy="-15" r="4.6" fill="#fff"/><circle cx="-6" cy="15" r="4.6" fill="#0b6aa2"/><circle cx="6" cy="15" r="4.6" fill="#0b6aa2"/></g></svg>
         <span style="line-height:1.05">Order<br>online</span><span>Menus</span><span>Promos</span><span>Stores</span></div>
-      <div class="a" style="left:12px;top:62px;width:330px;height:276px;border-radius:10px;background:linear-gradient(160deg,#1f9ae6,#0b6aa2);overflow:hidden">
+      <div class="a" style="left:12px;top:84px;width:330px;height:274px;border-radius:10px;background:linear-gradient(160deg,#1f9ae6,#0b6aa2);overflow:hidden">
         <div class="a" style="left:16px;top:16px;font-weight:900;font-size:30px;line-height:.95;color:#fff;letter-spacing:-.02em;transform:rotate(-4deg)">THE BIG<br><span style="color:#ffd84a">TABLE DEAL</span></div>
         <div class="a" style="left:18px;top:98px;background:#e3173e;color:#fff;font-weight:900;font-size:13px;padding:5px 9px;border-radius:6px">2 LARGE + SIDES</div>
         <img class="disc" src="plates/pz_pep.png" style="left:120px;top:96px;width:200px;height:200px">
         <div class="a" style="left:250px;top:14px;background:#e3173e;color:#fff;font-weight:900;font-size:12px;padding:4px 8px;border-radius:5px;transform:rotate(6deg)">NEW</div>
       </div>
-      <div class="a" style="left:352px;top:62px;width:176px;height:134px;border-radius:10px;overflow:hidden;background:#c4122f">
+      <div class="a" style="left:352px;top:84px;width:177px;height:133px;border-radius:10px;overflow:hidden;background:#c4122f">
         <img src="plates/photo2.jpg" style="position:absolute;left:-40px;top:0;height:134px">
         <div class="a" style="left:8px;top:8px;background:#fff;color:#c4122f;font-weight:900;font-size:10px;padding:3px 6px;border-radius:4px">BUY 1 GET 1</div></div>
-      <div class="a" style="left:352px;top:204px;width:176px;height:134px;border-radius:10px;overflow:hidden;background:#1a8fd8">
+      <div class="a" style="left:352px;top:225px;width:177px;height:133px;border-radius:10px;overflow:hidden;background:#1a8fd8">
         <div class="a" style="left:10px;top:10px;color:#fff;font-weight:900;font-size:14px;line-height:1">DOUBLE<br>DELICIOUS<br><span style="color:#ffd84a">PAN PIZZA</span></div>
         <img class="disc" src="plates/pz_mush.png" style="left:70px;top:46px;width:110px;height:110px"></div>
     </div>
@@ -276,12 +276,15 @@ function paint(t) {
     const on4 = t >= CUT.pizzas; show($('cam4'), on4);
     if (on4) {
       if (t < CUT.zoom) {     // two pizzas spin in, bar between them
-        const a = P(t, CUT.pizzas + .03, .24, EZ.o3), spin = EZ.o3(clamp((t - CUT.pizzas) / .55)), push = 1 + .07 * P(t, 3.97, .4, EZ.sine);
-        $('cam4').style.transform = `translate(640px,330px) scale(${push}) translate(-640px,-330px)`; $('cam4').style.filter = '';
-        const rotL = -620 * (1 - spin) - 25 * (t - 3.75), rotR = 620 * (1 - spin) + 25 * (t - 3.75);
-        place($('pzL'), lerp(610, 430, a), lerp(345, 260, a), lerp(.12, 1.42, a), rotL); place($('pzR'), lerp(670, 930, a), lerp(360, 330, a), lerp(.11, 1.36, a), rotR);
-        const sm = (1 - spin) * 5; $('pzL').style.filter = $('pzR').style.filter = `blur(${sm}px)`;
-        const b = P(t, 3.9, .3, EZ.o3); Object.assign($('bar').style, { left: '460px', top: '268px', width: lerp(120, 560, b) + 'px', opacity: b });
+        $('cam4').style.transform = ''; $('cam4').style.filter = '';
+        // measured per frame in the reference (centre x, centre y, radius)
+        const KL = [[3.73, [612, 352, 6]], [3.767, [608, 351, 27]], [3.8, [575, 343, 54]], [3.833, [527, 330, 94]], [3.867, [469, 316, 141]], [3.9, [423, 302, 179]], [3.933, [395, 295, 201]], [3.967, [379, 291, 213]], [4.0, [372, 288, 218]], [4.1, [371, 286, 218]], [4.2, [364, 285, 219]], [4.333, [347, 284, 219]]];
+        const KR = [[3.73, [680, 368, 5]], [3.767, [678, 368, 25]], [3.8, [718, 375, 53]], [3.833, [774, 385, 92]], [3.867, [843, 398, 138]], [3.9, [897, 407, 174]], [3.933, [931, 414, 194]], [3.967, [948, 419, 202]], [4.0, [956, 418, 204]], [4.1, [963, 419, 204]], [4.2, [945, 414, 205]], [4.333, [926, 412, 205]]];
+        const kv = (K, j) => spline(K.map(([tt, v]) => [tt, v[j]]), t);
+        const spinL = 260 * (1 - EZ.o3(clamp((t - 3.75) / .3))) + 45 * (t - 3.75), spinR = -spinL;   // fast spin settling into the measured 45 deg/s
+        place($('pzL'), kv(KL, 0), kv(KL, 1), kv(KL, 2) * 2 / 300, spinL); place($('pzR'), kv(KR, 0), kv(KR, 1), kv(KR, 2) * 2 / 300, spinR);
+        $('pzL').style.filter = $('pzR').style.filter = '';
+        const b = P(t, 3.9, .3, EZ.o3); Object.assign($('bar').style, { left: '520px', top: '300px', width: lerp(120, 440, b) + 'px', opacity: b });
         $('q').textContent = '';
       } else {                // big push-in: left pizza huge, bar types and the camera tracks the caret
         const qtxt = "World's largest & best pizza in Kenya", q0 = at("world's"), q1 = at('kenya') + .25;
@@ -314,19 +317,28 @@ function paint(t) {
     show($('pzEdge'), t < 6.3); $('pzEdge').style.transform = `translateX(${lerp(-80, -760, ep)}px) rotate(${40 * ep}deg)`; setHB(gEdge(), 30 * (1 - ep) + 6, 0);
     const ac = P(t, CUT.site + .02, .3, EZ.o2); show($('arcs'), t < 6.35);
     $('arcg').setAttribute('transform', `translate(${lerp(420, -260, ac)},360)`); $('arcs').style.opacity = 1 - P(t, 6.2, .14);
-    const pin = P(t, 6.08, .22, EZ.expo), pw = P(t, 6.14, .24, EZ.o3), lift = P(t, 6.42, .16, EZ.io3), unf = P(t, 6.47, .26, EZ.o3);
-    show($('pill'), t >= 6.08 && t < 6.62);
-    const W5 = lerp(140, 540, pw);
-    Object.assign($('pill').style, { width: W5 + 'px', left: lerp(1000, 370 + (540 - W5) / 2, pin) - (1 - pw) * 0 + 'px', top: lerp(319, 170, lift) + 'px', borderRadius: lerp(14, 16, lift) + 'px ' + lerp(14, 16, lift) + 'px ' + lerp(14, 0, unf) + 'px ' + lerp(14, 0, unf) + 'px' });
-    $('pillNav').style.opacity = P(t, 6.2, .12); $('pillLogo').style.transform = `scale(${EZ.back(clamp((t - 6.36) / .16))})`;
-    setHB(gPill(), 36 * (1 - pin), 0);
+    // measured screen boxes (reference), converted to card space: x = 640 + (sx - 640) / 1.45, y = 345 + (sy - 360) / 1.45
+    const X = v => 640 + (v - 640) / 1.45, Y = v => 345 + (v - 360) / 1.45;
+    const barL = spline([[6.05, 1073], [6.1, 872], [6.13, 757], [6.17, 643], [6.2, 529], [6.23, 414], [6.27, 300], [6.3, 234], [6.33, 200], [6.37, 188], [6.4, 188], [6.43, 201], [6.47, 222], [6.5, 245], [6.53, 251], [6.73, 250], [6.8, 234], [6.9, 230], [7.0, 240], [7.1, 246], [7.2, 244], [7.33, 240]], t);
+    const barR = spline([[6.05, 1073], [6.47, 1070], [6.53, 1061], [6.6, 1046], [6.67, 1037], [6.73, 1035], [7.0, 1040], [7.33, 1039]], t);
+    const top = spline([[6.05, 300], [6.47, 302], [6.5, 284], [6.53, 244], [6.57, 204], [6.6, 164], [6.63, 125], [6.67, 110], [6.7, 102], [6.73, 100], [6.8, 106], [6.9, 125], [7.0, 131], [7.1, 124], [7.2, 112], [7.33, 84]], t);
+    const bot = spline([[6.05, 407], [6.47, 406], [6.5, 406], [6.53, 453], [6.57, 502], [6.6, 552], [6.63, 602], [6.67, 623], [6.7, 634], [6.73, 637], [6.8, 632], [6.9, 609], [7.0, 598], [7.1, 604], [7.2, 603], [7.33, 573]], t);
+    const L5 = X(barL), R5 = X(barR), T5 = Y(top), B5 = Y(bot);
+    show($('pill'), t >= 6.07 && t < 6.5);
+    Object.assign($('pill').style, { left: L5 + 'px', width: Math.max(0, R5 - L5) + 'px', top: T5 + 'px', borderRadius: '14px' });
+    $('pillNav').style.opacity = P(t, 6.17, .12); $('pillLogo').style.transform = `scale(${EZ.back(clamp((t - 6.33) / .16))})`;
+    setHB(gPill(), 0, 0);
     show($('webcard'), t >= 6.47);
-    const bounce = t < 6.6 ? 1 : spline([[6.6, 1], [6.67, 1.035], [6.76, .992], [6.86, 1.004], [6.95, 1]], t);
-    $('webcard').style.clipPath = `inset(0 0 ${100 - 100 * unf}% 0 round 16px)`; $('webcard').style.opacity = 1; $('webcard').style.filter = `blur(${3 * (1 - unf)}px)`;
-    $('webcard').style.transformOrigin = '50% 0'; $('webcard').style.transform = `scale(${bounce})`;
-    // camera: settle, zoom into the nav, pan down the hero, pull back
+    // the card opens from the header line (clip), width follows the bar, height beyond the open card is a slight tilt-back
+    const w5 = R5 - L5, open = t < 6.73, hFull = 370 * w5 / 541;
+    const clipT = open ? 0 : 0, clipB = open ? Math.max(0, 100 - 100 * (B5 - T5) / hFull) : 0;
+    const tilt = open ? 0 : Math.acos(clamp((B5 - T5) / hFull, .5, 1)) * 180 / Math.PI;
+    $('webcard').style.clipPath = `inset(0 0 ${clipB}% 0 round 16px)`; $('webcard').style.filter = '';
+    $('webcard').style.transformOrigin = '50% 50%';
+    const cy5 = open ? T5 + hFull / 2 : (T5 + B5) / 2;
+    $('webcard').style.transform = `perspective(1400px) translate(${(L5 + R5) / 2 - 641.5}px,${cy5 - 351}px) scale(${w5 / 541}) rotateX(${tilt}deg)`;
     let cam, bl = 0;
-    if (t < 7.33) { const k = 1.45 * (1 + .07 * P(t, 6.7, .63, EZ.sine)), fx = lerp(640, 655, P(t, 6.7, .63, EZ.sine)); cam = `translate(${640 - fx * k}px,${360 - 345 * k}px) scale(${k})`; }
+    if (t < 7.33) { const k = 1.45; cam = `translate(${640 - 640 * k}px,${360 - 345 * k}px) scale(${k})`; }
     else if (t < 8.05) { const pan = P(t, 7.4, .62, EZ.io3), k = 3.6, fy = lerp(262, 330, pan), fx = lerp(610, 580, pan); cam = `translate(${640 - fx * k}px,${360 - fy * k}px) scale(${k})`; bl = 8 * Math.sin(Math.PI * pan); }
     else { const k = 2.7; cam = `${zoomT('s5', t, 8.07)} translate(${640 - 640 * k}px,${360 - 290 * k}px) scale(${k})`; bl = 9 * P(t, 8.4, .25, EZ.i2); if (t > 8.57) cam = `translate(640px,345px) scale(${lerp(1, .55, P(t, 8.57, .13, EZ.i2))}) translate(-640px,-345px) ` + cam; }
     $('site').style.opacity = 1 - P(t, 8.6, .1, EZ.io2);
