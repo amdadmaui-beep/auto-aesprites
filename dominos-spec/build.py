@@ -95,6 +95,43 @@ def word(s, kind, size, color, track=0.0):
     return im.crop((bb[0], 0, bb[2], im.height))
 
 
+@lru_cache(None)
+def key_word(s, size, col):
+    """Highlighted word: heavy condensed caps (Anton), vertical gradient into the accent colour, accent glow."""
+    f = ImageFont.truetype(os.path.join(POP, "Anton-Regular.ttf"), int(size * 1.12))
+    s = s.upper()
+    asc, desc = f.getmetrics()
+    w = int(f.getlength(s)) + 16; h = asc + desc + 8
+    m = Image.new("L", (w, h), 0); ImageDraw.Draw(m).text((8, 4), s, font=f, fill=255)
+    hi = tuple(int(c + (255 - c) * 0.72) for c in col)
+    g = np.linspace(0, 1, h)[:, None, None] ** 1.3
+    grad = (np.array(hi, np.float32) * (1 - g) + np.array(col, np.float32) * g).repeat(w, 1)
+    fill = Image.fromarray(np.dstack([grad, np.asarray(m, np.float32)]).astype(np.uint8), "RGBA")
+    pad = 40
+    out = Image.new("RGBA", (w + 2 * pad, h + 2 * pad), (0, 0, 0, 0))
+    solid = Image.new("RGBA", (w, h), col + (0,)); solid.putalpha(m)
+    for r, a in ((18, 0.85), (6, 0.7)):
+        gl = Image.new("RGBA", out.size, (0, 0, 0, 0)); gl.alpha_composite(solid, (pad, pad))
+        gl = gl.filter(ImageFilter.GaussianBlur(r)); ga = np.asarray(gl).astype(np.float32); ga[..., 3] *= a
+        out.alpha_composite(Image.fromarray(ga.astype(np.uint8)))
+    out.alpha_composite(fill, (pad, pad))
+    return out, pad, asc
+
+
+@lru_cache(None)
+def char_img(c, kind, size, color):
+    """One letter at its true advance (no bbox crop), so per-letter layout keeps the font's spacing."""
+    f = font(kind, size); asc, desc = f.getmetrics()
+    im = Image.new("RGBA", (int(f.getlength(c)) + 12, asc + desc + 8), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((4, 4), c, font=f, fill=tuple(color) + (255,))
+    return im
+
+
+def expo(t):
+    t = clamp(t)
+    return 1.0 if t >= 1 else 1 - 2 ** (-10 * t)
+
+
 def place(base, im, x, y, alpha=1.0, scale=1.0, blur=0.0, rot=0.0, anchor="lt", hblur=0):
     if alpha <= 0.004 or scale <= 0.005:
         return
@@ -361,19 +398,35 @@ class Ad:
             est = sum(f.getlength(w) for _, w in words) + size * 0.26 * (len(words) - 1) + 16 * len(words)
             if est > W - 240:
                 size = max(40, int(size * (W - 240) / est))
-        ims = []
+        f = font(kind, size)
+        items = []
         for s, w in words:
-            c = keycol if w.lower().strip(".,!?") in keys else color
-            ims.append((s, word(w, kind, size, c)))
+            if w.lower().strip(".,!?") in keys:
+                im, pad, ka = key_word(w.strip(".,!?"), size, keycol)
+                items.append((s, w, (im, ka), pad, im.width - 2 * pad - 16))
+            else:
+                items.append((s, w, None, 0, int(sum(f.getlength(c) - size * 0.012 for c in w))))
         sp = size * 0.26
-        total = sum(im.width for _, im in ims) + sp * (len(ims) - 1)
+        total = sum(it[4] for it in items) + sp * (len(items) - 1)
         if center:
             x = x - total / 2
-        for s, im in ims:
-            p = ease_out(prog(t, s - 0.04, dur))
-            if p > 0:
-                place(base, im, x + (1 - p) * 18, y, alpha=p, blur=(1 - p) * 6)
-            x += im.width + sp
+        h0 = sum(f.getmetrics()) + 8
+        for s, w, im, pad, wd in items:
+            if im is not None:      # key word: whole word lands with a blur-focus scale-in
+                p = expo((t - s + 0.02) / 0.42)
+                im, ka = im
+                if p > 0:   # baseline-aligned with the regular words
+                    top = y + f.getmetrics()[0] - ka - pad
+                    place(base, im, x - 8 + wd / 2 + 8, top + im.height / 2 - (1 - p) * 10, alpha=clamp(p * 1.6), scale=1.25 - 0.25 * p,
+                          blur=(1 - p) * 9, anchor="c")
+            else:                   # other words: letters rise in one by one
+                cx = x
+                for j, ch in enumerate(w):
+                    p = expo((t - s + 0.03 - j * 0.022) / 0.34)
+                    if p > 0 and ch.strip():
+                        place(base, char_img(ch, kind, size, color), cx - 4, y + (1 - p) * 16, alpha=clamp(p * 1.5), blur=(1 - p) * 7)
+                    cx += f.getlength(ch) - size * 0.012
+            x += wd + sp
         return total
 
     # ---- scenes ------------------------------------------------------------------------------
@@ -589,7 +642,7 @@ class Ad:
             if -0.1 <= d < 0.13:
                 kk = 1 - abs(d) / (0.1 if d < 0 else 0.13)
                 a = np.roll(cv2.blur(a, (int(1 + 160 * kk) | 1, 1)), int(W * 0.18 * kk * (-1 if d < 0 else 1)), axis=1)
-        rng = np.random.default_rng(fi)
+        rng = np.random.default_rng(int(round(fi * 8)))
         a = a + rng.standard_normal(a.shape[:2]).astype(np.float32)[..., None] * 2.2
         return np.clip(a, 0, 255).astype(np.uint8)
 
@@ -644,8 +697,12 @@ def _init(work):
     A = Ad(work)
 
 
+SUB = 4   # sub-frames per output frame, spread over a 180-degree shutter (motion blur)
+
+
 def _frame(fi):
-    return A.frame(fi).tobytes()
+    acc = sum(A.frame(max(0.0, fi - k * 0.5 / SUB)).astype(np.float32) for k in range(SUB))
+    return (acc / SUB).round().astype(np.uint8).tobytes()
 
 
 def render(work, voice=None, music=None, start=0.0, only=None):
