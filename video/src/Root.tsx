@@ -1,4 +1,8 @@
+import { GeminiAskComposition } from "./GeminiAsk";
+import { CursorAskComposition } from "./CursorAsk";
+import { AveLogo3DComposition } from "./ave/Logo3D";
 import { CarrellPirateJoesComposition } from "./CarrellPirateJoes";
+import { KeithAmanComposition } from "./KeithAman";
 import { AveBrandCardComposition } from "./ave/BrandCard";
 import { DuragFaucetsComposition } from "./DuragFaucets";
 import { RedDoorWarehouseComposition } from "./RedDoorWarehouse";
@@ -91,6 +95,10 @@ export const RemotionRoot: React.FC = () => {
       <DuragFaucetsComposition />
       <RedDoorWarehouseComposition />
       <CarrellPirateJoesComposition />
+      <KeithAmanComposition />
+      <AveLogo3DComposition />
+      <CursorAskComposition />
+      <GeminiAskComposition />
       <AveHighlightStills />
     </>
   );

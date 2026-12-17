@@ -42,7 +42,7 @@ connectors, then the local setup steps. Check what's already installed before su
 
 ## Skills in this repo
 
-`.claude/skills/` holds all the user's skills (58), so they load in any session on this repo.
+`.claude/skills/` holds all the user's skills (63), so they load in any session on this repo.
 See `.claude/skills/README.md` for sources and licenses. The repo is private; keep it private.
 Plugins that need a service sign-in are listed in `MIGRATION.md`.
 "Jackie style" / "Jackie editing style" means the `jackie-edit-style` skill: the user's signature
@@ -50,6 +50,8 @@ style for vertical stand-up clips.
 "AVE brand" / anything about AVE Studio itself (promos, website, social posts, decks) follows the `ave-brand` skill:
 Near Black #0B0B0A, Warm Off-White #F2F0EC, Acid Lime #C8FF2E (55/40/5), Satoshi + Geist Mono. Client clips keep their own styles.
 "Brenda style" means the `brenda-edit-style` skill: animated stand-up clips with cartoon characters and motion cards.
+"Spec ad style" / "Gemini style" means the `spec-ad-style` skill: 16:9 tech product spec ads built in code
+(3D brand mark, chat UI, camera whips with motion blur, music-cut SFX), from the Gemini spec ad.
 
 ## Sound effects
 

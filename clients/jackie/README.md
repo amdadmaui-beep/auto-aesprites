@@ -3,6 +3,8 @@
 Stand-up comic and podcaster (The Dork Forest, The Jackie and Laurie Show), handle @JACKIEKASHIAN.
 AVE Studio's first paying client. Sends work every week or two. Updated 2026-11-16.
 
+**Status Dec 16:** In November Jeff pitched new episode clips; she said not now, low on cash flow. Dec 16: check-in drafted (a couple of clips from newest episodes at $25, or January). If no reply, next check-in mid-January 2027.
+
 ## Money
 
 - **$25 per finished clip**, finding the best moments included. No volume discount; add value instead

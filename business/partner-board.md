@@ -3,7 +3,17 @@
 Jeff = CEO (decides, approves, talks to clients, sends). Claude = partner and strategist
 (plans, assigns, drafts, builds, tracks, pushes back). Updated every working session.
 
-**Last update: 2026-12-06**
+**Last update: 2026-12-14**
+
+## Dec 14
+
+- **OnlineJobs SENT Dec 14:** Suites With Keith (Keith Pence, @suiteswithkeith, luxury travel Reels, $30–40/reel, paid $40 test). Opened with his Amalfi (≈130 views) vs Lake Como (≈3.1K) first-second fix. 0 apply points. Replies: OnlineJobs Messages + Gmail.
+- **7 more OnlineJobs SENT Dec 14** (0 apply points each, all confirmed "successfully sent"): Claude Code long-form 1779127 (committed to 5 AM–1 PM EST), Lauren NP 1779443 ("Educated & Extra", offered a sample carousel), agentic producer 1779338, short-form specialist 1779546, US accounting firm 1779623, Plannex UK 1779635, DMW offroad AU 1779494. Drafts in `business/onlinejobs-2026-12-14.md`.
+- **Not sent:** cinematic agency 1646971 (AI-scanned, Jeff writes it himself, starts with MOTION, via their form) and Compound One 1779094 (needs a long-form sample). Launch Social Loom still not made.
+
+## Dec 12
+
+- **OnlineJobs SENT Dec 12:** Seafood Australia (Jeremy, QLD, 3–5 shorts/wk, paid test). Drafted Launch Social ($1,000/mo, needs Jeff's Loom + speed test) and a US $5–8/hr post (needs a fresh camera video). `business/onlinejobs-2026-12-12.md`. Replies come to OnlineJobs Messages + Gmail.
 
 ## Dec 6 — outreach push (all in `business/outreach-2026-12-06.md`)
 
@@ -186,3 +196,18 @@ Skipped: `agentix-ceo` (needs a paid service + API key, Snyk warning, 1 GitHub s
 - Code memory: `graphify-out/` (refreshed Nov 19). Graphify here is code-only; business facts live in
   this board, `clients/*/README.md`, `business/` and Claude's memory files.
 - This board is the first thing to read at the start of a business session.
+
+## Keith (Suites With Keith) — NEW lead, Dec 15
+
+- $40 paid test reel (Aman Venice to Rosa Alpina) FINAL v11 SENT Dec 16 via OnlineJobs (Drive folder, 60+30 fps, 2 covers), captions ear-checked. Awaiting his reply. If he likes it: $500/mo flat, ~3 reels/week. Notes: `clients/keith/README.md`.
+
+## Daily outreach log
+
+- 2026-12-12 (Dec 11 run): 9 new emails sent, 21 follow-ups sent, 0 new replies waiting (Red Door older reply + leadzolo job reply still in inbox). Details: emails-2026-12-12.md
+- 2026-12-12 (manual, Jeff asked): 10 more sent with the new simple-words email (same file, part 2). Follow-ups ~Dec 16.
+- 2026-12-12 (Dec 12 run): 10 new emails sent (8 leftover leads + Homeschool Together + Hunters Advantage), 0 follow-ups due, 0 prospect replies waiting. Details: emails-2026-12-12.md part 3
+- 2026-12-14 (manual, Jeff asked): 10 sent, simple email with NO links (new rule). emails-2026-12-14.md. Follow-ups ~Dec 18.
+- 2026-12-14 (Dec 13 scheduled run, fired late): 0 sent, 0 follow-ups, 0 replies waiting. Held because 22 had already gone out in 15 h (12 unlogged Dec 13 + 10 manual). 9 vetted leads + 2 bounces logged in emails-2026-12-14.md part 2. Task prompt still has the website link: update it for the no-links rule.
+- 2026-12-14 (Dec 14 run): 10 new emails sent (the 9 vetted leads + Strange Days Diaries), 0 follow-ups due, 0 replies waiting. emails-2026-12-14.md part 3. Follow-ups ~Dec 18.
+- 2026-12-15 (Dec 15 run): 10 new emails sent, 0 follow-ups (none due; about 29 from Dec 12 are due on the Dec 16 run), 0 prospect replies waiting. Worth a look: an OnlineJobs $40 paid test reel offer (Dec 14). emails-2026-12-15.md
+- 2026-12-16 (Dec 16 run): 10 new emails sent, 29 follow-ups sent (all Dec 12 contacts, now done), 0 prospect replies waiting. 5 unchecked US leads saved for next run (YouTube bot-check stopped lookups). emails-2026-12-16.md
