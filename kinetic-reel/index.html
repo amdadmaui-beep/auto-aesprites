@@ -11,28 +11,28 @@
 @font-face{font-family:P;src:url(fonts/Poppins-ExtraBold.ttf);font-weight:800}
 html,body{margin:0;width:720px;height:1280px;overflow:hidden;background:#0e0e0e}
 #stage{position:absolute;inset:0;overflow:hidden}
-#plateWrap{position:absolute;inset:0;transform-origin:50% 45%}
+#world{position:absolute;inset:0;transform-origin:50% 45%}
+#plateWrap{position:absolute;inset:0}
 #plate{position:absolute;inset:0;overflow:hidden}
 #plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .clip{position:absolute;inset:-3%;visibility:hidden}
 .clip .sky,.clip .ground,.clip .tree,.clip .subj,.clip .head{position:absolute}
 #white{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
 #ov,#cap,#capBack{position:absolute;inset:0}
-#subj{position:absolute;inset:0;transform-origin:50% 45%}
-#subj img{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+#subj{position:absolute;inset:0;width:100%;height:100%}
 svg.defs{position:absolute;width:0;height:0}
-.group{position:absolute;left:0;top:0}
+.group{position:absolute;left:0;top:0;width:max-content}
 .drift,.exit{position:relative}
 .lines{display:flex;flex-direction:column;align-items:center;white-space:nowrap}
 .line.pre{align-self:flex-start;padding-left:.35em;margin-bottom:-.18em}
 .line.post{align-self:flex-end;padding-right:.2em;margin-top:-.12em}
 .line{display:flex;align-items:flex-end;justify-content:center;line-height:.84;position:relative}
 .w{position:relative;display:inline-block;font-family:P;color:#fff;margin:0 .07em;visibility:hidden}
-.w .t{position:relative;display:inline-block;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}
+.w .t{position:relative;display:inline-block;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35)) drop-shadow(0 8px 22px rgba(0,0,0,.3))}
 .sm{font-weight:300;font-size:42px;align-self:flex-start;margin-top:.12em}
 .md{font-weight:600;font-size:64px}
 .lg{font-weight:700;font-size:80px;letter-spacing:-.015em}
-.hero{font-weight:800;font-size:156px;letter-spacing:-.03em;margin-top:-.12em;margin-bottom:-.1em}
+.hero{font-weight:700;font-size:150px;letter-spacing:-.035em;margin-top:-.12em;margin-bottom:-.1em}
 .brand{font-weight:800;font-size:70px;letter-spacing:-.02em}
 .pill .t{font-weight:700;font-size:34px;padding:.06em .55em .12em;border-radius:.7em;margin-top:.15em}
 .single{position:absolute;font-family:P;font-weight:600;font-size:48px;color:#fff;white-space:nowrap;visibility:hidden}
@@ -41,19 +41,21 @@ svg.defs{position:absolute;width:0;height:0}
 .hero .t,.grad .t{-webkit-background-clip:text;background-clip:text;color:transparent;background-size:280% 100%,100% 100%;background-position:100% 0,0 0;background-repeat:no-repeat}
 .strike{position:absolute;left:-4%;width:108%;top:52%;height:.09em;border-radius:.05em;transform-origin:0 50%;transform:scaleX(0)}
 .ring{position:absolute;left:-12%;top:-8%;width:124%;height:116%;border:.06em solid;border-radius:50%;transform:rotate(-5deg);clip-path:inset(0 100% 0 0)}
-.streak{position:absolute;left:35%;top:28%;width:160%;height:44%;transform-origin:0 50%;filter:blur(9px);opacity:0;pointer-events:none}
+.streak{position:absolute;left:30%;top:34%;width:95%;height:32%;transform-origin:0 50%;filter:blur(9px);opacity:0;pointer-events:none}
 .swap{display:grid}
 .swap>.ph{grid-area:1/1;display:flex;align-items:flex-end;justify-content:center;visibility:hidden}
 </style>
 </head>
 <body>
 <div id="stage">
-  <div id="plateWrap"><div id="plate"></div></div>
+  <div id="world">
+    <div id="plateWrap"><div id="plate"></div></div>
+    <div id="capBack"></div>
+    <canvas id="subj" width="720" height="1280"></canvas>
+    <svg id="ov" viewBox="0 0 720 1280"></svg>
+    <div id="cap"></div>
+  </div>
   <div id="white"></div>
-  <div id="capBack"></div>
-  <div id="subj"><img id="subjImg"></div>
-  <svg id="ov" viewBox="0 0 720 1280"></svg>
-  <div id="cap"></div>
 </div>
 <svg class="defs"><defs id="defs">
   <filter id="plateFx" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
@@ -70,9 +72,15 @@ svg.defs{position:absolute;width:0;height:0}
 <script src="vendor/gsap.min.js"></script>
 <script>
 // Motion constants measured from the reference (see .reanimate/kinetic-reel/spec.md rows 1-19).
+// v3 (frame-by-frame pass, 30 fps strips at 0.13 / 2.4 / 3.47 / 13.47 / 29.87 / 31.33 / 37.67 s):
+//  - glyphs are never stretched on entry: the word slides with a directional blur that keeps its shape
+//  - same-row words slide in from the left (~0.33 W, 5 frames); lines above the hero drop from above,
+//    lines below rise from below (~0.2 H, 8 frames), opacity ramps over the first 3 frames
+//  - exit: a thin streak to the right (x +0.6 W, scaleX 2.8, scaleY 0.45, 4 frames)
 const M = {
-  inDur: .2, inEase: 'expo.out', inFrom: -.8, inStretch: 2.4, inBlur: 40, blurDur: .2,
-  outDur: .12, outEase: 'power3.in', outTo: .7, outStretch: 2.6, outBlur: 44,
+  inDur: .2, inEase: 'expo.out', inFrom: -.33, inBlur: 34, blurDur: .2, inFade: .1,
+  vDur: .27, vFrom: .2, vBlur: 30,
+  outDur: .12, outEase: 'power3.in', outTo: .6, outStretch: 2.8, outSquash: .45, outBlur: 44,
   driftX: .015, driftY: .012, driftScale: .04,
   streakIn: .10, streakOut: .45,
   shimmerAt: .85, shimmerDur: .6,
@@ -98,11 +106,11 @@ function svg(tag, attrs, parent) {
   (parent || document.getElementById('ov')).appendChild(e); return e;
 }
 // Horizontal motion blur: one SVG filter per moving element, driven by a proxy value.
-function hblur(target) {
+function hblur(target, axis = 'x') {
   const id = 'hb' + blurs.length;
-  const f = svg('filter', {id, x: '-60%', y: '-20%', width: '220%', height: '140%'}, document.getElementById('defs'));
+  const f = svg('filter', axis === 'x' ? {id, x: '-60%', y: '-20%', width: '220%', height: '140%'} : {id, x: '-10%', y: '-80%', width: '120%', height: '260%'}, document.getElementById('defs'));
   const g = svg('feGaussianBlur', {stdDeviation: '0 0'}, f);
-  const b = {v: 0, el: target, g, id, last: -1}; blurs.push(b); return b;
+  const b = {v: 0, el: target, g, id, last: -1, axis}; blurs.push(b); return b;
 }
 function colourise(w, colour, th) {
   const c = th[colour || 'white'] || th.white;
@@ -123,20 +131,25 @@ function makeWord(tok, parent, th) {
   }
   return w;
 }
+// dir: 'left' (slides right into place), 'top' (drops down), 'bottom' (rises up)
 function whipIn(tl, target, t, opts = {}) {
-  const from = opts.from ?? M.inFrom, dur = opts.dur ?? M.inDur, bl = opts.blur ?? M.inBlur;
-  const st = opts.stretch ?? M.inStretch;
-  tl.fromTo(target, {x: from * W, scaleX: st, transformOrigin: '100% 50%', autoAlpha: 0}, {x: 0, scaleX: 1, autoAlpha: 1, duration: dur, ease: M.inEase, immediateRender: false}, t);
-  const b = hblur(target);
-  tl.fromTo(b, {v: bl}, {v: 0, duration: opts.blurDur ?? M.blurDur, ease: 'power2.out', immediateRender: false}, t);
+  const dir = opts.dir || 'left', vert = dir === 'top' || dir === 'bottom';
+  const dur = opts.dur ?? (vert ? M.vDur : M.inDur), bl = opts.blur ?? (vert ? M.vBlur : M.inBlur);
+  const from = vert ? {x: 0, y: (dir === 'top' ? -1 : 1) * (opts.travel ?? (opts.from ?? M.vFrom) * H)} : {x: (opts.from ?? M.inFrom) * W, y: 0};
+  tl.fromTo(target, {...from, visibility: 'visible'}, {x: 0, y: 0, duration: dur, ease: M.inEase, immediateRender: false}, t);
+  tl.fromTo(target, {opacity: 0}, {opacity: 1, duration: opts.fade ?? M.inFade, ease: 'power1.out', immediateRender: false}, t);
+  const b = hblur(target, vert ? 'y' : 'x');
+  tl.fromTo(b, {v: bl}, {v: 0, duration: opts.blurDur ?? dur, ease: 'power2.out', immediateRender: false}, t);
 }
 function whipOut(tl, target, t) {
-  tl.fromTo(target, {x: 0, scaleX: 1, autoAlpha: 1}, {x: M.outTo * W, scaleX: M.outStretch, transformOrigin: '0% 50%', autoAlpha: 0, duration: M.outDur, ease: M.outEase, immediateRender: false}, t);
+  tl.fromTo(target, {x: 0, scaleX: 1, scaleY: 1, autoAlpha: 1}, {x: M.outTo * W, scaleX: M.outStretch, scaleY: M.outSquash, transformOrigin: '0% 50%', autoAlpha: 0, duration: M.outDur, ease: M.outEase, immediateRender: false}, t);
   const b = hblur(target);
   tl.fromTo(b, {v: 0}, {v: M.outBlur, duration: M.outDur, ease: M.outEase, immediateRender: false}, t);
 }
 
+let groupIdx = 0;
 function buildGroup(c, tl, th) {
+  const gi = groupIdx++;
   const g = el('div', 'group', document.getElementById(c.depth ? 'capBack' : 'cap'));
   const drift = el('div', 'drift', g), exit = el('div', 'exit', drift), lines = el('div', 'lines', exit);
   gsap.set(g, {x: c.x * W, y: c.y * H, xPercent: -50, yPercent: -50});
@@ -144,6 +157,19 @@ function buildGroup(c, tl, th) {
   tl.fromTo(drift, {x: 0, y: 0, scale: 1}, {x: M.driftX * W, y: M.driftY * H, scale: 1 + M.driftScale, duration: life + M.outDur, ease: 'none', immediateRender: false}, c.in);
   const heroIdx = c.lines.findIndex(ln => ln.items.some(it => it.style === 'hero' || it.kind === 'swap' && it.phrases.some(ph => ph.some(t => t.style === 'hero'))));
   const small = ln => ln.items.every(it => it.kind === 'word' && (it.style === 'sm' || it.style === 'md'));
+  // entry direction per line (reference grammar): a multi-line first block either converges
+  // (lines down to the hero drop from above, lines after it rise from below) or slides in from the left;
+  // groups alternate between the two unless the plan says enter=left|converge. Later blocks slide in from the left.
+  const b1 = c.lines.filter(ln => ln.block === 1);
+  const converge = b1.length >= 2 && (c.enter ? c.enter === 'converge' : gi % 2 === 1);
+  const pivot = heroIdx >= 0 && heroIdx < b1.length - 1 ? heroIdx : b1.length - 2;
+  const dirOf = li => c.lines[li].block !== 1 || !converge ? 'left' : (li <= pivot ? 'top' : 'bottom');
+  const pend = [];  // entries need the final layout (all lines added, auto-fit applied) to know where each line sits
+  const travelOf = L => {
+    if (c.chin == null) return undefined;
+    const r = L.getBoundingClientRect();  // laid out at build time, before any motion
+    return Math.max(0, Math.min(M.vFrom * H, r.top - c.chin * H - 8));
+  };
   for (const [li, ln] of c.lines.entries()) {
     const L = el('div', 'line', lines);
     // the reference tucks small-word lines into the hero's corners: above-left before it, below-right after it
@@ -157,15 +183,15 @@ function buildGroup(c, tl, th) {
         p.querySelectorAll('.w').forEach(w => { w.style.visibility = 'inherit'; w.dataset.id = w.textContent; });
         const at = Math.max(ln.in, ph[0].swap_at);
         const until = k + 1 < phs.length ? phs[k + 1][1][0].swap_at : null;
-        if (k === 0) whipIn(tl, p, at); else whipIn(tl, p, at, {from: M.swapFrom, dur: M.swapDur, blur: M.swapBlur, blurDur: M.swapDur, stretch: 1.4});
+        if (k === 0) pend.push(() => whipIn(tl, p, at, {dir: dirOf(li), travel: travelOf(L)})); else whipIn(tl, p, at, {from: M.swapFrom, dur: M.swapDur, blur: M.swapBlur, blurDur: M.swapDur, fade: .03});
         if (until != null) tl.set(p, {autoAlpha: 0}, until);
       });
     }
     for (const [w, it] of lineWords) {
-      whipIn(tl, w, ln.in);
+      pend.push(() => whipIn(tl, w, ln.in, {dir: dirOf(li), travel: travelOf(L)}));
       const s = w.querySelector('.streak');
-      if (s) {
-        tl.fromTo(s, {scaleX: 0, opacity: .95}, {scaleX: 1, duration: M.streakIn, ease: 'power2.out', immediateRender: false}, ln.in);
+      if (s && dirOf(li) === 'left') {
+        tl.fromTo(s, {scaleX: 0, opacity: .6}, {scaleX: 1, duration: M.streakIn, ease: 'power2.out', immediateRender: false}, ln.in);
         tl.to(s, {opacity: 0, duration: M.streakOut, ease: 'power2.out'}, ln.in + M.streakIn);
       }
       if (it.style === 'hero' && c.out - ln.in > M.shimmerAt + M.shimmerDur)
@@ -181,8 +207,11 @@ function buildGroup(c, tl, th) {
     }
   }
   // auto-fit: a group wider than 90 % of the frame is scaled down to fit (long hero words)
-  const ws = [...lines.children].map(L => L.scrollWidth), maxW = Math.max(...ws);
-  if (maxW > .92 * W) { lines.style.transform = `scale(${(.92 * W / maxW).toFixed(3)})`; lines.style.transformOrigin = '50% 50%'; }
+  // measured with the group at natural width (width:max-content); the drift adds up to +4 %, so fit to 86 %
+  const maxW = Math.max(lines.getBoundingClientRect().width, ...[...lines.children].map(L => L.scrollWidth));
+  if (maxW > .86 * W) { lines.style.transform = `scale(${(.86 * W / maxW).toFixed(3)})`; lines.style.transformOrigin = '50% 50%'; }
+  pend.forEach(f => f());
+  for (const [t, y] of c.moves || []) tl.to(g, {y: y * H, duration: .1, ease: 'power3.inOut'}, t - .05);
   if (c.out < TL.duration - .01) whipOut(tl, exit, c.out);
 }
 
@@ -190,9 +219,9 @@ function buildSingle(c, tl) {
   for (const w of c.words) {
     // outer element: shown/hidden by hard sets; inner: the whip motion (so a short word's whip-in can't outlive its cut-out)
     const s = el('div', 'single', document.getElementById('cap')); const m = el('span', 'm', s); el('span', 't', m, w.text); s.dataset.id = w.text;
-    gsap.set(s, {x: c.x * W, y: c.y * H, xPercent: -50, yPercent: -50});
+    gsap.set(s, {x: c.x * W, y: (w.y ?? c.y) * H, xPercent: -50, yPercent: -50});
     tl.set(s, {autoAlpha: 1}, w.in);
-    if (c.whip) whipIn(tl, m, w.in);
+    whipIn(tl, m, w.in, c.whip ? {} : {from: -.05, dur: .1, blur: 16, fade: .04});
     if (c.whip && w.out >= c.out - .001) whipOut(tl, m, w.out); else tl.set(s, {autoAlpha: 0}, w.out);
   }
 }
@@ -291,15 +320,16 @@ function buildOverlays(tl, th) {
       const p = svg('path', {d, fill: 'none', stroke: c[1], 'stroke-width': 5, 'stroke-linecap': 'round'}, g);
       const len = p.getTotalLength(); p.setAttribute('stroke-dasharray', len);
       tl.fromTo(p, {attr: {'stroke-dashoffset': len}}, {attr: {'stroke-dashoffset': 0}, duration: .55, ease: 'power2.inOut', immediateRender: false}, t + .15);
-      const dot = svg('circle', {r: 11, fill: c[0], stroke: '#fff', 'stroke-width': 4}, g), pr = {v: 0};
+      const dot = svg('circle', {r: 11, cx: ax + 120, cy: y, fill: c[0], stroke: '#fff', 'stroke-width': 4}, g), pr = {v: 0};
+      gsap.set(dot, {autoAlpha: 0}); tl.set(dot, {autoAlpha: 1}, t + .15);
       tl.fromTo(pr, {v: 0}, {v: 1, duration: .55, ease: 'power2.inOut', immediateRender: false, onUpdate: () => { const q = p.getPointAtLength(pr.v * len); dot.setAttribute('cx', q.x); dot.setAttribute('cy', q.y); }}, t + .15);
       chip(bx, o.b || 'B', t + .62);
     }
     if (o.type === 'tracker') {  // the missing "system": a tracking card whose last rows stay unknown
-      const cg = svg('g', {}, g), y0 = (o.y || .8) * H; gsap.set(cg, {x: 360, y: y0, autoAlpha: 0});
+      const cg = svg('g', {}, g), y0 = (o.y || .8) * H, sc = o.scale || 1; gsap.set(cg, {x: 360, y: y0, autoAlpha: 0});
       svg('rect', {x: -250, y: -125, width: 500, height: 250, rx: 30, fill: '#0c1020', 'fill-opacity': .62, stroke: '#ffffff', 'stroke-opacity': .35, 'stroke-width': 2}, cg);
       const rows = [['Bought on eBay', '✓', th.green[1]], ['Shipped', '?', th.red[1]], ['Delivered', '?', th.red[1]]];
-      tl.fromTo(cg, {scale: .7, autoAlpha: 0}, {scale: 1, autoAlpha: 1, duration: .35, ease: 'back.out(1.7)', immediateRender: false}, t);
+      tl.fromTo(cg, {scale: .7 * sc, autoAlpha: 0}, {scale: sc, autoAlpha: 1, duration: .35, ease: 'back.out(1.7)', immediateRender: false}, t);
       rows.forEach(([label, mark, col], i) => {
         const ry = -62 + i * 70, rg = svg('g', {}, cg); gsap.set(rg, {autoAlpha: 0});
         svg('circle', {cx: -200, cy: ry, r: 10, fill: i ? 'none' : col, stroke: col, 'stroke-width': 4}, rg);
@@ -333,18 +363,18 @@ function apply() {
   for (const b of blurs) {
     const v = Math.round(b.v * 10) / 10;
     if (v === b.last) continue; b.last = v;
-    b.g.setAttribute('stdDeviation', `${v} ${v * .08}`);
+    b.g.setAttribute('stdDeviation', b.axis === 'x' ? `${v} ${v * .06}` : `${v * .06} ${v}`);
     const base = b.el.style.filter && b.el.style.filter.replace(/url\([^)]*\)\s*/g, '').trim();
     b.el.style.filter = v > .2 ? `url(#${b.id}) ${base || ''}`.trim() : (base || '');
   }
-  const pw = document.getElementById('plateWrap');
+  // transitions act on the whole picture, captions included (the reference blurs and whips its text with the footage)
+  const pw = document.getElementById('world');
   const hb = P.hb + P.blur, useSvg = hb > .2 || P.rgb > .2;
   document.getElementById('pfBlur').setAttribute('stdDeviation', `${hb.toFixed(2)} ${P.blur.toFixed(2)}`);
   document.getElementById('pfR').setAttribute('dx', P.rgb.toFixed(2));
   document.getElementById('pfB').setAttribute('dx', (-P.rgb).toFixed(2));
   pw.style.filter = `${useSvg ? 'url(#plateFx) ' : ''}saturate(${P.sat}) brightness(${P.bri}) grayscale(${P.gray})`;
   pw.style.transform = `scale(${P.sc})`;
-  const sj = document.getElementById('subj'); sj.style.filter = pw.style.filter; sj.style.transform = pw.style.transform;
   document.getElementById('stage').style.transform = (P.shx || P.shy) ? `translate(${P.shx.toFixed(1)}px, ${P.shy.toFixed(1)}px) scale(1.03)` : '';
   document.getElementById('white').style.opacity = Math.max(0, Math.min(1, P.white)) ** 1.5;
 }
@@ -369,22 +399,42 @@ window.build = function (tl) {
   master.seek(0); apply();
   return {duration: master.duration(), blurs: blurs.length};
 };
+function drawCover(cx, img) {  // same framing as the plate's object-fit:cover
+  const s = Math.max(W / img.naturalWidth, H / img.naturalHeight), w = img.naturalWidth * s, h = img.naturalHeight * s;
+  cx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+}
 window.seek = async function (t) {
   master.seek(t, false); apply();
   if (footage) {
     const n = Math.min(TL.footageFrames, Math.floor(t * TL.fps + 1e-6) + 1);
     const src = `${TL.footage}/${String(n).padStart(5, '0')}.jpg`;
     if (!footage.src.endsWith(src)) {
-      footage.src = src; const jobs = [footage.decode().catch(() => {})];
-      if (TL.masks) {  // depth: the speaker, cut out with his matte, sits above the back caption layer
-        const si = document.getElementById('subjImg'), m = `url(${TL.masks}/${String(n).padStart(5, '0')}.png)`;
-        si.src = src; si.style.webkitMaskImage = m; si.style.maskImage = m; jobs.push(si.decode().catch(() => {}));
-        const mi = new Image(); mi.src = `${TL.masks}/${String(n).padStart(5, '0')}.png`; jobs.push(mi.decode().catch(() => {}));
-      }
+      footage.src = src; const jobs = [footage.decode()];
+      // depth: the speaker, cut out with his matte, is drawn on a canvas above the back caption layer.
+      // Drawn only after both images have decoded, so a frame can never show back-layer text over his face.
+      let mi = null;
+      if (TL.masks) { mi = new Image(); mi.src = `${TL.masks}/${String(n).padStart(5, '0')}.png`; jobs.push(mi.decode()); }
       await Promise.all(jobs);
+      if (mi) {
+        const cv = document.getElementById('subj'), cx = cv.getContext('2d');
+        cx.globalCompositeOperation = 'copy'; cx.drawImage(mi, 0, 0, W, H);
+        cx.globalCompositeOperation = 'source-in'; drawCover(cx, footage);
+        cx.globalCompositeOperation = 'source-over';
+      }
     }
   }
   return true;
+};
+// Face check: rects of everything drawn in front of the speaker (front captions, singles, overlays) and of back-layer words.
+window.rects = function () {
+  const out = [];
+  const vis = (e, stop) => { let op = 1, n = e; while (n && n.id !== stop) { const cs = getComputedStyle(n); if (cs.visibility === 'hidden' || cs.display === 'none') return 0; op *= +cs.opacity; n = n.parentElement; } return op; };
+  for (const [sel, stop, layer] of [['#cap .w, #cap .single .t', 'cap', 'front'], ['#capBack .w', 'capBack', 'back']])
+    document.querySelectorAll(sel).forEach(e => { const op = vis(e, stop); if (op < .15) return; const r = e.getBoundingClientRect(); if (r.width < 2) return;
+      out.push({layer, id: e.dataset.id || e.textContent, x0: r.left / W, y0: r.top / H, x1: r.right / W, y1: r.bottom / H, op}); });
+  document.querySelectorAll('#ov > g').forEach(g => { const op = +getComputedStyle(g).opacity; if (op < .15 || getComputedStyle(g).visibility === 'hidden') return;
+    const r = g.getBoundingClientRect(); if (r.width < 2) return; out.push({layer: 'overlay', id: 'overlay', x0: r.left / W, y0: r.top / H, x1: r.right / W, y1: r.bottom / H, op}); });
+  return out;
 };
 // Measurement for the verification step: every visible caption word, its centre and its effective opacity.
 window.track = function () {

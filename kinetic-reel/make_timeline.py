@@ -80,6 +80,11 @@ def main():
     ap.add_argument("--fps", type=float, default=30)
     ap.add_argument("--plate", default="demo")
     ap.add_argument("--masks", default=None, help="person mattes dir (relative to the timeline file) for depth=1 groups")
+    ap.add_argument("--shots", default=None, help="shots.json from prep_footage.py: groups without y= are placed in their shot's caption zone")
+    ap.add_argument("--zones", default="wide=.60,punch=.64,side=.75",
+                    help="caption centre y per framing, below the speaker's chin (used with --shots)")
+    ap.add_argument("--chins", default="wide=.45,punch=.49,side=.61",
+                    help="lowest y of the speaker's face per framing: lines that drop in from above start below it")
     a = ap.parse_args()
 
     W = Words(json.load(open(a.words)))
@@ -116,7 +121,7 @@ def main():
             toks = [timed(parse_token(t, "single")) for t in body.split()]
             for t in toks:
                 t["style"] = "single"
-            captions.append({"type": "single", "x": float(kv.get("x", .5)), "y": float(kv.get("y", .45)),
+            captions.append({"type": "single", "x": float(kv.get("x", .5)), "y": float(kv["y"]) if "y" in kv else None,
                              "whip": int(kv.get("whip", 0)), "out": float(kv["out"]) if "out" in kv else None,
                              "words": toks})
         else:
@@ -146,9 +151,9 @@ def main():
                 bt = min(ln["t"] for ln in bl) + BLOCK_DELAY
                 for k, ln in enumerate(bl):
                     ln["in"] = round(bt + k * LINE_STAGGER, 3)
-            captions.append({"type": "group", "x": float(kv.get("x", .5)), "y": float(kv.get("y", .45)),
+            captions.append({"type": "group", "x": float(kv.get("x", .5)), "y": float(kv["y"]) if "y" in kv else None,
                              "whip": int(kv.get("whip", 1)), "depth": int(kv.get("depth", 0)), "out": float(kv["out"]) if "out" in kv else None,
-                             "lines": lines})
+                             "enter": kv.get("enter"), "lines": lines})
         W.ptr = max(W.ptr, maxi + 1)
 
     for c in captions:
@@ -166,6 +171,31 @@ def main():
             ws = sorted(c["words"], key=lambda w: w["t"])
             for k, w in enumerate(ws):
                 w["out"] = ws[k + 1]["in"] if k + 1 < len(ws) else c["out"]
+    # placement: keep the speaker's face clear. Without an explicit y, a caption sits in the zone of the shot
+    # it starts in, and moves (under the cut's transition) when a later cut changes the framing.
+    shots = json.load(open(a.shots))["shots"] if a.shots else []
+    zones = {k: float(v) for k, v in (p.split("=") for p in a.zones.split(","))}
+    shot_at = lambda t: next((s for s in shots if s[0] <= t < s[1]), shots[-1] if shots else None)
+    chins = {k: float(v) for k, v in (p.split("=") for p in a.chins.split(","))}
+    for c in captions:
+        if shots and not c.get("depth"):
+            c["chin"] = chins[shot_at(c["in"])[2]]
+        if c["y"] is not None:
+            continue
+        if not shots:
+            c["y"] = .45
+            continue
+        c["y"] = zones[shot_at(c["in"])[2]]
+        if c["type"] == "single":
+            for w in c["words"]:
+                w["y"] = zones[shot_at(w["in"])[2]]
+            continue
+        moves, cur = [], c["y"]
+        for s0, s1, fr in shots:
+            if c["in"] < s0 < c["out"] and zones[fr] != cur:
+                moves.append([s0, zones[fr]]); cur = zones[fr]
+        if moves:
+            c["moves"] = moves
     dur = a.duration or max(c["out"] for c in captions)
     tl = {"w": 720, "h": 1280, "fps": a.fps, "duration": dur, "theme": a.theme, 
           "plate": a.plate, "footage": a.footage, "masks": a.masks, "captions": captions, "fx": fx, "overlays": overlays}

@@ -1,5 +1,5 @@
 // Render a kinetic-reel timeline frame by frame (deterministic: the GSAP timeline is seeked, never played).
-// usage: node render.mjs TIMELINE.json OUT.mp4 [--audio FILE] [--track TRACK.json] [--from S --to S]
+// usage: node render.mjs TIMELINE.json OUT.mp4 [--audio FILE] [--track TRACK.json] [--rects RECTS.json] [--from S --to S]
 import { createRequire } from 'module';
 import { spawn } from 'child_process';
 import fs from 'fs';
@@ -25,7 +25,8 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: tl.w, height: tl.h }, deviceScaleFactor: 1 });
 page.on('pageerror', e => console.error('page error:', e.message));
 await page.goto('file://' + path.join(here, 'index.html'));
-await page.evaluate(() => document.fonts.ready);
+// load every weight before building: layout (auto-fit, entry travel) is measured at build time
+await page.evaluate(() => Promise.all([...document.fonts].map(f => f.load())).then(() => document.fonts.ready));
 console.log('built', await page.evaluate(t => window.build(t), tl));
 
 const ffArgs = ['-y', '-v', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(fps), '-i', '-'];
@@ -35,12 +36,13 @@ ffArgs.push('-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'y
 const ff = spawn('ffmpeg', ffArgs, { stdio: ['pipe', 'inherit', 'inherit'] });
 const done = new Promise(r => ff.on('close', r));
 
-const track = [];
+const track = [], rects = [];
 const t0 = Date.now();
 for (let i = 0; i < n; i++) {
   const t = from + i / fps;
   await page.evaluate(t => window.seek(t), t);
   if (opt('--track')) track.push([+t.toFixed(4), await page.evaluate(() => window.track())]);
+  if (opt('--rects')) rects.push([+t.toFixed(4), await page.evaluate(() => window.rects())]);
   const buf = await page.screenshot({ type: 'jpeg', quality: 93 });
   if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
   if (i % 150 === 0) console.log(`frame ${i}/${n}  ${((Date.now() - t0) / 1000).toFixed(0)}s`);
@@ -49,4 +51,5 @@ ff.stdin.end();
 await done;
 await browser.close();
 if (opt('--track')) fs.writeFileSync(opt('--track'), JSON.stringify({ fps, from, frames: track }));
+if (opt('--rects')) fs.writeFileSync(opt('--rects'), JSON.stringify({ fps, from, frames: rects }));
 console.log('wrote', outPath, `${n} frames in ${((Date.now() - t0) / 1000).toFixed(0)}s`);
