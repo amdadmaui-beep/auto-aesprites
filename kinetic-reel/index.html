@@ -10,6 +10,7 @@
 @font-face{font-family:P;src:url(fonts/Poppins-Bold.ttf);font-weight:700}
 @font-face{font-family:P;src:url(fonts/Poppins-ExtraBold.ttf);font-weight:800}
 @font-face{font-family:O;src:url(fonts/Outfit.ttf);font-weight:100 900}
+@font-face{font-family:N;src:url(fonts/Nunito.ttf);font-weight:200 1000}
 @font-face{font-family:C;src:url(fonts/Oswald.ttf);font-weight:200 700}
 html,body{margin:0;width:720px;height:1280px;overflow:hidden;background:#0e0e0e}
 #stage{position:absolute;inset:0;overflow:hidden}
@@ -47,16 +48,16 @@ svg.defs{position:absolute;width:0;height:0}
 .swap{display:grid}
 .swap>.ph{grid-area:1/1;display:flex;align-items:flex-end;justify-content:center;visibility:hidden}
 /* ---- glow look (theme glow): rounded geometric type, yellow glowing hero, white small words in the hero's corners ---- */
-body.glow .w,body.glow .single{font-family:O}
-body.glow .sm{font-weight:500;font-size:34px;margin-top:.05em}
-body.glow .md{font-weight:600;font-size:50px}
-body.glow .lg{font-weight:700;font-size:74px;letter-spacing:-.01em}
-body.glow .hero{font-weight:700;font-size:120px;letter-spacing:-.025em;margin-top:-.06em;margin-bottom:-.06em}
-body.glow .w .t{filter:drop-shadow(0 2px 4px rgba(0,0,0,.45)) drop-shadow(0 6px 18px rgba(0,0,0,.25))}
-body.glow .hero .t,body.glow .grad .t{filter:drop-shadow(0 0 9px rgba(255,220,0,.42)) drop-shadow(0 0 26px rgba(255,200,0,.22)) drop-shadow(0 3px 6px rgba(0,0,0,.4))}
+body.glow .w,body.glow .single{font-family:N}
+body.glow .sm{font-weight:850;font-size:36px;margin-top:.05em;letter-spacing:-.01em}
+body.glow .md{font-weight:850;font-size:50px}
+body.glow .lg{font-weight:900;font-size:76px;letter-spacing:-.015em}
+body.glow .hero{font-weight:900;font-size:124px;letter-spacing:-.03em;margin-top:-.08em;margin-bottom:-.06em}
+body.glow .w .t{filter:drop-shadow(0 2px 3px rgba(0,0,0,.5)) drop-shadow(0 5px 14px rgba(0,0,0,.3))}
+body.glow .hero .t,body.glow .grad .t{filter:drop-shadow(0 1px 0 #c98f00) drop-shadow(0 2px 0 #a87300) drop-shadow(0 0 10px rgba(255,214,0,.4)) drop-shadow(0 5px 10px rgba(0,0,0,.45))}
 body.glow .line.pre,body.glow .line.post{line-height:1.08;margin-bottom:0}
 body.glow .line.corners{line-height:1.08}
-body.glow .line.corners{align-self:stretch;justify-content:space-between;padding:0 .25em;margin-bottom:-.14em}
+body.glow .line.corners{align-self:stretch;justify-content:space-between;column-gap:.55em;padding:0 .25em;margin-bottom:-.14em}
 body.glow .line.corners .w{margin:0}
 body.glow .single{font-weight:600;font-size:44px}
 .uline{position:absolute;left:2%;width:96%;bottom:-.02em;height:.07em;border-radius:.05em;transform-origin:0 50%;transform:scaleX(0)}
@@ -91,7 +92,8 @@ body.glow .single{font-weight:600;font-size:44px}
 .gl-full .rblock .lab .L{display:inline-block}
 .gl-title{font-family:C;font-weight:600;color:#fff;font-size:240px;line-height:.86;letter-spacing:-.005em;white-space:nowrap;text-transform:uppercase}
 .gl-title .L{display:inline-block;color:#fff;background:linear-gradient(180deg,#fff 45%,#e2dfd6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
-.gl-tsmall{position:absolute;left:0;top:0;font-family:O;font-weight:600;font-size:40px;color:#fff;white-space:nowrap;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.gl-dash{position:absolute;width:44px;height:9px;border-radius:2px;background:linear-gradient(90deg,#ffb800,#ffe040);box-shadow:0 0 12px rgba(255,200,0,.8);transform-origin:0 50%}
+.gl-tsmall{position:absolute;left:0;top:0;font-family:C;font-weight:500;font-size:44px;color:#fff;white-space:nowrap;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
 .gl-orb{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,40,.95),rgba(255,200,0,.75) 45%,rgba(255,170,0,.25) 75%,transparent);filter:blur(6px)}
 .gl-photo{position:absolute;left:0;top:0;border:5px solid #fff;border-radius:6px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.45);background:#fff}
 .gl-photo img{width:100%;height:100%;object-fit:cover;display:block}
@@ -143,7 +145,7 @@ const M = {
   swapDur: .07, swapFrom: -.12, swapBlur: 14,
 };
 const THEMES = {
-  glow: {look: 'glow', blue:['#f0bd00','#fff35a'], cyan:['#f0bd00','#fff35a'], green:['#c9e800','#f2ff8a'], yellow:['#f0bd00','#fff35a'],
+  glow: {look: 'glow', blue:['#efae00','#fff35a'], cyan:['#efae00','#fff35a'], green:['#c9e800','#f2ff8a'], yellow:['#efae00','#fff35a'],
         red:['#ff3b1f','#ff8a5c'], white:['#ffffff','#f4f1ea'], brand:'#ffd400', pill:['#ff7a00','#ffd24a'], pillText:'#111',
         arc:'#ffc400', card:['#1a1512','#3a2f28']},
   ref: {blue:['#2f7cf6','#8fd0ff'], cyan:['#3fc6dc','#c7f5ff'], green:['#18b83a','#a6ff58'],
@@ -192,19 +194,29 @@ function makeWord(tok, parent, th) {
 }
 let GLOW = false;
 const G = {heroFrom: 1.14, heroDur: .34, heroBlur: 12, heroFade: .09, smFrom: 12, smDur: .3, smBlur: 6, smFade: .12,
-           outDur: .1, outBlur: 10, outScale: 1.06, peel: .015, peelMax: .1, driftX: .012, driftY: -.014, driftScale: .03, lineDrift: .004};
-function bloomIn(tl, target, t, big) {  // glow look: in place, scale/blur settle with an ease-out (no slide)
+           outDur: .1, outBlur: 10, outScale: 1.06, peel: 0, peelMax: 0, driftX: .012, driftY: -.014, driftScale: .03, lineDrift: .004};
+function bloomIn(tl, target, t, big) {
+  // measured (analysis.md): hero = ghost frame, then a horizontally motion-blurred frame at ~1.08x, sharp on frame 2,
+  // scale settling 1.075 -> 1 over ~8 frames (expo.out). Small words: quick fade + short drop.
   gsap.set(target, {opacity: 0});  // hidden until its own entry
-  tl.fromTo(target, big ? {scale: G.heroFrom, y: 0, visibility: 'visible', transformOrigin: '50% 60%'} : {scale: 1, y: G.smFrom, visibility: 'visible'},
-            {scale: 1, y: 0, duration: big ? G.heroDur : G.smDur, ease: 'expo.out', immediateRender: false}, t);
-  tl.fromTo(target, {opacity: 0}, {opacity: 1, duration: big ? G.heroFade : G.smFade, ease: 'power1.out', immediateRender: false}, t);
-  const b = hblur(target, 'xy');
-  tl.fromTo(b, {v: big ? G.heroBlur : G.smBlur}, {v: 0, duration: big ? .2 : .18, ease: 'power2.out', immediateRender: false}, t);
+  if (big) {
+    tl.fromTo(target, {scale: 1.12, visibility: 'visible', transformOrigin: '50% 60%'}, {scale: 1, duration: .36, ease: 'expo.out', immediateRender: false}, t);
+    tl.fromTo(target, {opacity: 0}, {opacity: 1, duration: .07, ease: 'none', immediateRender: false}, t);
+    const b = hblur(target, 'x');
+    tl.fromTo(b, {v: 26}, {v: 0, duration: .09, ease: 'power1.out', immediateRender: false}, t);
+  } else {
+    tl.fromTo(target, {y: -9, visibility: 'visible'}, {y: 0, duration: .22, ease: 'power3.out', immediateRender: false}, t);
+    tl.fromTo(target, {opacity: 0}, {opacity: 1, duration: .08, ease: 'none', immediateRender: false}, t);
+    const b = hblur(target, 'xy');
+    tl.fromTo(b, {v: 5}, {v: 0, duration: .12, ease: 'power2.out', immediateRender: false}, t);
+  }
 }
-function fadeOut(tl, target, t) {
-  tl.fromTo(target, {scale: 1, autoAlpha: 1}, {scale: G.outScale, autoAlpha: 0, duration: G.outDur, ease: 'power2.in', immediateRender: false}, t);
-  const b = hblur(target, 'xy');
-  tl.fromTo(b, {v: 0}, {v: G.outBlur, duration: G.outDur, ease: 'power2.in', immediateRender: false}, t);
+function settle(tl, target, t) {  // group dips ~2.5 % H in 2 frames as the hero lands, then floats up ~4 % H (ease-out)
+  tl.fromTo(target, {y: .012 * H}, {y: .035 * H, duration: .08, ease: 'power2.in', immediateRender: false}, t);
+  tl.to(target, {y: 0, duration: .32, ease: 'power3.out'}, t + .08);
+}
+function fadeOut(tl, target, t) {  // measured: captions hard-cut off in one frame
+  tl.set(target, {autoAlpha: 0}, t);
 }
 // dir: 'left' (slides right into place), 'top' (drops down), 'bottom' (rises up)
 function whipIn(tl, target, t, opts = {}) {
@@ -279,6 +291,7 @@ function buildGroup(c, tl, th) {
         tl.fromTo(tt, {scale: M.heroPunch}, {scale: 1, duration: M.heroPunchDur, ease: 'elastic.out(1.1, .45)', immediateRender: false}, wi);
       }
       pend.push(() => whipIn(tl, w, wi, {dir: dirOf(li), travel: travelOf(L), big: it.style === 'hero' || it.style === 'lg'}));
+      if (GLOW && it.style === 'hero') pend.push(() => settle(tl, exit, wi));
       const s = w.querySelector('.streak');
       if (s && dirOf(li) === 'left' && !GLOW) {
         tl.fromTo(s, {scaleX: 0, opacity: .6}, {scaleX: 1, duration: M.streakIn, ease: 'power2.out', immediateRender: false}, wi);
@@ -341,7 +354,7 @@ function buildPlate(tl) {
 }
 
 function buildFx(tl) {
-  P = {hb: 0, blur: 0, rgb: 0, sat: 1, bri: 1, gray: 0, sc: 1, white: 0, shx: 0, shy: 0};
+  P = {hb: 0, blur: 0, rgb: 0, sat: 1, bri: 1, gray: 0, sc: 1, white: 0, shx: 0, shy: 0, js: 1};
   const ft = (from, to, dur, ease, at) => tl.fromTo(P, from, {...to, duration: dur, ease, immediateRender: false}, at);
   for (const f of TL.fx) {
     const t = f.t;
@@ -353,6 +366,16 @@ function buildFx(tl) {
     if (f.type === 'flash') { const pk = f.peak || 2.6;
       ft({bri: 1, white: 0}, {bri: pk, white: 1}, .2, 'power2.in', t - .23);
       ft({bri: pk, white: 1}, {bri: 1, white: 0}, .23, 'power2.out', t + .07); }
+    if (f.type === 'flashcut') {  // back to the talking head: white flash peaking on the cut frame, ~3-frame decay
+      ft({bri: 1, white: 0, blur: 0}, {bri: 2.0, white: .6, blur: 5}, .04, 'none', t - .04);
+      ft({bri: 2.0, white: .6, blur: 5}, {bri: 1, white: 0, blur: 0}, .14, 'power2.out', t); }
+    if (f.type === 'bloomcut') {  // into a graphic cutaway: one bright blurred frame, then ~4 frames to sharp
+      ft({bri: 1, blur: 0}, {bri: 1.7, blur: 12}, .04, 'none', t - .04);
+      ft({bri: 1.7, blur: 12}, {bri: 1, blur: 0}, .18, 'power2.out', t); }
+    if (f.type === 'rack') {  // hard cut into B-roll that racks into focus (~10 frames)
+      ft({blur: 11}, {blur: 0}, .42, 'power2.out', t - .04); }  // starts a frame early: B-roll frames are rounded down
+    if (f.type === 'jump') {  // jump-zoom of the talking head between phrases (plate only, captions untouched)
+      tl.set(P, {js: f.scale || 1.16}, t); tl.set(P, {js: 1}, f.out); }
     if (f.type === 'bloom') { ft({blur: 0, sc: 1, bri: 1, white: 0}, {blur: 16, sc: 1.08, bri: 2.4, white: .5}, .12, 'power2.in', t - .12);
       ft({blur: 16, sc: 1.08, bri: 2.4, white: .5}, {blur: 0, sc: 1, bri: 1, white: 0}, .24, 'power2.out', t); }
     if (f.type === 'defocus') { ft({blur: 0, sc: 1, bri: 1}, {blur: 18, sc: 1.06, bri: 1.12}, .08, 'power2.in', t - .08); ft({blur: 18, sc: 1.06, bri: 1.12}, {blur: 0, sc: 1, bri: 1}, .16, 'power2.out', t); }
@@ -472,6 +495,7 @@ function apply() {
   document.getElementById('pfB').setAttribute('dx', (-P.rgb).toFixed(2));
   pw.style.filter = `${useSvg ? 'url(#plateFx) ' : ''}saturate(${P.sat}) brightness(${P.bri}) grayscale(${P.gray})`;
   pw.style.transform = `scale(${P.sc})`;
+  const pl = document.getElementById('plateWrap'); pl.style.transformOrigin = '50% 40%'; pl.style.transform = P.js !== 1 ? `scale(${P.js})` : '';
   document.getElementById('stage').style.transform = (P.shx || P.shy) ? `translate(${P.shx.toFixed(1)}px, ${P.shy.toFixed(1)}px) scale(1.03)` : '';
   document.getElementById('white').style.opacity = Math.max(0, Math.min(1, P.white)) ** 1.5;
 }
@@ -550,8 +574,9 @@ function buildGlowOverlays(tl, th) {
       let r = tx.getBoundingClientRect();
       if (r.width > .92 * W) { tx.style.fontSize = `${parseFloat(getComputedStyle(tx).fontSize) * .92 * W / r.width}px`; r = tx.getBoundingClientRect(); } gsap.set(tx, {x: (o.x ?? .5) * W - r.width / 2, y: yy - r.height / 2});
       gsap.set(Ls, {opacity: 0});
+      tl.fromTo(row, {scale: 1}, {scale: 1.06, duration: out - t, ease: 'none', immediateRender: false, transformOrigin: '50% 50%'}, t);
       Ls.forEach((s, i) => { const at = (o.lat ?? t + .3) + i * (o.step ?? .07);
-        tl.fromTo(s, {opacity: 0, y: .12 * H, scale: 1.3, visibility: 'visible', transformOrigin: '50% 100%'}, {opacity: 1, y: 0, scale: 1, duration: .32, ease: 'expo.out', immediateRender: false}, at);
+        tl.fromTo(s, {opacity: .5, y: -.05 * H, scale: 1.08, visibility: 'visible', transformOrigin: '50% 100%'}, {opacity: 1, y: 0, scale: 1, duration: .24, ease: 'power3.out', immediateRender: false}, at);
         const b = hblur(s, 'xy'); tl.fromTo(b, {v: 10}, {v: 0, duration: .22, ease: 'power2.out', immediateRender: false}, at); });
       // small words at the title's top corners, in front of everything (reference "Didn't" / "Feel like")
       const smalls = [[o.sub, 'left'], [o.sub2, 'right']].filter(s => s[0]);
@@ -561,6 +586,11 @@ function buildGlowOverlays(tl, th) {
         // placed with left/top: bloomIn animates the transform, so x/y would be overwritten
         Object.assign(s.style, {left: `${side === 'left' ? tr.l + 6 : tr.r - sr.width - 6}px`, top: `${yy - r.height / 2 - sr.height * .55}px`}); gsap.set(s, {autoAlpha: 0});
         bloomIn(tl, s, side === 'left' ? (o.sat ?? t + .2) : (o.sat2 ?? t + .35), false); tl.set(s, {autoAlpha: 0}, out);
+        if (side === 'left') {  // short yellow marker dash under the first corner word (reference frame 337)
+          const dash = el('div', 'gl-dash', document.getElementById('ovh'));
+          Object.assign(dash.style, {left: `${tr.l - 4}px`, top: `${yy - r.height / 2 + sr.height * .05}px`});
+          gsap.set(dash, {scaleX: 0}); tl.to(dash, {scaleX: 1, duration: .25, ease: 'power3.out'}, (o.lat ?? t + .3) + .35); tl.set(dash, {autoAlpha: 0}, out);
+        }
       }
     }
     if (o.type === 'photos') {

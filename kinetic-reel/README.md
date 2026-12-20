@@ -58,3 +58,13 @@ Watch-collector edit B-roll (Mixkit free licence): 27988 plane taking off, 45506
 - `O photos items=file@time@x@y@rot,...`: photo cards over the talking head, popping in through white (`--assets DIR`).
 - `O barfill`: camera pulls back from 2.8x on the bar as it fills, speaker avatar (`avatar=`) rides the fill line,
   number counts up, camera pans (`pan=`), condensed label glitches in letter by letter.
+
+## Watch photo credits (watch-collector edit v4, Wikimedia Commons)
+Used as photo B-roll and photo cards; CC BY / CC BY-SA require this credit in the post caption or description.
+- Rolex Datejust 126234.jpg by ajay_suresh (CC BY 2.0), https://commons.wikimedia.org/wiki/File:Rolex_Datejust_126234.jpg
+- Timex Expedition Scout.jpg by Clyde94 (CC BY-SA 4.0), https://commons.wikimedia.org/wiki/File:Timex_Expedition_Scout.jpg
+- Patek-Philippe-Nautilus-5711-1A-010-1.jpg by Patek Philippe SA (CC BY-SA 4.0), https://commons.wikimedia.org/wiki/File:Patek-Philippe-Nautilus-5711-1A-010-1.jpg
+- Patek-Philippe-Nautilus-5711.jpg by Patek Philippe SA (CC BY-SA 4.0), https://commons.wikimedia.org/wiki/File:Patek-Philippe-Nautilus-5711.jpg
+- Rolex Datejust 36 126200-0006.jpg by Remi Mathis (CC BY-SA 4.0), https://commons.wikimedia.org/wiki/File:Rolex_Datejust_36_126200-0006.jpg
+- Mysub16613x.JPG by Eternalsleeper at English Wikipedia (Public domain), https://commons.wikimedia.org/wiki/File:Mysub16613x.JPG
+- Rolex Submariner and GMT Master II.jpg by OpaleHorse (CC BY-SA 4.0), https://commons.wikimedia.org/wiki/File:Rolex_Submariner_and_GMT_Master_II.jpg

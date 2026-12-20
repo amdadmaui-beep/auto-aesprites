@@ -9,5 +9,6 @@ done
 # glow style: Outfit (rounded geometric, hero and small words) and Oswald (condensed titles), both OFL variable fonts
 [ -f fonts/Outfit.ttf ] || curl -sSL -o fonts/Outfit.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/outfit/Outfit%5Bwght%5D.ttf"
 [ -f fonts/Oswald.ttf ] || curl -sSL -o fonts/Oswald.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/oswald/Oswald%5Bwght%5D.ttf"
+[ -f fonts/Nunito.ttf ] || curl -sSL -o fonts/Nunito.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/nunito/Nunito%5Bwght%5D.ttf"
 [ -f vendor/gsap.min.js ] || curl -sSL -o vendor/gsap.min.js "https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"
 echo ready

@@ -1,15 +1,12 @@
-# Watch-collector talking head (raw ImanGadzhiRaw.mp4, 35.3 s), edited in the glow look cloned from reference 2e5882a2.
-# v3 follows the reference's B-roll grammar frame by frame:
-#  - B-roll TITLE CARDS on person shots (warm grade): light swoosh draws in, glow orb grows, a giant condensed title builds
-#    letter by letter BEHIND the person (depth=1, mattes), small words at the title's top corners. Entered on a white bloom.
-#    ABROAD (8941 businessman at a glass terminal), ROLEX (33031 man celebrating); LONDON (4832 man in a suit from
-#    behind) sits in front of him across his neck, like the reference's 'Workout' over the hood.
-#  - PHOTO CARDS over the talking head: his own watch roll / watches / wrist / watch held up, popping in through white.
-#  - BAR FILL cutaway: camera pulls back as the bar fills to 50+, his avatar rides the fill line, then a pan and a
-#    glitch-in "WATCHES".
-#  - plain B-roll cutaways with captions: suitcase 45506, movement 3673, putting on a watch 33029, coin jar 14006, dial 3649.
+# Watch-collector talking head (raw ImanGadzhiRaw.mp4, 35.3 s), glow look. v4 is built from the measured analysis of the
+# reference (.reanimate/snap/analysis.md), improvised for this clip:
+#  - hero words streak in with horizontal motion blur, land on frame 2, the group dips then floats up; captions hard-cut off
+#  - rounded extra-bold type (Nunito), lemon-to-gold gradient with a 3D gold edge, heavy white corner words
+#  - B-roll shows the real watches he names (Commons photos, credits in README): Patek Nautilus 5711 exploded view
+#    ('infatuated'), Timex Expedition in its box ('my first Timex'), Rolex Datejust under the ROLEX title, Patek 5711 dial
+#    ('one watch'); photo cards: Submariner in hand + Submariner/GMT pair ('watch roll'), Datejust on wrist + Patek 5711.
+#  - person B-roll title cards (ABROAD behind the businessman, LONDON across the suit), bar-fill cutaway, coin-jar slider.
 # Render with --duration 36.0 --assets cards. Syntax: see plan_ave_demo.txt; ^ = corner small words; _ = space.
-
 G | ^I:sm don't=don't_go:sm / anywhere:hero:yellow
 G out=2.25 | ^without:sm a:sm / watch:hero:yellow
 G | ^literally:sm@3.95 for=for_a:sm / few:lg days:hero:yellow
@@ -27,32 +24,35 @@ G out=29.15 | ^On=On_the_wrist:sm moment=at_the_moment:sm / favorite:hero:yellow
 G | ^If=If_I_had:sm to=to_have:sm / one:md watch:hero:yellow
 G out=36.0 | rest=for_the_rest_of_my_life:sm / ^it=it_would:sm be:sm / this.=THIS:hero:yellow
 
-FX bloom 2.333
-FX defocus 3.9
-FX defocus 4.72
-FX defocus 6.94
-FX defocus 7.55
-FX defocus 8.75
-FX defocus 11.2
-FX defocus 12.767
-FX bloom 15.0
-FX defocus 16.6
-FX defocus 17.6
-FX bloom 20.75
-FX defocus 22.133
-FX bloom 23.44
-FX bloom 26.433
-FX defocus 30.84
-FX defocus 32.8
-FX defocus 33.9
+# cut grammar measured from the reference (analysis.md): hard cut (+ rack focus) into B-roll, white flash back to the
+# talking head, bright blurred frame into the graphic cutaway, jump-zooms between phrases on long talking-head shots.
+FX jump 1.17 out=2.333 scale=1.15
+FX rack 2.333
+FX flashcut 4.72
+FX rack 7.55
+FX flashcut 8.75
+FX rack 11.2
+FX flashcut 12.767
+FX jump 13.81 out=15.0 scale=1.14
+FX rack 15.0
+FX flashcut 17.6
+FX jump 19.79 out=20.75 scale=1.14
+FX rack 20.75
+FX flashcut 22.133
+FX bloomcut 23.44
+FX flashcut 26.433
+FX jump 29.15 out=30.84 scale=1.12
+FX rack 32.8
+FX flashcut 33.9
+FX jump 34.88 out=36.0 scale=1.12
 
 O title 2.333 out=3.9 depth=1 text=abroad y=.115 sub=even_if sub2=I'm_going sat=2.45 sat2=2.75 lat=3.0 step=.06 path=M_-60_110_C_200_10,_330_380,_790_260
-O photos 5.4 out=6.94 w=.34 items=roll.jpg@5.46@.29@.82@-4,table.jpg@6.08@.71@.84@3
+O photos 5.4 out=6.94 w=.34 items=w_sub_hand.jpg@5.46@.29@.82@-4,w_sub_gmt.jpg@6.08@.71@.84@3
 O chips 14.5 out=15.0 y=.72 items=Argos@14.58
 O title 15.0 out=16.6 text=london y=.47 sub=here_in sat=15.6 lat=15.82 step=.06 path=M_-60_520_C_220_380,_330_760,_790_640
 O slider 16.62 out=18.2 y=.84 from=.06 to=.97 move=16.8 dur=1.3
-O title 20.75 out=22.133 depth=1 text=rolex y=.38 sub=my_first sat=21.1 lat=21.3 step=.07 orb=1 ox=.55 oy=.5 orbr=.34
+O title 20.75 out=22.133 text=rolex y=.165 sub=my_first sat=21.05 lat=21.3 step=.07 orb=1 ox=.5 oy=.17 orbr=.3 path=M_-60_150_C_200_40,_330_410,_790_280
 O barfill 23.44 out=26.433 value=50 suffix=+ small=I_probably_owned avatar=avatar.jpg dur=1.4 sat=23.5 nat=23.6 pan=25.2 panx=260 label=watches lat=25.4
-O photos 26.9 out=28.08 w=.34 items=wrist.jpg@26.94@.29@.83@-4,held.jpg@27.4@.71@.85@3
+O photos 26.9 out=28.08 w=.34 items=w_datejust_wrist.jpg@26.94@.29@.83@-4,w_patek.jpg@27.4@.71@.85@3
 O underline 28.3 word=favorite colour=red
 O card 29.2 out=32.7 y=.75 k=Patek_Philippe v=Nautilus_5711R kat=29.4 vat=30.26
