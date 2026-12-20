@@ -12,6 +12,7 @@ BLOCK_DELAY = 0.05  # a caption block lands this long after whisper's first word
 LINE_STAGGER = 0.033  # lines of one block cascade top to bottom, 1 frame apart
 SWAP_DELAY = 0.02  # swap-line words change this long after they are spoken
 EXIT_GAP = 0.05  # a group starts its exit this long before the next caption enters
+MIN_HOLD = 0.45  # the last word of a group stays readable at least this long: the next group's first words wait
 WORD_GAP = 0.067  # words enter one by one as they are spoken, at least 2 frames apart (never as one block)
 
 
@@ -45,6 +46,7 @@ def parse_token(tok, default_style="sm", default_colour=None):
     display = spoken
     if "=" in spoken:
         spoken, display = spoken.split("=", 1)
+    display = display.replace("_", " ")  # display text may hold a phrase: from_the_time -> "from the time"
     style = parts[1] if len(parts) > 1 and parts[1] else default_style
     colour = parts[2] if len(parts) > 2 else default_colour
     return {"spoken": spoken, "text": display, "style": style, "colour": colour,
@@ -128,7 +130,9 @@ def main():
         else:
             lines = []
             for ln in body.split("/"):
-                block, items = parse_line(ln.strip())
+                ln = ln.strip()
+                corners = ln.startswith("^")  # ^ spreads a small-word line to both top corners of the hero
+                block, items = parse_line(ln.lstrip("^ "))
                 ts = []
                 for it in items:
                     if it["kind"] == "word":
@@ -144,7 +148,7 @@ def main():
                                 swap_first = pt
                         if not any(i["kind"] == "word" for i in items):
                             ts.append(swap_first)
-                lines.append({"block": block, "t": min(ts), "items": items})
+                lines.append({"block": block, "t": min(ts), "items": items, **({"corners": True} if corners else {})})
             blocks = {}
             for ln in lines:
                 blocks.setdefault(ln["block"], []).append(ln)
@@ -165,9 +169,23 @@ def main():
                     it["in"] = prev = round(wi, 3)
             captions.append({"type": "group", "x": float(kv.get("x", .5)), "y": float(kv["y"]) if "y" in kv else None,
                              "whip": int(kv.get("whip", 1)), "depth": int(kv.get("depth", 0)), "out": float(kv["out"]) if "out" in kv else None,
-                             "enter": kv.get("enter"), "lines": lines})
+                             "enter": kv.get("enter"), "lines": lines, **({"out_fixed": True} if "out" in kv else {})})
         W.ptr = max(W.ptr, maxi + 1)
 
+    # minimum hold: if a group's last word would be cut off by the next group's first words, those words wait
+    for i in range(len(captions) - 1):
+        c, n = captions[i], captions[i + 1]
+        if c["type"] != "group" or n["type"] != "group" or c.get("out_fixed"):
+            continue
+        last = max(it["in"] for ln in c["lines"] for it in ln["items"] if it["kind"] == "word")
+        floor, prev = last + MIN_HOLD, None
+        for ln in n["lines"]:
+            for it in ln["items"]:
+                if it["kind"] != "word":
+                    continue
+                v = max(it["in"], floor if prev is None else max(floor, prev + WORD_GAP))
+                it["in"] = prev = round(v, 3)
+            ln["in"] = min([it["in"] for it in ln["items"] if it["kind"] == "word"] or [ln["in"]])
     for c in captions:
         if c["type"] == "single":
             ws = sorted(c["words"], key=lambda w: w["t"])

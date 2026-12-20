@@ -1,0 +1,40 @@
+# Watch-collector talking head (raw ImanGadzhiRaw.mp4, 35.3 s), edited in the glow look cloned from reference 2e5882a2
+# (yellow glowing hero words that bloom in place, white small words in the hero's top corners, glass slider / chips /
+# card graphics, condensed letter-by-letter title with a light swoosh, full-frame bar-fill cutaway, blur-punch cuts).
+# Graphics follow THIS clip's content: savings slider for "saved up for a couple weeks", Argos / London chips,
+# ROLEX title, 50+ watches bar fill, Patek Philippe Nautilus card. Captions sit below the chin (--shots zones).
+# Render with --duration 36.0: the last frame holds 0.7 s so THIS lands. Syntax: see plan_ave_demo.txt; ^ = small words spread to the hero's top corners; _ = space in display text.
+
+G | ^I:sm don't=don't_go:sm / anywhere:hero:yellow
+G | ^without:sm a:sm / watch:hero:yellow
+G | ^even=even_if:sm going=I'm_going:sm / abroad:hero:yellow
+G | ^literally:sm for=for_a:sm / few:lg days:hero:yellow
+G out=6.84 | ^I'm=I'm_bringing:sm a:sm / watch:lg roll:hero:yellow / with:sm me.=me:sm
+G | ^Watches:sm something=are_something:sm / I've=I've_been:sm / infatuated:hero:yellow / with:sm
+G | ^from=from_the_time:sm was=I_was:sm / eight=8:hero:yellow years=years_old:lg
+G | ^and=and_I_bought:sm first=my_first:sm / Timex:hero:yellow
+G | ^from=for_just:sm / 15=£15:hero:yellow
+G | I=I_remember:sm got=I_got_it:sm from:sm
+G | ^saved=saved_up:sm for=for_a:sm / couple:md weeks:hero:yellow
+G | ^and=and_my:sm watch=watch_collecting:sm / journey:hero:yellow
+G out=20.7 | ^when=when_I_was:sm / 18:hero:yellow
+G out=23.4 | ^so=so_at:sm this:sm / point,=point:hero:yellow
+G out=29.15 | ^On=On_the_wrist:sm moment=at_the_moment:sm / favorite:hero:yellow / piece:sm ever:lg
+G | ^If=If_I_had:sm to=to_have:sm / one:md watch:hero:yellow
+G out=36.0 | rest=for_the_rest_of_my_life:sm / ^it=it_would:sm be:sm / this.=THIS:hero:yellow
+
+FX defocus 2.333
+FX defocus 6.94
+FX defocus 12.767
+FX defocus 16.2
+FX defocus 22.133
+FX defocus 23.44
+FX defocus 26.433
+FX defocus 30.84
+
+O chips 14.5 out=16.15 y=.72 items=Argos@14.58,Here_in_London@15.7
+O slider 16.25 out=18.2 y=.84 from=.06 to=.97 move=16.5 dur=1.5
+O title 20.74 out=22.1 text=Rolex sub=my_first y=.76 lat=21.3 step=.07
+O barfill 23.44 out=26.433 value=50 suffix=+ label=Watches small=I_probably_owned dur=1.45 lat=25.5
+O underline 28.3 word=favorite colour=red
+O card 29.2 out=32.7 y=.75 k=Patek_Philippe v=Nautilus_5711R kat=29.4 vat=30.26

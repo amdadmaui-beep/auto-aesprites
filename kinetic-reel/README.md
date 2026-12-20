@@ -30,3 +30,16 @@ python timing_check.py ref_events.json track.json  # verify caption timing again
   `python face_check.py rects.json shots.json` lists any frame where one overlaps the speaker's face (must be 0).
 - Behind-the-head groups (`depth=1`) are drawn under a canvas cut-out of the speaker that is composited only after the
   frame and its matte have decoded, and sit at crown height (y=.08 on the wide shot) so the face stays clear.
+
+## Glow look (theme `glow`, cloned from a reel reference, Dec 2026)
+`--theme glow` switches the engine to a second look; the approved AVE style is untouched.
+- Type: Outfit (rounded geometric) for captions, Oswald (condensed) for titles; `setup.sh` fetches both (OFL).
+- Hero words bloom in place (1.14x, blur 12 -> 0, ~2 frames to sharp, expo.out) with a lemon-yellow gradient and soft glow;
+  small words fade up 12 px. Exits are a 0.1 s blur-fade, 15 ms apart. Groups rise slowly.
+- Plan: `^` at the start of a line spreads its small words to the hero's top corners; `_` in display text is a space.
+- Graphics (`O` lines): `slider` (glass pill, flame knob, fill moves from/to), `chips` (white chips, items=label@time,...),
+  `card` (glass card k=label v=value), `title` (condensed letters build one by one with a light swoosh), `barfill`
+  (full-frame cutaway: glowing bar fills while the number counts up), `underline` (glowing line under a word).
+- `FX defocus T`: the reference's blur-punch cut (2 frames of defocus + 6 % push before the cut, 5 frames back).
+- Groups keep their last word on screen at least 0.45 s (MIN_HOLD in make_timeline.py).
+- Example: `plan_iman_glow.txt` (35 s watch-collector talking head).
