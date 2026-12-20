@@ -14,6 +14,9 @@ python timing_check.py ref_events.json track.json  # verify caption timing again
 - Plan syntax: top of `plan_ave_demo.txt` refers to it; groups `G`, single words `S`, transitions `FX`, overlays `O`, `N>` entry blocks, `[a | b]` swap lines, `@time` overrides.
 - Themes: `ref` (blue / cyan / green / red) and `ave` (lime / paper / ink).
 
+## Landscape raw footage
+`prep_footage.py SOURCE shots.json foot/` crops each camera angle to 9:16 (framings per angle, optional punch-in framing) and adds the slow push-in. Shot boundaries come from `ffmpeg -vf scdet`. `plan_talking_head.txt` is the plan for the client talking-head raw (theme `ref`).
+
 ## Demo credits
 `plan_realtor.txt` (AVE pitch to realtors) uses Mixkit real estate clips 12946, 36087, 3090, 6518, 12877, 21812, 36136, 36114, 41185, 5962 and 15064 and the Mixkit track "Deep Urban" (Mixkit free licences), with a Piper TTS voiceover. The voice says "Ah-vay Studio".
 

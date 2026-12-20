@@ -161,6 +161,9 @@ function buildGroup(c, tl, th) {
         tl.fromTo(w.querySelector('.t'), {clipPath: 'inset(0 100% 0 0 round .7em)'}, {clipPath: 'inset(0 0% 0 0 round .7em)', duration: .27, ease: 'expo.out', immediateRender: false}, ln.in);
     }
   }
+  // auto-fit: a group wider than 90 % of the frame is scaled down to fit (long hero words)
+  const ws = [...lines.children].map(L => L.scrollWidth), maxW = Math.max(...ws);
+  if (maxW > .9 * W) { lines.style.transform = `scale(${(.9 * W / maxW).toFixed(3)})`; lines.style.transformOrigin = '50% 50%'; }
   if (c.out < TL.duration - .01) whipOut(tl, exit, c.out);
 }
 
