@@ -68,3 +68,8 @@ Used as photo B-roll and photo cards; CC BY / CC BY-SA require this credit in th
 - Rolex Datejust 36 126200-0006.jpg by Remi Mathis (CC BY-SA 4.0), https://commons.wikimedia.org/wiki/File:Rolex_Datejust_36_126200-0006.jpg
 - Mysub16613x.JPG by Eternalsleeper at English Wikipedia (Public domain), https://commons.wikimedia.org/wiki/File:Mysub16613x.JPG
 - Rolex Submariner and GMT Master II.jpg by OpaleHorse (CC BY-SA 4.0), https://commons.wikimedia.org/wiki/File:Rolex_Submariner_and_GMT_Master_II.jpg
+
+## Music (watch-collector v5)
+Mixkit free-licence track id 455 (assets.mixkit.co/music/455/455.mp3), started 20.87 s in so its drop lands on the first
+B-roll cut (2.33 s); ~86.6 BPM. Ducked under the voice with sidechaincompress, whole mix loudnorm -14 LUFS.
+`make_timeline.py --beats=FIRST,PERIOD` gives the engine the beat grid; hero words pulse on every beat.

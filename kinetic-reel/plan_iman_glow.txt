@@ -18,7 +18,7 @@ G | ^from=for_just:sm / 15=£15:hero:yellow
 G out=15.0 | I=I_remember:sm got=I_got_it:sm from:sm
 G | ^saved=saved_up:sm@16.65 for=for_a:sm / couple:md weeks:hero:yellow
 G | ^and=and_my:sm watch=watch_collecting:sm / journey:hero:yellow
-G out=20.7 | ^when=when_I_was:sm / 18:hero:yellow
+G out=20.65 | ^when=when_I_was:sm / 18:hero:yellow
 G out=23.4 | ^so=so_at:sm this:sm / point,=point:hero:yellow
 G out=29.15 | ^On=On_the_wrist:sm moment=at_the_moment:sm / favorite:hero:yellow / piece:sm ever:lg
 G | ^If=If_I_had:sm to=to_have:sm / one:md watch:hero:yellow

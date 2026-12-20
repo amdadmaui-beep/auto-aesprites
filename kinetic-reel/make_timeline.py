@@ -84,6 +84,7 @@ def main():
     ap.add_argument("--plate", default="demo")
     ap.add_argument("--masks", default=None, help="person mattes dir (relative to the timeline file) for depth=1 groups")
     ap.add_argument("--assets", default=None, help="images dir for photo cards / avatars (relative to the timeline file)")
+    ap.add_argument("--beats", default=None, help="music beat grid 'first,period' in video seconds (hero words pulse on it)")
     ap.add_argument("--shots", default=None, help="shots.json from prep_footage.py: groups without y= are placed in their shot's caption zone")
     ap.add_argument("--zones", default="wide=.60,punch=.64,side=.75",
                     help="caption centre y per framing, below the speaker's chin (used with --shots)")
@@ -234,8 +235,13 @@ def main():
                     if it["kind"] == "word":
                         it["in"] = min(it["in"], round(c["out"] - .2, 3))
     dur = a.duration or max(c["out"] for c in captions)
+    beats = []
+    if a.beats:
+        b0, per = map(float, a.beats.split(","))
+        while b0 < 0: b0 += per
+        while b0 < dur: beats.append(round(b0, 3)); b0 += per
     tl = {"w": 720, "h": 1280, "fps": a.fps, "duration": dur, "theme": a.theme, 
-          "plate": a.plate, "footage": a.footage, "masks": a.masks, "assets": a.assets, "captions": captions, "fx": fx, "overlays": overlays}
+          "plate": a.plate, "footage": a.footage, "masks": a.masks, "assets": a.assets, "beats": beats, "captions": captions, "fx": fx, "overlays": overlays}
     json.dump(tl, open(a.out, "w"), indent=1)
     print(f"{len(captions)} captions, {len(fx)} transitions, {len(overlays)} overlays, {dur:.2f}s -> {a.out}")
 
