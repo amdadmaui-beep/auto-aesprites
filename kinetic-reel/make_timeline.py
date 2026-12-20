@@ -1,0 +1,176 @@
+"""Build timeline.json for the kinetic-reel engine from a caption plan and a whisper words.json.
+
+usage: python make_timeline.py PLAN WORDS_JSON OUT_JSON [--duration S] [--theme ref|ave] [--footage DIR --fps N]
+
+Plan syntax is documented at the top of plan_ref.txt.
+Word timing: each token is matched to the next unused transcript word with the same letters,
+searching forward from where the previous caption ended. `@time` overrides the lookup.
+"""
+import json, re, sys, argparse
+
+BLOCK_DELAY = 0.05  # a caption block lands this long after whisper's first word start
+LINE_STAGGER = 0.033  # lines of one block cascade top to bottom, 1 frame apart
+SWAP_DELAY = 0.02  # swap-line words change this long after they are spoken
+EXIT_GAP = 0.05  # a group starts its exit this long before the next caption enters
+
+
+def norm(s):
+    return re.sub(r"[^a-z0-9$]", "", s.lower())
+
+
+class Words:
+    def __init__(self, words):
+        self.w = words
+        self.used = [False] * len(words)
+        self.ptr = 0
+
+    def find(self, key, start, quiet=False):
+        k = norm(key)
+        for i in range(start, len(self.w)):
+            if not self.used[i] and norm(self.w[i]["w"]) == k:
+                self.used[i] = True
+                return i
+        if quiet:
+            return None
+        raise SystemExit(f"plan word '{key}' not found in transcript after index {start}")
+
+
+def parse_token(tok, default_style="sm", default_colour=None):
+    tok = re.sub(r"^\d>", "", tok)
+    m = re.match(r"^(.*?)(@[0-9.]+)?$", tok)
+    body, at = m.group(1), m.group(2)
+    parts = body.split(":")
+    spoken = parts[0]
+    display = spoken
+    if "=" in spoken:
+        spoken, display = spoken.split("=", 1)
+    style = parts[1] if len(parts) > 1 and parts[1] else default_style
+    colour = parts[2] if len(parts) > 2 else default_colour
+    return {"spoken": spoken, "text": display, "style": style, "colour": colour,
+            "at": float(at[1:]) if at else None}
+
+
+def parse_line(line):
+    """A line is a list of items; an item is a token or a swap list of phrases."""
+    items = []
+    bm = re.search(r"(?:^|\s)(\d)>", line)
+    block = int(bm.group(1)) if bm else 1
+    for m in re.finditer(r"(?:\d>)?\[(.*?)\]([^\s]*)|(\S+)", line):
+        if m.group(3):
+            items.append({"kind": "word", **parse_token(m.group(3))})
+            continue
+        suffix = m.group(2)  # e.g. :lg or :hero:red@22.8
+        sm = re.match(r"^:?([a-z]*)(?::([a-z]+))?(@[0-9.]+)?$", suffix or "")
+        dstyle = (sm.group(1) or "sm") if sm else "sm"
+        dcol = sm.group(2) if sm else None
+        phrases = []
+        for ph in m.group(1).split("|") if "|" in m.group(1) else m.group(1).split():
+            toks = [parse_token(t, dstyle, dcol) for t in ph.split()]
+            phrases.append(toks)
+        items.append({"kind": "swap", "phrases": phrases})
+    return block, items
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("plan"); ap.add_argument("words"); ap.add_argument("out")
+    ap.add_argument("--duration", type=float, default=None)
+    ap.add_argument("--theme", default="ref")
+    ap.add_argument("--footage", default=None)
+    ap.add_argument("--fps", type=float, default=30)
+    ap.add_argument("--plate", default="demo")
+    a = ap.parse_args()
+
+    W = Words(json.load(open(a.words)))
+    captions, fx, overlays = [], [], []
+
+    for raw in open(a.plan):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        head, _, body = line.partition("|")
+        hp = head.split()
+        kind, kv = hp[0], dict(p.split("=", 1) for p in hp[1:] if "=" in p)
+        if kind in ("FX", "O"):
+            rest = {k: (float(v) if re.match(r"^[0-9.]+$", v) else v) for k, v in kv.items()}
+            pos = [p for p in hp[1:] if "=" not in p]
+            (fx if kind == "FX" else overlays).append({"type": pos[0], "t": float(pos[1]), **rest})
+            continue
+        start = W.ptr
+        maxi = start - 1
+
+        def timed(tok):
+            nonlocal maxi
+            if tok["at"] is not None:
+                tok["t"] = tok["at"]
+                W.find(tok["spoken"], start, quiet=True)  # consume it so later lookups skip it
+            else:
+                i = W.find(tok["spoken"], start)
+                maxi = max(maxi, i)
+                tok["t"] = W.w[i]["s"]
+            del tok["at"]
+            return tok
+
+        if kind == "S":
+            toks = [timed(parse_token(t, "single")) for t in body.split()]
+            for t in toks:
+                t["style"] = "single"
+            captions.append({"type": "single", "x": float(kv.get("x", .5)), "y": float(kv.get("y", .45)),
+                             "whip": int(kv.get("whip", 0)), "out": float(kv["out"]) if "out" in kv else None,
+                             "words": toks})
+        else:
+            lines = []
+            for ln in body.split("/"):
+                block, items = parse_line(ln.strip())
+                ts = []
+                for it in items:
+                    if it["kind"] == "word":
+                        ts.append(timed(it)["t"])
+                    else:
+                        for k, ph in enumerate(it["phrases"]):
+                            for t in ph:
+                                timed(t)
+                            pt = min(t["t"] for t in ph)
+                            for t in ph:
+                                t["swap_at"] = round(pt + SWAP_DELAY, 3)
+                            if k == 0:
+                                swap_first = pt
+                        if not any(i["kind"] == "word" for i in items):
+                            ts.append(swap_first)
+                lines.append({"block": block, "t": min(ts), "items": items})
+            blocks = {}
+            for ln in lines:
+                blocks.setdefault(ln["block"], []).append(ln)
+            for bl in blocks.values():
+                bt = min(ln["t"] for ln in bl) + BLOCK_DELAY
+                for k, ln in enumerate(bl):
+                    ln["in"] = round(bt + k * LINE_STAGGER, 3)
+            captions.append({"type": "group", "x": float(kv.get("x", .5)), "y": float(kv.get("y", .45)),
+                             "whip": int(kv.get("whip", 1)), "out": float(kv["out"]) if "out" in kv else None,
+                             "lines": lines})
+        W.ptr = max(W.ptr, maxi + 1)
+
+    for c in captions:
+        if c["type"] == "single":
+            ws = sorted(c["words"], key=lambda w: w["t"])
+            for k, w in enumerate(ws):
+                w["in"] = w["t"]
+            c["in"] = ws[0]["in"]
+        else:
+            c["in"] = min(ln["in"] for ln in c["lines"])
+    for i, c in enumerate(captions):
+        if c["out"] is None:
+            c["out"] = round(captions[i + 1]["in"] - EXIT_GAP, 3) if i + 1 < len(captions) else a.duration
+        if c["type"] == "single":
+            ws = sorted(c["words"], key=lambda w: w["t"])
+            for k, w in enumerate(ws):
+                w["out"] = ws[k + 1]["in"] if k + 1 < len(ws) else c["out"]
+    dur = a.duration or max(c["out"] for c in captions)
+    tl = {"w": 720, "h": 1280, "fps": a.fps, "duration": dur, "theme": a.theme, 
+          "plate": a.plate, "footage": a.footage, "captions": captions, "fx": fx, "overlays": overlays}
+    json.dump(tl, open(a.out, "w"), indent=1)
+    print(f"{len(captions)} captions, {len(fx)} transitions, {len(overlays)} overlays, {dur:.2f}s -> {a.out}")
+
+
+if __name__ == "__main__":
+    main()

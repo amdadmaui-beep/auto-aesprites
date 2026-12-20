@@ -1,0 +1,323 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Kinetic reel engine</title>
+<style>
+@font-face{font-family:P;src:url(fonts/Poppins-Light.ttf);font-weight:300}
+@font-face{font-family:P;src:url(fonts/Poppins-Regular.ttf);font-weight:400}
+@font-face{font-family:P;src:url(fonts/Poppins-SemiBold.ttf);font-weight:600}
+@font-face{font-family:P;src:url(fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:P;src:url(fonts/Poppins-ExtraBold.ttf);font-weight:800}
+html,body{margin:0;width:720px;height:1280px;overflow:hidden;background:#0e0e0e}
+#stage{position:absolute;inset:0;overflow:hidden}
+#plateWrap{position:absolute;inset:0;transform-origin:50% 45%}
+#plate{position:absolute;inset:0;overflow:hidden}
+#plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.clip{position:absolute;inset:-3%;visibility:hidden}
+.clip .sky,.clip .ground,.clip .tree,.clip .subj,.clip .head{position:absolute}
+#white{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#ov,#cap{position:absolute;inset:0}
+svg.defs{position:absolute;width:0;height:0}
+.group{position:absolute;left:0;top:0}
+.drift,.exit{position:relative}
+.lines{display:flex;flex-direction:column;align-items:center;white-space:nowrap}
+.line{display:flex;align-items:flex-end;justify-content:center;line-height:.84;position:relative}
+.w{position:relative;display:inline-block;font-family:P;color:#fff;margin:0 .07em;visibility:hidden}
+.w .t{position:relative;display:inline-block;filter:drop-shadow(0 3px 10px rgba(0,0,0,.35))}
+.sm{font-weight:300;font-size:38px;align-self:flex-start;margin-top:.15em}
+.md{font-weight:600;font-size:52px}
+.lg{font-weight:700;font-size:60px;letter-spacing:-.01em}
+.hero{font-weight:800;font-size:104px;letter-spacing:-.025em;margin-top:-.1em;margin-bottom:-.08em}
+.brand{font-weight:800;font-size:70px;letter-spacing:-.02em}
+.pill .t{font-weight:700;font-size:34px;padding:.06em .55em .12em;border-radius:.7em;margin-top:.15em}
+.single{position:absolute;font-family:P;font-weight:600;font-size:48px;color:#fff;white-space:nowrap;visibility:hidden}
+.single .m{display:inline-block}
+.single .t{display:inline-block;filter:drop-shadow(0 3px 10px rgba(0,0,0,.4))}
+.hero .t,.grad .t{-webkit-background-clip:text;background-clip:text;color:transparent;background-size:280% 100%;background-position:100% 0}
+.streak{position:absolute;left:35%;top:28%;width:160%;height:44%;transform-origin:0 50%;filter:blur(9px);opacity:0;pointer-events:none}
+.swap{display:grid}
+.swap>.ph{grid-area:1/1;display:flex;align-items:flex-end;justify-content:center;visibility:hidden}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="plateWrap"><div id="plate"></div></div>
+  <div id="white"></div>
+  <svg id="ov" viewBox="0 0 720 1280"></svg>
+  <div id="cap"></div>
+</div>
+<svg class="defs"><defs id="defs">
+  <filter id="plateFx" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <feGaussianBlur id="pfBlur" in="SourceGraphic" stdDeviation="0 0" edgeMode="duplicate" result="b"/>
+    <feColorMatrix in="b" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/>
+    <feOffset id="pfR" in="r" dx="0" result="ro"/>
+    <feColorMatrix in="b" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/>
+    <feColorMatrix in="b" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="bl"/>
+    <feOffset id="pfB" in="bl" dx="0" result="bo"/>
+    <feComposite in="ro" in2="g" operator="arithmetic" k2="1" k3="1" result="rg"/>
+    <feComposite in="rg" in2="bo" operator="arithmetic" k2="1" k3="1"/>
+  </filter>
+</defs></svg>
+<script src="vendor/gsap.min.js"></script>
+<script>
+// Motion constants measured from the reference (see .reanimate/kinetic-reel/spec.md rows 1-19).
+const M = {
+  inDur: .13, inEase: 'expo.out', inFrom: -.45, inBlur: 28, blurDur: .16,
+  outDur: .10, outEase: 'power2.in', outTo: .5, outBlur: 34,
+  driftX: .015, driftY: .012, driftScale: .04,
+  streakIn: .10, streakOut: .45,
+  shimmerAt: .85, shimmerDur: .6,
+  swapDur: .07, swapFrom: -.12, swapBlur: 14,
+};
+const THEMES = {
+  ref: {blue:['#2f7cf6','#8fd0ff'], cyan:['#3fc6dc','#c7f5ff'], green:['#18b83a','#a6ff58'],
+        red:['#e8231f','#ff7158'], white:['#ffffff','#e9eef5'], brand:'#17204d', pill:['#1d63d8','#3d9bff'], pillText:'#fff',
+        arc:'#24338a', card:['#2a2f3a','#cfd6e2']},
+  ave: {blue:['#b6f01c','#e4ff8c'], cyan:['#f3f2ee','#ffffff'], green:['#c8ff2e','#f0ffb8'],
+        red:['#ff4d2e','#ff9b7a'], white:['#f3f2ee','#ffffff'], brand:'#c8ff2e', pill:['#c8ff2e','#e4ff8c'], pillText:'#0e0e0e',
+        arc:'#c8ff2e', card:['#1a1a1a','#3a3a3a']},
+};
+let TL, W = 720, H = 1280, master, P, blurs = [], footage = null;
+const NS = 'http://www.w3.org/2000/svg';
+
+function el(tag, cls, parent, text) {
+  const e = document.createElement(tag); if (cls) e.className = cls;
+  if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e;
+}
+function svg(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]);
+  (parent || document.getElementById('ov')).appendChild(e); return e;
+}
+// Horizontal motion blur: one SVG filter per moving element, driven by a proxy value.
+function hblur(target) {
+  const id = 'hb' + blurs.length;
+  const f = svg('filter', {id, x: '-60%', y: '-20%', width: '220%', height: '140%'}, document.getElementById('defs'));
+  const g = svg('feGaussianBlur', {stdDeviation: '0 0'}, f);
+  const b = {v: 0, el: target, g, id, last: -1}; blurs.push(b); return b;
+}
+function colourise(w, colour, th) {
+  const c = th[colour || 'white'] || th.white;
+  const t = w.querySelector('.t');
+  if (w.classList.contains('hero') || colour && colour !== 'white') {
+    w.classList.add('grad');
+    t.style.backgroundImage = `linear-gradient(100deg, ${c[0]} 0%, ${c[1]} 40%, #ffffff 47%, ${c[1]} 54%, ${c[0]} 100%)`;
+  }
+  return c;
+}
+function makeWord(tok, parent, th) {
+  const w = el('span', 'w ' + tok.style, parent); const t = el('span', 't', w, tok.text);
+  if (tok.style === 'brand') t.style.color = th.brand;
+  if (tok.style === 'pill') { t.style.background = `linear-gradient(90deg, ${th.pill[0]}, ${th.pill[1]})`; t.style.color = th.pillText; }
+  const c = colourise(w, tok.colour, th);
+  if (tok.style === 'hero') {
+    const s = el('span', 'streak', w); s.style.background = `linear-gradient(90deg, ${c[1]}cc, ${c[0]}66 40%, transparent)`;
+  }
+  return w;
+}
+function whipIn(tl, target, t, opts = {}) {
+  const from = opts.from ?? M.inFrom, dur = opts.dur ?? M.inDur, bl = opts.blur ?? M.inBlur;
+  tl.fromTo(target, {x: from * W, autoAlpha: 0}, {x: 0, autoAlpha: 1, duration: dur, ease: M.inEase, immediateRender: false}, t);
+  const b = hblur(target);
+  tl.fromTo(b, {v: bl}, {v: 0, duration: opts.blurDur ?? M.blurDur, ease: 'power2.out', immediateRender: false}, t);
+}
+function whipOut(tl, target, t) {
+  tl.to(target, {x: M.outTo * W, autoAlpha: 0, duration: M.outDur, ease: M.outEase}, t);
+  const b = hblur(target);
+  tl.fromTo(b, {v: 0}, {v: M.outBlur, duration: M.outDur, ease: M.outEase, immediateRender: false}, t);
+}
+
+function buildGroup(c, tl, th) {
+  const g = el('div', 'group', document.getElementById('cap'));
+  const drift = el('div', 'drift', g), exit = el('div', 'exit', drift), lines = el('div', 'lines', exit);
+  gsap.set(g, {x: c.x * W, y: c.y * H, xPercent: -50, yPercent: -50});
+  const life = c.out - c.in;
+  tl.fromTo(drift, {x: 0, y: 0, scale: 1}, {x: M.driftX * W, y: M.driftY * H, scale: 1 + M.driftScale, duration: life + M.outDur, ease: 'none', immediateRender: false}, c.in);
+  for (const ln of c.lines) {
+    const L = el('div', 'line', lines);
+    const lineWords = [];
+    for (const it of ln.items) {
+      if (it.kind === 'word') { const w = makeWord(it, L, th); w.dataset.id = it.text; lineWords.push([w, it]); continue; }
+      const sw = el('span', 'swap', L);
+      const phs = it.phrases.map(ph => { const p = el('span', 'ph', sw); ph.forEach(tok => makeWord(tok, p, th)); return [p, ph]; });
+      phs.forEach(([p, ph], k) => {
+        p.querySelectorAll('.w').forEach(w => { w.style.visibility = 'inherit'; w.dataset.id = w.textContent; });
+        const at = Math.max(ln.in, ph[0].swap_at);
+        const until = k + 1 < phs.length ? phs[k + 1][1][0].swap_at : null;
+        if (k === 0) whipIn(tl, p, at); else whipIn(tl, p, at, {from: M.swapFrom, dur: M.swapDur, blur: M.swapBlur, blurDur: M.swapDur});
+        if (until != null) tl.set(p, {autoAlpha: 0}, until);
+      });
+    }
+    for (const [w, it] of lineWords) {
+      whipIn(tl, w, ln.in);
+      const s = w.querySelector('.streak');
+      if (s) {
+        tl.fromTo(s, {scaleX: 0, opacity: .95}, {scaleX: 1, duration: M.streakIn, ease: 'power2.out', immediateRender: false}, ln.in);
+        tl.to(s, {opacity: 0, duration: M.streakOut, ease: 'power2.out'}, ln.in + M.streakIn);
+      }
+      if (it.style === 'hero' && c.out - ln.in > M.shimmerAt + M.shimmerDur)
+        tl.fromTo(w.querySelector('.t'), {backgroundPosition: '100% 0'}, {backgroundPosition: '0% 0', duration: M.shimmerDur, ease: 'power1.inOut', immediateRender: false}, ln.in + M.shimmerAt);
+      if (it.style === 'pill')
+        tl.fromTo(w.querySelector('.t'), {clipPath: 'inset(0 100% 0 0 round .7em)'}, {clipPath: 'inset(0 0% 0 0 round .7em)', duration: .27, ease: 'expo.out', immediateRender: false}, ln.in);
+    }
+  }
+  if (c.out < TL.duration - .01) whipOut(tl, exit, c.out);
+}
+
+function buildSingle(c, tl) {
+  for (const w of c.words) {
+    // outer element: shown/hidden by hard sets; inner: the whip motion (so a short word's whip-in can't outlive its cut-out)
+    const s = el('div', 'single', document.getElementById('cap')); const m = el('span', 'm', s); el('span', 't', m, w.text); s.dataset.id = w.text;
+    gsap.set(s, {x: c.x * W, y: c.y * H, xPercent: -50, yPercent: -50});
+    tl.set(s, {autoAlpha: 1}, w.in);
+    if (c.whip) whipIn(tl, m, w.in);
+    if (c.whip && w.out >= c.out - .001) whipOut(tl, m, w.out); else tl.set(s, {autoAlpha: 0}, w.out);
+  }
+}
+
+// ---- footage plate -------------------------------------------------------------
+function buildPlate(tl) {
+  const plate = document.getElementById('plate');
+  if (TL.footage) { footage = el('img', '', plate); return; }
+  // Demo plate: a stand-in scene per clip so cuts, whips, flashes and zooms are visible.
+  const cuts = [0, ...TL.fx.filter(f => f.type !== 'desat').map(f => f.t), TL.duration];
+  const pal = [['#9fb3c8','#d9c3a5','#2f5d3a'],['#b9c4cf','#8c8f7a','#38663f'],['#c9d3dd','#cfb896','#3e5f2e'],['#a7b8c9','#7d8a6d','#4a6b38']];
+  for (let i = 0; i < cuts.length - 1; i++) {
+    const p = pal[i % pal.length], k = el('div', 'clip', plate);
+    const sky = el('div', 'sky', k); Object.assign(sky.style, {inset: '0 0 45% 0', background: `linear-gradient(${p[0]}, #eef1f4)`});
+    const gr = el('div', 'ground', k); Object.assign(gr.style, {inset: '55% 0 0 0', background: `linear-gradient(${p[1]}, #6b6458)`});
+    for (let j = 0; j < 5; j++) { const tr = el('div', 'tree', k);
+      Object.assign(tr.style, {left: `${(j * 23 + i * 11) % 100}%`, top: '8%', width: '9%', height: '50%', borderRadius: '45% 45% 8% 8%', background: p[2], opacity: .85}); }
+    const sz = [1, 1.25, .8, 1.1][i % 4];
+    const body = el('div', 'subj', k); Object.assign(body.style, {left: `${50 - 14 * sz}%`, top: `${36 - 4 * sz}%`, width: `${28 * sz}%`, height: `${70 * sz}%`, borderRadius: '30% 30% 6% 6%', background: '#1c2340'});
+    const head = el('div', 'head', k); Object.assign(head.style, {left: `${50 - 7 * sz}%`, top: `${36 - 15 * sz}%`, width: `${14 * sz}%`, height: `${12 * sz}%`, borderRadius: '50%', background: '#d9b79c', boxShadow: 'inset 0 18px 0 #e9e4d8'});
+    if (i === 0) k.style.visibility = 'visible'; else tl.set(k, {visibility: 'visible'}, cuts[i]); tl.set(k, {visibility: 'hidden'}, cuts[i + 1]);
+    tl.fromTo(k, {scale: 1, x: 0}, {scale: 1.06, x: (i % 2 ? -1 : 1) * 10, duration: cuts[i + 1] - cuts[i], ease: 'none', immediateRender: false}, cuts[i]);
+  }
+}
+
+function buildFx(tl) {
+  P = {hb: 0, blur: 0, rgb: 0, sat: 1, bri: 1, gray: 0, sc: 1, white: 0};
+  const ft = (from, to, dur, ease, at) => tl.fromTo(P, from, {...to, duration: dur, ease, immediateRender: false}, at);
+  for (const f of TL.fx) {
+    const t = f.t;
+    if (f.type === 'desat') { ft({sat: 1}, {sat: .22}, .07, 'power2.out', t - .2); ft({sat: .22}, {sat: 1}, .3, 'power2.out', t + .02); }
+    if (f.type === 'whip') { ft({hb: 0, sc: 1}, {hb: 70, sc: 1.1}, .14, 'power2.in', t - .14); ft({hb: 70, sc: 1.1}, {hb: 0, sc: 1}, .1, 'power2.out', t); }
+    if (f.type === 'rgb') { ft({blur: 0, rgb: 0}, {blur: 9, rgb: 8}, .17, 'power1.in', t - .17); ft({blur: 9, rgb: 8}, {blur: 0, rgb: 0}, .3, 'power2.out', t); }
+    if (f.type === 'mono') { ft({gray: 0, bri: 1}, {gray: 1, bri: 1.15}, .05, 'power1.out', t - .17);
+      ft({hb: 0}, {hb: 70}, .1, 'power2.in', t - .1); ft({gray: 1, bri: 1.15, hb: 70}, {gray: 0, bri: 1, hb: 0}, .15, 'power2.out', t); }
+    if (f.type === 'flash') { const pk = f.peak || 2.6;
+      ft({bri: 1, white: 0}, {bri: pk, white: 1}, .2, 'power2.in', t - .23);
+      ft({bri: pk, white: 1}, {bri: 1, white: 0}, .23, 'power2.out', t + .07); }
+    if (f.type === 'zoom') { ft({sc: 1, blur: 0}, {sc: 1.18, blur: 14}, .07, 'power2.in', t - .07); ft({sc: 1.18, blur: 14}, {sc: 1, blur: 0}, .13, 'expo.out', t); }
+  }
+}
+
+// ---- overlays (own drawings) -----------------------------------------------------
+function buildOverlays(tl, th) {
+  for (const o of TL.overlays) {
+    const t = o.t, out = o.out || t + 1.5;
+    const g = svg('g', {}); gsap.set(g, {autoAlpha: 0}); tl.set(g, {autoAlpha: 1}, t); tl.set(g, {autoAlpha: 0}, out);
+    if (o.type === 'arc') {
+      const cx = 360, cy = 430, r = 250, d = `M ${cx - r} ${cy} A ${r} ${r} 0 0 1 ${cx + r} ${cy}`;
+      const p = svg('path', {d, fill: 'none', stroke: th.arc, 'stroke-width': 6, 'stroke-linecap': 'round'}, g);
+      const len = Math.PI * r; p.setAttribute('stroke-dasharray', len);
+      tl.fromTo(p, {attr: {'stroke-dashoffset': len}}, {attr: {'stroke-dashoffset': 0}, duration: .6, ease: 'power2.inOut', immediateRender: false}, t);
+      [[cx - r, cy, t], [cx + r, cy, t + .55]].forEach(([x, y, at]) => {
+        const c = svg('circle', {cx: x, cy: y, r: 13, fill: th.arc, stroke: '#fff', 'stroke-width': 4}, g);
+        gsap.set(c, {transformOrigin: '50% 50%', scale: 0});
+        tl.fromTo(c, {scale: 0}, {scale: 1, duration: .25, ease: 'back.out(2)', immediateRender: false}, at);
+      });
+    }
+    if (o.type === 'cards') {
+      [[360, 150, 1.0, 0], [210, 205, .82, .1], [510, 205, .82, .2]].forEach(([x, y, s, d], i) => {
+        const cg = svg('g', {}, g);
+        svg('rect', {x: -95, y: -110, width: 190, height: 220, rx: 22, fill: i ? th.card[1] : th.card[0]}, cg);
+        svg('circle', {cx: 0, cy: -20, r: 40, fill: i ? '#a9b4c6' : '#4b5466'}, cg);
+        svg('rect', {x: -62, y: 30, width: 124, height: 70, rx: 35, fill: i ? '#a9b4c6' : '#4b5466'}, cg);
+        gsap.set(cg, {x, y, scale: s});
+        tl.fromTo(cg, {scale: s * .55, autoAlpha: 0, y: y + 24}, {scale: s, autoAlpha: 1, y, duration: .35, ease: 'back.out(1.6)', immediateRender: false}, t + d);
+      });
+    }
+    if (o.type === 'particles') {
+      let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < 26; i++) {
+        const r = svg('rect', {x: -14, y: -7, width: 28, height: 14, rx: 2, fill: '#cfe8c0', stroke: '#7fae6b', 'stroke-width': 1.5}, g);
+        const x0 = rnd() * 720, d = .6 + rnd() * .5, st = t + rnd() * (out - t - .3);
+        tl.fromTo(r, {x: x0, y: 280 + rnd() * 120, rotation: rnd() * 180, autoAlpha: .9}, {x: x0 + (rnd() - .5) * 120, y: 760 + rnd() * 200, rotation: '+=' + (180 + rnd() * 360), autoAlpha: 0, duration: d, ease: 'power1.in', immediateRender: false}, st);
+      }
+    }
+    if (o.type === 'icon') {
+      const ig = svg('g', {}, g); gsap.set(ig, {x: 200, y: 420});
+      svg('rect', {x: -95, y: -55, width: 190, height: 120, rx: 22, fill: '#6fb8ff', 'fill-opacity': .55, stroke: '#cfe9ff', 'stroke-width': 4}, ig);
+      svg('rect', {x: -45, y: -78, width: 70, height: 30, rx: 8, fill: '#6fb8ff', 'fill-opacity': .55, stroke: '#cfe9ff', 'stroke-width': 4}, ig);
+      svg('circle', {cx: 5, cy: 6, r: 40, fill: '#9fd3ff', 'fill-opacity': .5, stroke: '#e6f4ff', 'stroke-width': 5}, ig);
+      const b = hblur(ig);
+      tl.fromTo(ig, {autoAlpha: 0, scale: .9}, {autoAlpha: 1, scale: 1, duration: .3, ease: 'power2.out', immediateRender: false}, t);
+      tl.fromTo(b, {v: 12}, {v: 0, duration: .3, ease: 'power2.out', immediateRender: false}, t);
+    }
+    if (o.type === 'chart') {
+      const pts = [[40, 600], [180, 585], [300, 560], [420, 520], [540, 470], [680, 395]];
+      const d = 'M ' + pts.map(p => p.join(' ')).join(' L ');
+      const grad = svg('linearGradient', {id: 'cg' + t, x1: 0, y1: 0, x2: 0, y2: 1}, document.getElementById('defs'));
+      svg('stop', {offset: 0, 'stop-color': th.blue[1], 'stop-opacity': .55}, grad); svg('stop', {offset: 1, 'stop-color': th.blue[0], 'stop-opacity': 0}, grad);
+      const area = svg('path', {d: d + ' L 680 640 L 40 640 Z', fill: `url(#cg${t})`}, g);
+      const line = svg('path', {d, fill: 'none', stroke: th.blue[1], 'stroke-width': 5, 'stroke-linejoin': 'round'}, g);
+      const len = line.getTotalLength(); line.setAttribute('stroke-dasharray', len);
+      tl.fromTo(line, {attr: {'stroke-dashoffset': len}}, {attr: {'stroke-dashoffset': 0}, duration: .4, ease: 'power2.out', immediateRender: false}, t);
+      tl.fromTo(area, {clipPath: 'inset(0 100% 0 0)'}, {clipPath: 'inset(0 0% 0 0)', duration: .4, ease: 'power2.out', immediateRender: false}, t);
+    }
+  }
+}
+
+function apply() {
+  for (const b of blurs) {
+    const v = Math.round(b.v * 10) / 10;
+    if (v === b.last) continue; b.last = v;
+    b.g.setAttribute('stdDeviation', `${v} ${v * .08}`);
+    const base = b.el.style.filter && b.el.style.filter.replace(/url\([^)]*\)\s*/g, '').trim();
+    b.el.style.filter = v > .2 ? `url(#${b.id}) ${base || ''}`.trim() : (base || '');
+  }
+  const pw = document.getElementById('plateWrap');
+  const hb = P.hb + P.blur, useSvg = hb > .2 || P.rgb > .2;
+  document.getElementById('pfBlur').setAttribute('stdDeviation', `${hb.toFixed(2)} ${P.blur.toFixed(2)}`);
+  document.getElementById('pfR').setAttribute('dx', P.rgb.toFixed(2));
+  document.getElementById('pfB').setAttribute('dx', (-P.rgb).toFixed(2));
+  pw.style.filter = `${useSvg ? 'url(#plateFx) ' : ''}saturate(${P.sat}) brightness(${P.bri}) grayscale(${P.gray})`;
+  pw.style.transform = `scale(${P.sc})`;
+  document.getElementById('white').style.opacity = Math.max(0, Math.min(1, P.white)) ** 1.5;
+}
+
+window.build = function (tl) {
+  TL = tl; W = tl.w; H = tl.h;
+  const th = THEMES[tl.theme] || THEMES.ref;
+  master = gsap.timeline({paused: true});
+  buildPlate(master); buildFx(master); buildOverlays(master, th);
+  for (const c of tl.captions) (c.type === 'group' ? buildGroup : buildSingle)(c, master, th);
+  master.seek(0); apply();
+  return {duration: master.duration(), blurs: blurs.length};
+};
+window.seek = async function (t) {
+  master.seek(t, false); apply();
+  if (footage) {
+    const n = Math.min(TL.footageFrames, Math.floor(t * TL.fps + 1e-6) + 1);
+    const src = `${TL.footage}/${String(n).padStart(5, '0')}.jpg`;
+    if (!footage.src.endsWith(src)) { footage.src = src; await footage.decode().catch(() => {}); }
+  }
+  return true;
+};
+// Measurement for the verification step: every visible caption word, its centre and its effective opacity.
+window.track = function () {
+  const out = [];
+  document.querySelectorAll('#cap .w, #cap .single').forEach(e => {
+    let op = 1, n = e;
+    while (n && n.id !== 'cap') { const cs = getComputedStyle(n); if (cs.visibility === 'hidden') { op = 0; break; } op *= +cs.opacity; n = n.parentElement; }
+    if (op < .02) return;
+    const r = e.getBoundingClientRect();
+    out.push([e.dataset.id || e.textContent, Math.round(r.x + r.width / 2), Math.round(r.y + r.height / 2), +op.toFixed(3)]);
+  });
+  return out;
+};
+</script>
+</body>
+</html>
