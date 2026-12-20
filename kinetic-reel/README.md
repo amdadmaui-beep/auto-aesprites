@@ -43,3 +43,10 @@ python timing_check.py ref_events.json track.json  # verify caption timing again
 - `FX defocus T`: the reference's blur-punch cut (2 frames of defocus + 6 % push before the cut, 5 frames back).
 - Groups keep their last word on screen at least 0.45 s (MIN_HOLD in make_timeline.py).
 - Example: `plan_iman_glow.txt` (35 s watch-collector talking head).
+
+## B-roll cutaways
+`python insert_broll.py FOOT_DIR broll.json OUT_DIR` cuts B-roll into the 9:16 frame sequence (crop centre, start point,
+slow push-in, light grade). Give the shot list a `broll` framing with zone .62 and an empty face box so placement and
+`face_check.py` treat cutaways correctly. Put a `FX defocus` at every cutaway in and out.
+Watch-collector edit B-roll (Mixkit free licence): 27988 plane taking off, 45506 suitcase packing, 3673 watch movement,
+33029 man putting on a watch, 33823 Big Ben, 14006 coin jar, 44070 watch in a box, 3649 moon-phase dial.

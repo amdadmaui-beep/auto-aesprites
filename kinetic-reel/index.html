@@ -183,6 +183,7 @@ let GLOW = false;
 const G = {heroFrom: 1.14, heroDur: .34, heroBlur: 12, heroFade: .09, smFrom: 12, smDur: .3, smBlur: 6, smFade: .12,
            outDur: .1, outBlur: 10, outScale: 1.06, peel: .015, peelMax: .1, driftX: .012, driftY: -.014, driftScale: .03, lineDrift: .004};
 function bloomIn(tl, target, t, big) {  // glow look: in place, scale/blur settle with an ease-out (no slide)
+  gsap.set(target, {opacity: 0});  // hidden until its own entry
   tl.fromTo(target, big ? {scale: G.heroFrom, y: 0, visibility: 'visible', transformOrigin: '50% 60%'} : {scale: 1, y: G.smFrom, visibility: 'visible'},
             {scale: 1, y: 0, duration: big ? G.heroDur : G.smDur, ease: 'expo.out', immediateRender: false}, t);
   tl.fromTo(target, {opacity: 0}, {opacity: 1, duration: big ? G.heroFade : G.smFade, ease: 'power1.out', immediateRender: false}, t);
@@ -522,6 +523,7 @@ function buildGlowOverlays(tl, th) {
       if (o.sub) { const sb = el('span', 'sub', tx, lbl(o.sub)); bloomIn(tl, sb, t, false); }
       const row = el('div', '', tx), Ls = splitLetters(row, lbl(o.text));
       const r = tx.getBoundingClientRect(); gsap.set(tx, {x: (o.x ?? .5) * W - r.width / 2, y: yy - r.height / 2});
+      gsap.set(Ls, {opacity: 0});  // letters stay hidden until each one builds in
       Ls.forEach((s, i) => { const at = (o.lat ?? t + .1) + i * (o.step ?? .07);
         tl.fromTo(s, {opacity: 0, y: 28, scale: 1.25, visibility: 'visible'}, {opacity: 1, y: 0, scale: 1, duration: .28, ease: 'expo.out', immediateRender: false}, at);
         const b = hblur(s, 'xy'); tl.fromTo(b, {v: 9}, {v: 0, duration: .2, ease: 'power2.out', immediateRender: false}, at); });
@@ -537,6 +539,7 @@ function buildGlowOverlays(tl, th) {
       tl.fromTo(cnt, {v: 0}, {v: val, duration: o.dur || 1.1, ease: 'power2.inOut', immediateRender: false, onUpdate: () => { num.textContent = Math.round(cnt.v) + suf; }}, t + .1);
       tl.set(num, {textContent: '0' + suf}, 0);
       bloomIn(tl, num, t + .1, true); bloomIn(tl, sm, t + .05, false);
+      gsap.set(Ls, {opacity: 0});
       Ls.forEach((s, i) => { const at = (o.lat ?? t + .5) + i * .06;
         tl.fromTo(s, {opacity: 0, y: 24, visibility: 'visible'}, {opacity: 1, y: 0, duration: .25, ease: 'expo.out', immediateRender: false}, at); });
     }
