@@ -6,53 +6,58 @@
 #    ('infatuated'), Timex Expedition in its box ('my first Timex'), Rolex Datejust under the ROLEX title, Patek 5711 dial
 #    ('one watch'); photo cards: Submariner in hand + Submariner/GMT pair ('watch roll'), Datejust on wrist + Patek 5711.
 #  - person B-roll title cards (ABROAD behind the businessman, LONDON across the suit), bar-fill cutaway, coin-jar slider.
-# Render with --duration 36.0 --assets cards. Syntax: see plan_ave_demo.txt; ^ = corner small words; _ = space.
+# v6: dead air cut (tighten.py, 35.3 -> 31.2 s, +0.6 s end hold), times remapped with remap_times.py; music Mixkit 195
+# from 30.764 s (drop on the first cut). Render with --duration 31.78 --assets cards --beats=0.234,0.4993.
+# Syntax: see plan_ave_demo.txt; ^ = corner small words; _ = space.
 G | ^I:sm don't=don't_go:sm / anywhere:hero:yellow
-G out=2.25 | ^without:sm a:sm / watch:hero:yellow
-G | ^literally:sm@3.95 for=for_a:sm / few:lg days:hero:yellow
-G out=6.84 | ^I'm=I'm_bringing:sm a:sm / watch:lg roll:hero:yellow / with:sm me.=me:sm
+G out=2.231 | ^without:sm a:sm / watch:hero:yellow
+G | ^literally:sm@3.786 for=for_a:sm / few:lg days:hero:yellow
+G out=6.33 | ^I'm=I'm_bringing:sm a:sm / watch:lg roll:hero:yellow / with:sm me.=me:sm
 G y=.70 | ^Watches:sm something=are_something:sm / I've=I've_been:sm / infatuated:hero:yellow / with:sm
 G | ^from=from_the_time:sm was=I_was:sm / eight=8:hero:yellow years=years_old:lg
 G | ^and=and_I_bought:sm first=my_first:sm / Timex:hero:yellow
 G | ^from=for_just:sm / 15=£15:hero:yellow
-G out=15.0 | I=I_remember:sm got=I_got_it:sm from:sm
-G | ^saved=saved_up:sm@16.65 for=for_a:sm / couple:md weeks:hero:yellow
+G out=13.921 | I=I_remember:sm got=I_got_it:sm from:sm
+G | ^saved=saved_up:sm@15.012 for=for_a:sm / couple:md weeks:hero:yellow
 G | ^and=and_my:sm watch=watch_collecting:sm / journey:hero:yellow
-G out=20.65 | ^when=when_I_was:sm / 18:hero:yellow
-G out=23.4 | ^so=so_at:sm this:sm / point,=point:hero:yellow
-G out=29.15 | ^On=On_the_wrist:sm moment=at_the_moment:sm / favorite:hero:yellow / piece:sm ever:lg
+G out=19.012 | ^when=when_I_was:sm / 18:hero:yellow
+G out=21.599 | ^so=so_at:sm this:sm / point,=point:hero:yellow
+G out=26.127 | ^On=On_the_wrist:sm moment=at_the_moment:sm / favorite:hero:yellow / piece:sm ever:lg
 G | ^If=If_I_had:sm to=to_have:sm / one:md watch:hero:yellow
-G out=36.0 | rest=for_the_rest_of_my_life:sm / ^it=it_would:sm be:sm / this.=THIS:hero:yellow
+G out=31.78 | rest=for_the_rest_of_my_life:sm / ^it=it_would:sm be:sm / this.=THIS:hero:yellow
 
 # cut grammar measured from the reference (analysis.md): hard cut (+ rack focus) into B-roll, white flash back to the
 # talking head, bright blurred frame into the graphic cutaway, jump-zooms between phrases on long talking-head shots.
-FX jump 1.17 out=2.333 scale=1.15
-FX rack 2.333
-FX flashcut 4.72
-FX rack 7.55
-FX flashcut 8.75
-FX rack 11.2
-FX flashcut 12.767
-FX jump 13.81 out=15.0 scale=1.14
-FX rack 15.0
-FX flashcut 17.6
-FX jump 19.79 out=20.75 scale=1.14
-FX rack 20.75
-FX flashcut 22.133
-FX bloomcut 23.44
-FX flashcut 26.433
-FX jump 29.15 out=30.84 scale=1.12
-FX rack 32.8
-FX flashcut 33.9
-FX jump 34.88 out=36.0 scale=1.12
+# v6: every pause is cut to a breath (tighten.py); joins alternate normal / 1.13x punch-in
+FX jump 6.219 out=7.04 scale=1.13
+FX jump 8.238 out=10.573 scale=1.13
+FX jump 11.704 out=13.921 scale=1.13
+FX jump 15.962 out=19.112 scale=1.13
+FX jump 20.495 out=21.366 scale=1.13
+FX jump 26.127 out=26.864 scale=1.13
+FX jump 31.178 out=31.78 scale=1.06
+FX rack 2.231
+FX flashcut 4.556
+FX rack 7.04
+FX flashcut 8.238
+FX rack 10.573
+FX flashcut 11.704
+FX rack 13.921
+FX flashcut 15.962
+FX rack 19.112
+FX flashcut 20.495
+FX bloomcut 21.639
+FX flashcut 23.772
+FX rack 28.784
+FX flashcut 29.778
 
-O title 2.333 out=3.9 depth=1 text=abroad y=.115 sub=even_if sub2=I'm_going sat=2.45 sat2=2.75 lat=3.0 step=.06 path=M_-60_110_C_200_10,_330_380,_790_260
-O photos 5.4 out=6.94 w=.34 items=w_sub_hand.jpg@5.46@.29@.82@-4,w_sub_gmt.jpg@6.08@.71@.84@3
-O chips 14.5 out=15.0 y=.72 items=Argos@14.58
-O title 15.0 out=16.6 text=london y=.47 sub=here_in sat=15.6 lat=15.82 step=.06 path=M_-60_520_C_220_380,_330_760,_790_640
-O slider 16.62 out=18.2 y=.84 from=.06 to=.97 move=16.8 dur=1.3
-O title 20.75 out=22.133 text=rolex y=.165 sub=my_first sat=21.05 lat=21.3 step=.07 orb=1 ox=.5 oy=.17 orbr=.3 path=M_-60_150_C_200_40,_330_410,_790_280
-O barfill 23.44 out=26.433 value=50 suffix=+ small=I_probably_owned avatar=avatar.jpg dur=1.4 sat=23.5 nat=23.6 pan=25.2 panx=260 label=watches lat=25.4
-O photos 26.9 out=28.08 w=.34 items=w_datejust_wrist.jpg@26.94@.29@.83@-4,w_patek.jpg@27.4@.71@.85@3
-O underline 28.3 word=favorite colour=red
-O card 29.2 out=32.7 y=.75 k=Patek_Philippe v=Nautilus_5711R kat=29.4 vat=30.26
+O title 2.231 out=3.736 depth=1 text=abroad y=.115 sub=even_if sub2=I'm_going sat=2.286 sat2=2.586 lat=2.836 step=.06 path=M_-60_110_C_200_10,_330_380,_790_260
+O photos 5.236 out=6.43 w=.34 items=w_sub_hand.jpg@5.296@.29@.82@-4,w_sub_gmt.jpg@5.916@.71@.84@3
+O chips 13.421 out=13.921 y=.72 items=Argos@13.501
+O title 13.921 out=14.978 text=london y=.47 sub=here_in sat=14.207 lat=14.427 step=.06 path=M_-60_520_C_220_380,_330_760,_790_640
+O slider 14.982 out=16.562 y=.84 from=.06 to=.97 move=15.162 dur=1.3
+O title 19.112 out=20.495 text=rolex y=.165 sub=my_first sat=19.412 lat=19.662 step=.07 orb=1 ox=.5 oy=.17 orbr=.3 path=M_-60_150_C_200_40,_330_410,_790_280
+O barfill 21.639 out=23.772 value=50 suffix=+ small=I_probably_owned avatar=avatar.jpg dur=1.4 sat=21.699 nat=21.799 pan=22.734 panx=260 label=watches lat=22.934
+O photos 23.976 out=25.156 w=.34 items=w_datejust_wrist.jpg@24.016@.29@.83@-4,w_patek.jpg@24.476@.71@.85@3
+O underline 25.376 word=favorite colour=red
+O card 26.142 out=28.784 y=.75 k=Patek_Philippe v=Nautilus_5711R kat=26.342 vat=27.059

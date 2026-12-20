@@ -69,7 +69,18 @@ Used as photo B-roll and photo cards; CC BY / CC BY-SA require this credit in th
 - Mysub16613x.JPG by Eternalsleeper at English Wikipedia (Public domain), https://commons.wikimedia.org/wiki/File:Mysub16613x.JPG
 - Rolex Submariner and GMT Master II.jpg by OpaleHorse (CC BY-SA 4.0), https://commons.wikimedia.org/wiki/File:Rolex_Submariner_and_GMT_Master_II.jpg
 
-## Music (watch-collector v5)
-Mixkit free-licence track id 455 (assets.mixkit.co/music/455/455.mp3), started 20.87 s in so its drop lands on the first
-B-roll cut (2.33 s); ~86.6 BPM. At volume 0.2 (about 8 dB under the voice before ducking), ducked with sidechaincompress, whole mix loudnorm -14 LUFS.
-`make_timeline.py --beats=FIRST,PERIOD` gives the engine the beat grid; hero words pulse on every beat.
+## Pacing and music (watch-collector v6)
+Dead air is cut before anything else, then every timed file is moved onto the new timeline:
+```
+python3 tighten.py raw.mp4 tight.mp4 tightmap.json --keep 0.09    # silencedetect, pauses -> 0.09 s (35.3 -> 31.2 s)
+python3 remap_times.py tightmap.json words words.json words_t.json
+python3 remap_times.py tightmap.json shots shots.json shots_t.json  # framing changes snap onto the joins
+python3 remap_times.py tightmap.json broll broll.json broll_t.json
+python3 remap_times.py tightmap.json plan plan.txt plan_t.txt
+```
+Each join on the talking head is hidden by an alternating 1.0x / 1.06x punch-in (`jump` FX); no punch-ins inside B-roll.
+
+Music: Mixkit free-licence track id 195 (assets.mixkit.co/music/195/195.mp3), 120 BPM, started 30.764 s in so its drop
+lands on the first cut (2.231 s). Volume 0.2, ducked under the voice with sidechaincompress, fade out at 30.6 s.
+A short filtered-noise whoosh peaks on every cut. Whole mix loudnorm -14 LUFS.
+`make_timeline.py --beats=0.234,0.4993` gives the engine the beat grid; hero words pulse on every beat.

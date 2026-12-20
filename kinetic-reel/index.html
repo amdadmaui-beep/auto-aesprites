@@ -382,7 +382,7 @@ function buildFx(tl) {
       ft({bri: 1, blur: 0}, {bri: 1.7, blur: 12}, .04, 'none', t - .04);
       ft({bri: 1.7, blur: 12}, {bri: 1, blur: 0}, .18, 'power2.out', t); }
     if (f.type === 'rack') {  // hard cut into B-roll that racks into focus (~10 frames)
-      ft({blur: 11}, {blur: 0}, .42, 'power2.out', t - .04); }  // starts a frame early: B-roll frames are rounded down
+      ft({blur: 9}, {blur: 0}, .24, 'power3.out', t - .04); }  // starts a frame early: B-roll frames are rounded down
     if (f.type === 'jump') {  // jump-zoom of the talking head between phrases (plate only, captions untouched)
       tl.set(P, {js: f.scale || 1.16}, t); tl.set(P, {js: 1}, f.out); }
     if (f.type === 'bloom') { ft({blur: 0, sc: 1, bri: 1, white: 0}, {blur: 16, sc: 1.08, bri: 2.4, white: .5}, .12, 'power2.in', t - .12);
@@ -692,8 +692,9 @@ window.seek = async function (t) {
       // depth: the speaker, cut out with his matte, is drawn on a canvas above the back caption layer.
       // Drawn only after both images have decoded, so a frame can never show back-layer text over his face.
       let mi = null;
-      if (TL.masks) { mi = new Image(); mi.src = `${TL.masks}/${String(n).padStart(5, '0')}.png`; jobs.push(mi.decode()); }
+      if (TL.masks) { mi = new Image(); mi.src = `${TL.masks}/${String(n).padStart(5, '0')}.png`; jobs.push(mi.decode().catch(() => { mi = null; })); }
       await Promise.all(jobs);
+      if (!mi && TL.masks) { const cv = document.getElementById('subj'); cv.getContext('2d').clearRect(0, 0, W, H); }  // no matte for this frame: no cut-out
       if (mi) {
         const cv = document.getElementById('subj'), cx = cv.getContext('2d');
         cx.globalCompositeOperation = 'copy'; cx.drawImage(mi, 0, 0, W, H);
