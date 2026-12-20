@@ -1,0 +1,33 @@
+# AVE demo edit: own voiceover script on Mixkit free-licence stock clips (see README for credits).
+# Captions sit in the lower third, below the faces.
+# Syntax
+#   G key=value ... | line / line / ...      caption group; words in a line are separated by spaces
+#   word token:  spoken[=Display][:style][:colour][@time]   style: sm md lg hero brand pill   colour: blue cyan green red white
+#   [a b c]:md or [phrase | phrase]           swap line: each word or phrase replaces the previous one when spoken
+#   N>token                                    the line belongs to entry block N (enters when its first word is spoken)
+#   S key=value ... | words                    single-word mode; whip=1 whips each word in
+#   FX type time   (desat whip rgb mono flash zoom cut)      O type time [out=]   (arc cards particles icon chart)
+#   group keys: x, y (0..1), out (exit time; default = next caption)
+
+G y=.68 | if:sm you're:md / posting:hero:green / talking:sm head:lg videos:sm
+G y=.68 | and:sm nobody:lg / stops:hero:red / scrolling,=scrolling:sm
+G y=.68 | the:sm problem:hero:white / isn't:sm you.=you:lg
+G y=.68 | It's=it's:sm a=the:sm / edit.=EDIT:hero:green
+G y=.70 | Most:sm viewers:lg / decide:hero:white / in:sm the:sm first:sm / 2>two:hero:green 2>seconds.=seconds:sm
+G y=.70 | Fast:hero:green cuts,=cuts:lg / 2>bold:hero:white 2>captions,=captions:sm
+G y=.70 | and:sm motion:hero:green / that:sm follows:lg / your:sm voice:hero:white
+G y=.70 | keep:sm them:sm / watching.=watching:hero:green
+S y=.70 whip=1 | That's=that's what we do
+G y=.68 | out=at:sm / of=AVE:brand / studio.=Studio:lg
+G y=.70 | Send:sm us:sm / one:hero:green / clip:lg
+G y=.70 | and:sm we'll:sm send:md back:sm / the:sm edit.=EDIT:hero:green
+G y=.70 out=19.60 | Come=comment:md / sample=SAMPLE:pill / 2>if:sm 2>you:sm 2>want:sm / 2>yours.=yours:lg
+
+FX desat 2.18
+FX whip 3.54
+FX flash 5.56
+FX rgb 8.32
+FX zoom 12.50
+FX whip 17.50
+
+O chart 11.28 out=12.45
