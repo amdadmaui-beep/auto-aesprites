@@ -60,8 +60,8 @@ body.glow .line.corners{align-self:stretch;justify-content:space-between;padding
 body.glow .line.corners .w{margin:0}
 body.glow .single{font-weight:600;font-size:44px}
 .uline{position:absolute;left:2%;width:96%;bottom:-.02em;height:.07em;border-radius:.05em;transform-origin:0 50%;transform:scaleX(0)}
-#ovh{position:absolute;inset:0;pointer-events:none}
-#ovh .ob{position:absolute;left:0;top:0;visibility:hidden}
+#ovh,#ovhBack{position:absolute;inset:0;pointer-events:none}
+#ovh .ob,#ovhBack .ob{position:absolute;left:0;top:0;visibility:hidden}
 .gl-slider{width:560px;height:66px;border-radius:33px;background:linear-gradient(180deg,rgba(58,44,36,.9),rgba(24,18,15,.92));box-shadow:0 10px 30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);overflow:visible}
 .gl-slider .fill{position:absolute;left:0;top:0;bottom:0;border-radius:33px;background:linear-gradient(90deg,#ff7a00,#ffb000 70%,#ffd24a);box-shadow:0 0 22px rgba(255,150,0,.55)}
 .gl-slider .knob{position:absolute;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#3a2a20,#120c09);box-shadow:0 0 0 4px rgba(255,140,0,.85),0 0 18px rgba(255,140,0,.8)}
@@ -74,18 +74,28 @@ body.glow .single{font-weight:600;font-size:44px}
 .gl-card .v{font-weight:700;font-size:66px;letter-spacing:-.01em;margin-top:2px}
 .gl-card .v span,.gl-card .k span{display:inline-block}
 .gl-card .bar{position:absolute;left:34px;right:34px;bottom:14px;height:4px;border-radius:2px;background:linear-gradient(90deg,#ffb000,#ffe45c);box-shadow:0 0 14px rgba(255,190,0,.9);transform-origin:0 50%}
-.gl-title{font-family:C;font-weight:600;color:#fff;font-size:210px;line-height:.9;letter-spacing:-.01em;white-space:nowrap;text-transform:uppercase;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
-.gl-title .sub{display:block;font-family:O;font-weight:500;font-size:40px;letter-spacing:0;text-transform:none;margin-bottom:6px}
-.gl-title .L{display:inline-block}
 .gl-swoosh{position:absolute;left:0;top:0;width:720px;height:1280px;overflow:visible}
-.gl-full{position:absolute;left:0;top:0;width:720px;height:1280px;background:radial-gradient(120% 80% at 30% 60%,#1a1508,#090807 60%)}
-.gl-full .bar{position:absolute;left:120px;width:200px;bottom:0;height:1060px;background:linear-gradient(180deg,#f3f1ea,#d9d6cc);overflow:hidden}
-.gl-full .bar .lvl{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#ffd400,#ffe600 60%,#fff200);box-shadow:0 0 60px rgba(255,220,0,.7)}
-.gl-full .glowpool{position:absolute;left:40px;width:360px;bottom:-60px;height:500px;background:radial-gradient(closest-side,rgba(255,220,0,.55),transparent);filter:blur(20px)}
-.gl-full .num{position:absolute;left:360px;top:430px;font-family:O;font-weight:700;font-size:170px;color:#fff;letter-spacing:-.03em;filter:drop-shadow(0 0 24px rgba(255,210,0,.45))}
-.gl-full .lab{position:absolute;left:366px;top:640px;font-family:C;font-weight:600;font-size:92px;color:#ffd400;line-height:.9;text-transform:uppercase}
-.gl-full .small{position:absolute;left:366px;top:395px;font-family:O;font-weight:500;font-size:34px;color:#fff;opacity:.85}
-.gl-full .lab .L{display:inline-block}
+.gl-full{position:absolute;left:0;top:0;width:720px;height:1280px;overflow:hidden;background:radial-gradient(120% 80% at 30% 70%,#1d1708,#0a0908 62%)}
+.gl-full .cam{position:absolute;left:0;top:0;width:720px;height:1280px}
+.gl-full .bar{position:absolute;left:110px;width:260px;top:300px;height:980px;background:linear-gradient(180deg,#f4f2ec,#dcd9cf);overflow:hidden;box-shadow:0 0 60px rgba(255,214,0,.25)}
+.gl-full .bar .lvl{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(170deg,#ffd000 0%,#ffe600 45%,#fff200 100%);box-shadow:0 0 70px rgba(255,220,0,.75)}
+.gl-full .glowpool{position:absolute;left:20px;width:430px;top:760px;height:620px;background:radial-gradient(closest-side,rgba(255,220,0,.6),transparent);filter:blur(24px)}
+.gl-full .av{position:absolute;left:28px;width:68px;height:68px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px rgba(255,236,170,.9),0 0 22px rgba(255,210,0,.8);background:#222}
+.gl-full .av img{width:100%;height:100%;object-fit:cover}
+.gl-full .top{position:absolute;left:40px;width:400px;top:140px;text-align:center;font-family:O;color:#fff}
+.gl-full .top .small{font-weight:500;font-size:32px;opacity:.9}
+.gl-full .top .num{font-weight:700;font-size:150px;line-height:.95;letter-spacing:-.03em;filter:drop-shadow(0 0 20px rgba(255,210,0,.45))}
+.gl-full .rblock{position:absolute;left:500px;top:560px;font-family:C;color:#fff;text-transform:uppercase;white-space:nowrap}
+.gl-full .rblock .rs{font-weight:500;font-size:38px;letter-spacing:.02em}
+.gl-full .rblock .lab{font-weight:600;font-size:124px;line-height:.9;color:#ffe14a;filter:drop-shadow(0 0 18px rgba(255,200,0,.5))}
+.gl-full .rblock .lab .L{display:inline-block}
+.gl-title{font-family:C;font-weight:600;color:#fff;font-size:240px;line-height:.86;letter-spacing:-.005em;white-space:nowrap;text-transform:uppercase}
+.gl-title .L{display:inline-block;color:#fff;background:linear-gradient(180deg,#fff 45%,#e2dfd6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 14px rgba(0,0,0,.35))}
+.gl-tsmall{position:absolute;left:0;top:0;font-family:O;font-weight:600;font-size:40px;color:#fff;white-space:nowrap;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.gl-orb{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,40,.95),rgba(255,200,0,.75) 45%,rgba(255,170,0,.25) 75%,transparent);filter:blur(6px)}
+.gl-photo{position:absolute;left:0;top:0;border:5px solid #fff;border-radius:6px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.45);background:#fff}
+.gl-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.gl-photo .wh{position:absolute;inset:0;background:#fff;box-shadow:inset 0 0 40px #fff}
 </style>
 </head>
 <body>
@@ -93,6 +103,7 @@ body.glow .single{font-weight:600;font-size:44px}
   <div id="world">
     <div id="plateWrap"><div id="plate"></div></div>
     <div id="capBack"></div>
+    <div id="ovhBack"></div>
     <canvas id="subj" width="720" height="1280"></canvas>
     <svg id="ov" viewBox="0 0 720 1280"></svg>
     <div id="cap"></div>
@@ -342,6 +353,8 @@ function buildFx(tl) {
     if (f.type === 'flash') { const pk = f.peak || 2.6;
       ft({bri: 1, white: 0}, {bri: pk, white: 1}, .2, 'power2.in', t - .23);
       ft({bri: pk, white: 1}, {bri: 1, white: 0}, .23, 'power2.out', t + .07); }
+    if (f.type === 'bloom') { ft({blur: 0, sc: 1, bri: 1, white: 0}, {blur: 16, sc: 1.08, bri: 2.4, white: .5}, .12, 'power2.in', t - .12);
+      ft({blur: 16, sc: 1.08, bri: 2.4, white: .5}, {blur: 0, sc: 1, bri: 1, white: 0}, .24, 'power2.out', t); }
     if (f.type === 'defocus') { ft({blur: 0, sc: 1, bri: 1}, {blur: 18, sc: 1.06, bri: 1.12}, .08, 'power2.in', t - .08); ft({blur: 18, sc: 1.06, bri: 1.12}, {blur: 0, sc: 1, bri: 1}, .16, 'power2.out', t); }
     if (f.type === 'zoom') { ft({sc: 1, blur: 0}, {sc: 1.18, blur: 14}, .07, 'power2.in', t - .07); ft({sc: 1.18, blur: 14}, {sc: 1, blur: 0}, .13, 'expo.out', t); }
   }
@@ -474,7 +487,7 @@ function popIn(tl, target, t, from, dur = .3, ease = 'back.out(1.5)') {
 function buildGlowOverlays(tl, th) {
   const host = document.getElementById('ovh');
   for (const o of TL.overlays) {
-    if (!['slider', 'chips', 'card', 'title', 'barfill'].includes(o.type)) continue;
+    if (!['slider', 'chips', 'card', 'title', 'barfill', 'photos'].includes(o.type)) continue;
     const t = o.t, out = o.out || t + 2;
     const box = el('div', 'ob', host); box.dataset.type = o.type;
     const place = (w, hgt) => gsap.set(box, {x: (o.x ?? .5) * W - w / 2, y: (o.y ?? .7) * H - hgt / 2});
@@ -509,39 +522,94 @@ function buildGlowOverlays(tl, th) {
       tl.fromTo(bar, {scaleX: 0}, {scaleX: 1, duration: .5, ease: 'power3.inOut', immediateRender: false}, vat + .1);
       tl.fromTo(c, {autoAlpha: 1}, {autoAlpha: 0, scale: 1.05, duration: .12, ease: 'power2.in', immediateRender: false}, out - .12);
     }
-    if (o.type === 'title') {  // condensed caps that build letter by letter, with a glowing swoosh drawing behind
+    if (o.type === 'title') {
+      // B-roll title card (reference 2e5882a2 "My Agency" / "WORKING" / "Workout"): a light swoosh draws in from the left
+      // edge, a yellow glow orb grows behind the subject, then a giant condensed title builds letter by letter (each
+      // letter rises 0.12 H with scale 1.3 and blur 10 -> 0, expo.out, ~2 frames apart). depth=1 puts all of it BEHIND
+      // the subject (person matte), small words sit at the title's top corners.
+      if (o.depth) document.getElementById('ovhBack').appendChild(box);
+      const yy = (o.y ?? .2) * H;
+      if (o.orb) {
+        const orb = el('div', 'gl-orb', box), R = (o.orbr || .32) * W;
+        Object.assign(orb.style, {width: `${2 * R}px`, height: `${2 * R}px`, left: `${(o.ox ?? .5) * W - R}px`, top: `${(o.oy ?? .25) * H - R}px`});
+        tl.fromTo(orb, {scale: 0, opacity: 0}, {scale: 1, opacity: 1, duration: .55, ease: 'power2.out', immediateRender: false}, t + .1);
+        tl.to(orb, {scale: 1.12, duration: out - t - .6, ease: 'none'}, t + .65);
+      }
       const sw = svg('svg', {class: 'gl-swoosh', viewBox: '0 0 720 1280'}, box);
-      const yy = (o.y ?? .78) * H, d = `M -40 ${yy + 70} C 160 ${yy - 160}, 470 ${yy + 150}, 780 ${yy - 90}`;
+      const d = (o.path && lbl(o.path)) || `M -60 ${yy - 30} C 220 ${yy - 150}, 300 ${yy + 210}, 790 ${yy + 70}`;
       const gid = 'sg' + Math.round(t * 1000);
-      const fl = svg('filter', {id: gid, x: '-20%', y: '-50%', width: '140%', height: '200%'}, document.getElementById('defs')); svg('feGaussianBlur', {stdDeviation: 7}, fl);
-      const glowP = svg('path', {d, fill: 'none', stroke: '#ffb000', 'stroke-width': 18, 'stroke-linecap': 'round', filter: `url(#${gid})`, opacity: .9}, sw);
-      const coreP = svg('path', {d, fill: 'none', stroke: '#ffe27a', 'stroke-width': 6, 'stroke-linecap': 'round'}, sw);
+      const fl = svg('filter', {id: gid, x: '-20%', y: '-50%', width: '140%', height: '200%'}, document.getElementById('defs')); svg('feGaussianBlur', {stdDeviation: 9}, fl);
+      const glowP = svg('path', {d, fill: 'none', stroke: '#ffae00', 'stroke-width': 26, 'stroke-linecap': 'round', filter: `url(#${gid})`, opacity: .95}, sw);
+      const coreP = svg('path', {d, fill: 'none', stroke: '#fff1a8', 'stroke-width': 7, 'stroke-linecap': 'round'}, sw);
       for (const p of [glowP, coreP]) { const L = p.getTotalLength(); p.setAttribute('stroke-dasharray', `${L} ${L}`);
-        tl.fromTo(p, {attr: {'stroke-dashoffset': L}}, {attr: {'stroke-dashoffset': 0}, duration: .55, ease: 'power2.inOut', immediateRender: false}, t);
-        tl.to(p, {attr: {'stroke-dashoffset': -L}, duration: .6, ease: 'power2.in'}, out - .6); }
+        tl.fromTo(p, {attr: {'stroke-dashoffset': L}}, {attr: {'stroke-dashoffset': 0}, duration: .7, ease: 'power2.out', immediateRender: false}, t + .05); }
       const tx = el('div', 'gl-title', box); tx.style.position = 'absolute';
-      if (o.sub) { const sb = el('span', 'sub', tx, lbl(o.sub)); bloomIn(tl, sb, t, false); }
-      const row = el('div', '', tx), Ls = splitLetters(row, lbl(o.text));
-      const r = tx.getBoundingClientRect(); gsap.set(tx, {x: (o.x ?? .5) * W - r.width / 2, y: yy - r.height / 2});
-      gsap.set(Ls, {opacity: 0});  // letters stay hidden until each one builds in
-      Ls.forEach((s, i) => { const at = (o.lat ?? t + .1) + i * (o.step ?? .07);
-        tl.fromTo(s, {opacity: 0, y: 28, scale: 1.25, visibility: 'visible'}, {opacity: 1, y: 0, scale: 1, duration: .28, ease: 'expo.out', immediateRender: false}, at);
-        const b = hblur(s, 'xy'); tl.fromTo(b, {v: 9}, {v: 0, duration: .2, ease: 'power2.out', immediateRender: false}, at); });
-      tl.to(tx, {autoAlpha: 0, scale: 1.04, duration: .12, ease: 'power2.in'}, out - .12);
-    }
-    if (o.type === 'barfill') {  // full-frame cutaway: a tall glowing bar fills while the number counts up
-      box.dataset.full = 1;
-      const f = el('div', 'gl-full', box), pool = el('div', 'glowpool', f), bar = el('div', 'bar', f), lvl = el('div', 'lvl', bar);
-      const sm = el('div', 'small', f, lbl(o.small || '')), num = el('div', 'num', f), lab = el('div', 'lab', f), Ls = splitLetters(lab, lbl(o.label || ''));
-      const val = +o.value || 50, suf = o.suffix || '', cnt = {v: 0};
-      tl.fromTo(lvl, {height: '6%'}, {height: `${o.level ?? 82}%`, duration: o.dur || 1.1, ease: 'power2.inOut', immediateRender: false}, t + .1);
-      tl.fromTo(pool, {opacity: .2}, {opacity: 1, duration: 1, ease: 'power2.out', immediateRender: false}, t + .1);
-      tl.fromTo(cnt, {v: 0}, {v: val, duration: o.dur || 1.1, ease: 'power2.inOut', immediateRender: false, onUpdate: () => { num.textContent = Math.round(cnt.v) + suf; }}, t + .1);
-      tl.set(num, {textContent: '0' + suf}, 0);
-      bloomIn(tl, num, t + .1, true); bloomIn(tl, sm, t + .05, false);
+      if (o.size) tx.style.fontSize = `${o.size}px`;
+      const row = el('div', 'row', tx), Ls = splitLetters(row, lbl(o.text));
+      // fit: the title spans at most 92 % of the frame width (reference titles run nearly edge to edge)
+      let r = tx.getBoundingClientRect();
+      if (r.width > .92 * W) { tx.style.fontSize = `${parseFloat(getComputedStyle(tx).fontSize) * .92 * W / r.width}px`; r = tx.getBoundingClientRect(); } gsap.set(tx, {x: (o.x ?? .5) * W - r.width / 2, y: yy - r.height / 2});
       gsap.set(Ls, {opacity: 0});
-      Ls.forEach((s, i) => { const at = (o.lat ?? t + .5) + i * .06;
-        tl.fromTo(s, {opacity: 0, y: 24, visibility: 'visible'}, {opacity: 1, y: 0, duration: .25, ease: 'expo.out', immediateRender: false}, at); });
+      Ls.forEach((s, i) => { const at = (o.lat ?? t + .3) + i * (o.step ?? .07);
+        tl.fromTo(s, {opacity: 0, y: .12 * H, scale: 1.3, visibility: 'visible', transformOrigin: '50% 100%'}, {opacity: 1, y: 0, scale: 1, duration: .32, ease: 'expo.out', immediateRender: false}, at);
+        const b = hblur(s, 'xy'); tl.fromTo(b, {v: 10}, {v: 0, duration: .22, ease: 'power2.out', immediateRender: false}, at); });
+      // small words at the title's top corners, in front of everything (reference "Didn't" / "Feel like")
+      const smalls = [[o.sub, 'left'], [o.sub2, 'right']].filter(s => s[0]);
+      for (const [txt, side] of smalls) {
+        const s = el('div', 'gl-tsmall', document.getElementById('ovh')); s.textContent = lbl(txt);
+        const sr = s.getBoundingClientRect(), tr = {l: (o.x ?? .5) * W - r.width / 2, r: (o.x ?? .5) * W + r.width / 2};
+        // placed with left/top: bloomIn animates the transform, so x/y would be overwritten
+        Object.assign(s.style, {left: `${side === 'left' ? tr.l + 6 : tr.r - sr.width - 6}px`, top: `${yy - r.height / 2 - sr.height * .55}px`}); gsap.set(s, {autoAlpha: 0});
+        bloomIn(tl, s, side === 'left' ? (o.sat ?? t + .2) : (o.sat2 ?? t + .35), false); tl.set(s, {autoAlpha: 0}, out);
+      }
+    }
+    if (o.type === 'photos') {
+      // photo cards over the talking head (reference 6.3-8.9 s): each card pops in as a glowing white blank, the photo
+      // fades up through the white in ~3 frames, slight overshoot; cards dim when the next caption lands.
+      for (const it of String(o.items).split(',')) {
+        const [name, at, px, py, rot] = it.split('@'), ct = +at;
+        const c = el('div', 'gl-photo', box), img = el('img', '', c), wh = el('div', 'wh', c);
+        img.src = `${TL.assets}/${name}`;
+        const cw = (o.w || .3) * W, chh = cw / .74;
+        Object.assign(c.style, {width: `${cw}px`, height: `${chh}px`});
+        gsap.set(c, {x: +px * W - cw / 2, y: +py * H - chh / 2, rotation: +(rot || 0), autoAlpha: 0});
+        tl.fromTo(c, {scale: .82, autoAlpha: 1}, {scale: 1, duration: .32, ease: 'back.out(1.6)', immediateRender: false}, ct);
+        tl.fromTo(wh, {opacity: 1}, {opacity: 0, duration: .22, ease: 'power1.in', immediateRender: false}, ct + .1);
+        const b = hblur(c, 'xy'); tl.fromTo(b, {v: 8}, {v: 0, duration: .2, ease: 'power2.out', immediateRender: false}, ct);
+        tl.to(c, {autoAlpha: 0, scale: 1.06, duration: .14, ease: 'power2.in'}, out - .14);  // quick blur-out exit, like the captions
+      }
+    }
+    if (o.type === 'barfill') {
+      // full-frame cutaway (reference 3.72-6.2 s): the camera starts pushed in on a tall white/yellow bar and pulls back
+      // (expo.out) while the yellow level rises; a round avatar of the speaker rides the fill line; a small word and the
+      // big number sit on the bar top; then the camera pans left and a condensed word glitches in on the right.
+      box.dataset.full = 1;
+      const f = el('div', 'gl-full', box), cam = el('div', 'cam', f);
+      const pool = el('div', 'glowpool', cam), bar = el('div', 'bar', cam), lvl = el('div', 'lvl', bar);
+      const av = el('div', 'av', cam); if (o.avatar) { const ai = el('img', '', av); ai.src = `${TL.assets}/${o.avatar}`; }
+      const top = el('div', 'top', cam), sm = el('div', 'small', top, lbl(o.small || '')), num = el('div', 'num', top);
+      const rb = el('div', 'rblock', cam), rs = el('div', 'rs', rb, lbl(o.rsmall || '')), lab = el('div', 'lab', rb);
+      const Ls = splitLetters(lab, lbl(o.label || ''));
+      const val = +o.value || 50, suf = o.suffix || '', cnt = {v: 0}, lv = {v: .12}, dur = o.dur || 1.2;
+      const BAR_H = 980, setL = () => { lvl.style.height = `${lv.v * 100}%`; av.style.top = `${1280 - lv.v * BAR_H - 34}px`; };
+      setL();
+      gsap.set(cam, {transformOrigin: '240px 330px'});
+      // reference: the pull-back runs ~16 frames at 25 fps and keeps easing for ~0.5 s more
+      tl.fromTo(cam, {scale: 2.8, y: 260}, {scale: 1, y: 0, duration: 1.15, ease: 'power3.out', immediateRender: false}, t);
+      tl.fromTo(lv, {v: .12}, {v: o.level ?? .93, duration: dur, ease: 'power2.inOut', immediateRender: false, onUpdate: setL}, t + .05);
+      tl.fromTo(pool, {opacity: .25}, {opacity: 1, duration: dur, ease: 'power2.out', immediateRender: false}, t + .05);
+      tl.fromTo(cnt, {v: 0}, {v: val, duration: dur, ease: 'power2.inOut', immediateRender: false, onUpdate: () => { num.textContent = Math.round(cnt.v) + suf; }}, t + .05);
+      tl.set(num, {textContent: '0' + suf}, 0);
+      bloomIn(tl, sm, o.sat ?? t + .25, false); bloomIn(tl, num, o.nat ?? t + .35, true);
+      tl.fromTo(av, {scale: 0}, {scale: 1, duration: .3, ease: 'back.out(2)', immediateRender: false}, t + .15);
+      if (o.pan) tl.to(cam, {x: -(o.panx ?? 280), duration: .6, ease: 'power3.inOut'}, o.pan);
+      bloomIn(tl, rs, o.lat ?? t + 1.5, false);
+      let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, GL = 'ABCDEFGHKMNPRSTVWXYZ#%&@$';
+      gsap.set(Ls, {opacity: 0});
+      Ls.forEach((s, i) => { const real = s.textContent, at = (o.lat ?? t + 1.5) + .12 + i * .045;
+        // glitch: 3 frames of wrong glyphs with sliced offsets, then the real letter
+        for (let k = 0; k < 3; k++) tl.set(s, {opacity: .55 + .15 * k, textContent: GL[Math.floor(rnd() * GL.length)], x: (rnd() - .5) * 18, clipPath: `inset(${Math.floor(rnd() * 40)}% 0 ${Math.floor(rnd() * 40)}% 0)`}, at + k / 30);
+        tl.set(s, {opacity: 1, textContent: real, x: 0, clipPath: 'inset(0% 0 0% 0)'}, at + 3 / 30); });
     }
   }
 }

@@ -17,6 +17,7 @@ if (tl.footage) {
   tl.footage = path.relative(here, path.resolve(path.dirname(tlPath), tl.footage));
   tl.footageFrames = fs.readdirSync(path.join(here, tl.footage)).filter(f => f.endsWith('.jpg')).length;
 }
+if (tl.assets) tl.assets = path.relative(here, path.resolve(path.dirname(tlPath), tl.assets));
 if (tl.masks) tl.masks = path.relative(here, path.resolve(path.dirname(tlPath), tl.masks));
 const fps = tl.fps, from = +(opt('--from') ?? 0), to = +(opt('--to') ?? tl.duration);
 const n = Math.round((to - from) * fps);

@@ -36,6 +36,8 @@ for b in json.load(open(a.spec)):
     push = f"1+{a.push}*t/{dur:.3f}"
     vf = (f"fps={a.fps},crop={cw}:{ch}:{x0}:{y0},scale=w='720*({push})':h='1280*({push})':eval=frame,"
           f"crop=720:1280,eq=brightness=-0.03:saturation=0.95,vignette=angle=0.55")
+    if b.get("grade") == "warm":  # golden grade for title-card B-roll (reference: warm amber shadows, lifted highlights)
+        vf += ",colorbalance=rs=.08:gs=.03:bs=-.10:rm=.06:gm=.02:bm=-.08,eq=contrast=1.08:saturation=1.05"
     tmp = tempfile.mkdtemp()
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(b.get("from", 0)), "-i", src, "-vf", vf, "-frames:v", str(count),
                     "-q:v", "2", os.path.join(tmp, "%05d.jpg")], check=True)

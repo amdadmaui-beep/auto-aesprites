@@ -50,3 +50,11 @@ slow push-in, light grade). Give the shot list a `broll` framing with zone .62 a
 `face_check.py` treat cutaways correctly. Put a `FX defocus` at every cutaway in and out.
 Watch-collector edit B-roll (Mixkit free licence): 27988 plane taking off, 45506 suitcase packing, 3673 watch movement,
 33029 man putting on a watch, 33823 Big Ben, 14006 coin jar, 44070 watch in a box, 3649 moon-phase dial.
+
+## Glow look v3: B-roll grammar matched to the reference
+- `O title ... depth=1`: B-roll title card. Swoosh draws in, optional glow orb (`orb=1 ox oy orbr`), giant condensed title
+  builds letter by letter BEHIND the person in the B-roll (needs mattes for those frames), small words at its top corners
+  (`sub`, `sub2`). Use on person B-roll with `grade: warm` in broll.json and a `FX bloom` (white bloom) at the cut.
+- `O photos items=file@time@x@y@rot,...`: photo cards over the talking head, popping in through white (`--assets DIR`).
+- `O barfill`: camera pulls back from 2.8x on the bar as it fills, speaker avatar (`avatar=`) rides the fill line,
+  number counts up, camera pans (`pan=`), condensed label glitches in letter by letter.
