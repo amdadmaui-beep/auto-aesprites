@@ -17,24 +17,30 @@ html,body{margin:0;width:720px;height:1280px;overflow:hidden;background:#0e0e0e}
 .clip{position:absolute;inset:-3%;visibility:hidden}
 .clip .sky,.clip .ground,.clip .tree,.clip .subj,.clip .head{position:absolute}
 #white{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
-#ov,#cap{position:absolute;inset:0}
+#ov,#cap,#capBack{position:absolute;inset:0}
+#subj{position:absolute;inset:0;transform-origin:50% 45%}
+#subj img{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-size:100% 100%;mask-size:100% 100%}
 svg.defs{position:absolute;width:0;height:0}
 .group{position:absolute;left:0;top:0}
 .drift,.exit{position:relative}
 .lines{display:flex;flex-direction:column;align-items:center;white-space:nowrap}
+.line.pre{align-self:flex-start;padding-left:.35em;margin-bottom:-.18em}
+.line.post{align-self:flex-end;padding-right:.2em;margin-top:-.12em}
 .line{display:flex;align-items:flex-end;justify-content:center;line-height:.84;position:relative}
 .w{position:relative;display:inline-block;font-family:P;color:#fff;margin:0 .07em;visibility:hidden}
-.w .t{position:relative;display:inline-block;filter:drop-shadow(0 3px 10px rgba(0,0,0,.35))}
-.sm{font-weight:300;font-size:38px;align-self:flex-start;margin-top:.15em}
-.md{font-weight:600;font-size:52px}
-.lg{font-weight:700;font-size:60px;letter-spacing:-.01em}
-.hero{font-weight:800;font-size:104px;letter-spacing:-.025em;margin-top:-.1em;margin-bottom:-.08em}
+.w .t{position:relative;display:inline-block;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}
+.sm{font-weight:300;font-size:42px;align-self:flex-start;margin-top:.12em}
+.md{font-weight:600;font-size:64px}
+.lg{font-weight:700;font-size:80px;letter-spacing:-.015em}
+.hero{font-weight:800;font-size:156px;letter-spacing:-.03em;margin-top:-.12em;margin-bottom:-.1em}
 .brand{font-weight:800;font-size:70px;letter-spacing:-.02em}
 .pill .t{font-weight:700;font-size:34px;padding:.06em .55em .12em;border-radius:.7em;margin-top:.15em}
 .single{position:absolute;font-family:P;font-weight:600;font-size:48px;color:#fff;white-space:nowrap;visibility:hidden}
 .single .m{display:inline-block}
 .single .t{display:inline-block;filter:drop-shadow(0 3px 10px rgba(0,0,0,.4))}
-.hero .t,.grad .t{-webkit-background-clip:text;background-clip:text;color:transparent;background-size:280% 100%;background-position:100% 0}
+.hero .t,.grad .t{-webkit-background-clip:text;background-clip:text;color:transparent;background-size:280% 100%,100% 100%;background-position:100% 0,0 0;background-repeat:no-repeat}
+.strike{position:absolute;left:-4%;width:108%;top:52%;height:.09em;border-radius:.05em;transform-origin:0 50%;transform:scaleX(0)}
+.ring{position:absolute;left:-12%;top:-8%;width:124%;height:116%;border:.06em solid;border-radius:50%;transform:rotate(-5deg);clip-path:inset(0 100% 0 0)}
 .streak{position:absolute;left:35%;top:28%;width:160%;height:44%;transform-origin:0 50%;filter:blur(9px);opacity:0;pointer-events:none}
 .swap{display:grid}
 .swap>.ph{grid-area:1/1;display:flex;align-items:flex-end;justify-content:center;visibility:hidden}
@@ -44,6 +50,8 @@ svg.defs{position:absolute;width:0;height:0}
 <div id="stage">
   <div id="plateWrap"><div id="plate"></div></div>
   <div id="white"></div>
+  <div id="capBack"></div>
+  <div id="subj"><img id="subjImg"></div>
   <svg id="ov" viewBox="0 0 720 1280"></svg>
   <div id="cap"></div>
 </div>
@@ -63,8 +71,8 @@ svg.defs{position:absolute;width:0;height:0}
 <script>
 // Motion constants measured from the reference (see .reanimate/kinetic-reel/spec.md rows 1-19).
 const M = {
-  inDur: .13, inEase: 'expo.out', inFrom: -.45, inBlur: 28, blurDur: .16,
-  outDur: .10, outEase: 'power2.in', outTo: .5, outBlur: 34,
+  inDur: .2, inEase: 'expo.out', inFrom: -.8, inStretch: 2.4, inBlur: 40, blurDur: .2,
+  outDur: .12, outEase: 'power3.in', outTo: .7, outStretch: 2.6, outBlur: 44,
   driftX: .015, driftY: .012, driftScale: .04,
   streakIn: .10, streakOut: .45,
   shimmerAt: .85, shimmerDur: .6,
@@ -78,7 +86,7 @@ const THEMES = {
         red:['#ff4d2e','#ff9b7a'], white:['#f3f2ee','#ffffff'], brand:'#c8ff2e', pill:['#c8ff2e','#e4ff8c'], pillText:'#0e0e0e',
         arc:'#c8ff2e', card:['#1a1a1a','#3a3a3a']},
 };
-let TL, W = 720, H = 1280, master, P, blurs = [], footage = null;
+let TL, W = 720, H = 1280, master, P, blurs = [], footage = null, WORDS = [];
 const NS = 'http://www.w3.org/2000/svg';
 
 function el(tag, cls, parent, text) {
@@ -101,7 +109,7 @@ function colourise(w, colour, th) {
   const t = w.querySelector('.t');
   if (w.classList.contains('hero') || colour && colour !== 'white') {
     w.classList.add('grad');
-    t.style.backgroundImage = `linear-gradient(100deg, ${c[0]} 0%, ${c[1]} 40%, #ffffff 47%, ${c[1]} 54%, ${c[0]} 100%)`;
+    t.style.backgroundImage = `linear-gradient(100deg, transparent 40%, rgba(255,255,255,.9) 47%, transparent 54%), linear-gradient(180deg, ${c[1]} 0%, ${c[1]} 18%, ${c[0]} 78%, ${c[0]} 100%)`;
   }
   return c;
 }
@@ -117,34 +125,39 @@ function makeWord(tok, parent, th) {
 }
 function whipIn(tl, target, t, opts = {}) {
   const from = opts.from ?? M.inFrom, dur = opts.dur ?? M.inDur, bl = opts.blur ?? M.inBlur;
-  tl.fromTo(target, {x: from * W, autoAlpha: 0}, {x: 0, autoAlpha: 1, duration: dur, ease: M.inEase, immediateRender: false}, t);
+  const st = opts.stretch ?? M.inStretch;
+  tl.fromTo(target, {x: from * W, scaleX: st, transformOrigin: '100% 50%', autoAlpha: 0}, {x: 0, scaleX: 1, autoAlpha: 1, duration: dur, ease: M.inEase, immediateRender: false}, t);
   const b = hblur(target);
   tl.fromTo(b, {v: bl}, {v: 0, duration: opts.blurDur ?? M.blurDur, ease: 'power2.out', immediateRender: false}, t);
 }
 function whipOut(tl, target, t) {
-  tl.to(target, {x: M.outTo * W, autoAlpha: 0, duration: M.outDur, ease: M.outEase}, t);
+  tl.fromTo(target, {x: 0, scaleX: 1, autoAlpha: 1}, {x: M.outTo * W, scaleX: M.outStretch, transformOrigin: '0% 50%', autoAlpha: 0, duration: M.outDur, ease: M.outEase, immediateRender: false}, t);
   const b = hblur(target);
   tl.fromTo(b, {v: 0}, {v: M.outBlur, duration: M.outDur, ease: M.outEase, immediateRender: false}, t);
 }
 
 function buildGroup(c, tl, th) {
-  const g = el('div', 'group', document.getElementById('cap'));
+  const g = el('div', 'group', document.getElementById(c.depth ? 'capBack' : 'cap'));
   const drift = el('div', 'drift', g), exit = el('div', 'exit', drift), lines = el('div', 'lines', exit);
   gsap.set(g, {x: c.x * W, y: c.y * H, xPercent: -50, yPercent: -50});
   const life = c.out - c.in;
   tl.fromTo(drift, {x: 0, y: 0, scale: 1}, {x: M.driftX * W, y: M.driftY * H, scale: 1 + M.driftScale, duration: life + M.outDur, ease: 'none', immediateRender: false}, c.in);
-  for (const ln of c.lines) {
+  const heroIdx = c.lines.findIndex(ln => ln.items.some(it => it.style === 'hero' || it.kind === 'swap' && it.phrases.some(ph => ph.some(t => t.style === 'hero'))));
+  const small = ln => ln.items.every(it => it.kind === 'word' && (it.style === 'sm' || it.style === 'md'));
+  for (const [li, ln] of c.lines.entries()) {
     const L = el('div', 'line', lines);
+    // the reference tucks small-word lines into the hero's corners: above-left before it, below-right after it
+    if (heroIdx >= 0 && small(ln)) L.classList.add(li < heroIdx ? 'pre' : 'post');
     const lineWords = [];
     for (const it of ln.items) {
-      if (it.kind === 'word') { const w = makeWord(it, L, th); w.dataset.id = it.text; lineWords.push([w, it]); continue; }
+      if (it.kind === 'word') { const w = makeWord(it, L, th); w.dataset.id = it.text; lineWords.push([w, it]); WORDS.push({el: w, text: it.text, a: c.in, b: c.out}); continue; }
       const sw = el('span', 'swap', L);
       const phs = it.phrases.map(ph => { const p = el('span', 'ph', sw); ph.forEach(tok => makeWord(tok, p, th)); return [p, ph]; });
       phs.forEach(([p, ph], k) => {
         p.querySelectorAll('.w').forEach(w => { w.style.visibility = 'inherit'; w.dataset.id = w.textContent; });
         const at = Math.max(ln.in, ph[0].swap_at);
         const until = k + 1 < phs.length ? phs[k + 1][1][0].swap_at : null;
-        if (k === 0) whipIn(tl, p, at); else whipIn(tl, p, at, {from: M.swapFrom, dur: M.swapDur, blur: M.swapBlur, blurDur: M.swapDur});
+        if (k === 0) whipIn(tl, p, at); else whipIn(tl, p, at, {from: M.swapFrom, dur: M.swapDur, blur: M.swapBlur, blurDur: M.swapDur, stretch: 1.4});
         if (until != null) tl.set(p, {autoAlpha: 0}, until);
       });
     }
@@ -156,14 +169,20 @@ function buildGroup(c, tl, th) {
         tl.to(s, {opacity: 0, duration: M.streakOut, ease: 'power2.out'}, ln.in + M.streakIn);
       }
       if (it.style === 'hero' && c.out - ln.in > M.shimmerAt + M.shimmerDur)
-        tl.fromTo(w.querySelector('.t'), {backgroundPosition: '100% 0'}, {backgroundPosition: '0% 0', duration: M.shimmerDur, ease: 'power1.inOut', immediateRender: false}, ln.in + M.shimmerAt);
+        tl.fromTo(w.querySelector('.t'), {backgroundPosition: '100% 0, 0 0'}, {backgroundPosition: '0% 0, 0 0', duration: M.shimmerDur, ease: 'power1.inOut', immediateRender: false}, ln.in + M.shimmerAt);
+      const num = it.style === 'hero' && it.text.match(/^([$]?)([\d,]+)(%?\+?)$/);
+      if (num) {  // numbers count up as they land
+        const tEl = w.querySelector('.t'), target = +num[2].replace(/,/g, ''), o = {v: 0}, fmt = v => num[1] + Math.round(v).toLocaleString('en-US') + num[3];
+        tl.fromTo(o, {v: 0}, {v: target, duration: .55, ease: 'power3.out', immediateRender: false, onUpdate: () => { tEl.textContent = fmt(o.v); }}, ln.in);
+        tl.set(tEl, {textContent: fmt(0)}, 0);
+      }
       if (it.style === 'pill')
         tl.fromTo(w.querySelector('.t'), {clipPath: 'inset(0 100% 0 0 round .7em)'}, {clipPath: 'inset(0 0% 0 0 round .7em)', duration: .27, ease: 'expo.out', immediateRender: false}, ln.in);
     }
   }
   // auto-fit: a group wider than 90 % of the frame is scaled down to fit (long hero words)
   const ws = [...lines.children].map(L => L.scrollWidth), maxW = Math.max(...ws);
-  if (maxW > .9 * W) { lines.style.transform = `scale(${(.9 * W / maxW).toFixed(3)})`; lines.style.transformOrigin = '50% 50%'; }
+  if (maxW > .92 * W) { lines.style.transform = `scale(${(.92 * W / maxW).toFixed(3)})`; lines.style.transformOrigin = '50% 50%'; }
   if (c.out < TL.duration - .01) whipOut(tl, exit, c.out);
 }
 
@@ -200,7 +219,7 @@ function buildPlate(tl) {
 }
 
 function buildFx(tl) {
-  P = {hb: 0, blur: 0, rgb: 0, sat: 1, bri: 1, gray: 0, sc: 1, white: 0};
+  P = {hb: 0, blur: 0, rgb: 0, sat: 1, bri: 1, gray: 0, sc: 1, white: 0, shx: 0, shy: 0};
   const ft = (from, to, dur, ease, at) => tl.fromTo(P, from, {...to, duration: dur, ease, immediateRender: false}, at);
   for (const f of TL.fx) {
     const t = f.t;
@@ -259,6 +278,43 @@ function buildOverlays(tl, th) {
       tl.fromTo(ig, {autoAlpha: 0, scale: .9}, {autoAlpha: 1, scale: 1, duration: .3, ease: 'power2.out', immediateRender: false}, t);
       tl.fromTo(b, {v: 12}, {v: 0, duration: .3, ease: 'power2.out', immediateRender: false}, t);
     }
+    if (o.type === 'flow') {  // A -> B: two glass chips, a thin arc that draws across with a travelling node
+      const y = (o.y || .8) * H, ax = 150, bx = 570, c = th[o.colour || 'blue'];
+      const chip = (x, label, at) => {
+        const cg = svg('g', {}, g); gsap.set(cg, {x, y, autoAlpha: 0});
+        svg('rect', {x: -118, y: -40, width: 236, height: 80, rx: 40, fill: '#0c1020', 'fill-opacity': .55, stroke: c[1], 'stroke-width': 3}, cg);
+        const tx = svg('text', {x: 0, y: 14, 'text-anchor': 'middle', 'font-family': 'P', 'font-weight': 700, 'font-size': 40, fill: '#fff'}, cg); tx.textContent = label;
+        tl.fromTo(cg, {scale: .6, autoAlpha: 0}, {scale: 1, autoAlpha: 1, duration: .3, ease: 'back.out(2)', immediateRender: false}, at);
+      };
+      chip(ax, o.a || 'A', t);
+      const d = `M ${ax + 120} ${y} Q 360 ${y - 120} ${bx - 120} ${y}`;
+      const p = svg('path', {d, fill: 'none', stroke: c[1], 'stroke-width': 5, 'stroke-linecap': 'round'}, g);
+      const len = p.getTotalLength(); p.setAttribute('stroke-dasharray', len);
+      tl.fromTo(p, {attr: {'stroke-dashoffset': len}}, {attr: {'stroke-dashoffset': 0}, duration: .55, ease: 'power2.inOut', immediateRender: false}, t + .15);
+      const dot = svg('circle', {r: 11, fill: c[0], stroke: '#fff', 'stroke-width': 4}, g), pr = {v: 0};
+      tl.fromTo(pr, {v: 0}, {v: 1, duration: .55, ease: 'power2.inOut', immediateRender: false, onUpdate: () => { const q = p.getPointAtLength(pr.v * len); dot.setAttribute('cx', q.x); dot.setAttribute('cy', q.y); }}, t + .15);
+      chip(bx, o.b || 'B', t + .62);
+    }
+    if (o.type === 'tracker') {  // the missing "system": a tracking card whose last rows stay unknown
+      const cg = svg('g', {}, g), y0 = (o.y || .8) * H; gsap.set(cg, {x: 360, y: y0, autoAlpha: 0});
+      svg('rect', {x: -250, y: -125, width: 500, height: 250, rx: 30, fill: '#0c1020', 'fill-opacity': .62, stroke: '#ffffff', 'stroke-opacity': .35, 'stroke-width': 2}, cg);
+      const rows = [['Bought on eBay', '✓', th.green[1]], ['Shipped', '?', th.red[1]], ['Delivered', '?', th.red[1]]];
+      tl.fromTo(cg, {scale: .7, autoAlpha: 0}, {scale: 1, autoAlpha: 1, duration: .35, ease: 'back.out(1.7)', immediateRender: false}, t);
+      rows.forEach(([label, mark, col], i) => {
+        const ry = -62 + i * 70, rg = svg('g', {}, cg); gsap.set(rg, {autoAlpha: 0});
+        svg('circle', {cx: -200, cy: ry, r: 10, fill: i ? 'none' : col, stroke: col, 'stroke-width': 4}, rg);
+        if (i) svg('line', {x1: -200, y1: ry - 60, x2: -200, y2: ry - 10, stroke: '#ffffff', 'stroke-opacity': .35, 'stroke-width': 3, 'stroke-dasharray': '6 6'}, rg);
+        const tx = svg('text', {x: -170, y: ry + 13, 'font-family': 'P', 'font-weight': 600, 'font-size': 36, fill: '#fff'}, rg); tx.textContent = label;
+        const mk = svg('text', {x: 205, y: ry + 15, 'text-anchor': 'middle', 'font-family': 'P', 'font-weight': 800, 'font-size': 46, fill: col}, rg); mk.textContent = mark;
+        tl.fromTo(rg, {x: -40, autoAlpha: 0}, {x: 0, autoAlpha: 1, duration: .3, ease: 'expo.out', immediateRender: false}, t + .25 + i * .35);
+        if (i) { gsap.set(mk, {transformOrigin: '50% 50%'}); tl.fromTo(mk, {scale: 1}, {scale: 1.35, duration: .18, yoyo: true, repeat: 3, ease: 'sine.inOut', immediateRender: false}, t + .5 + i * .35); }
+      });
+    }
+    if (o.type === 'shake') {  // camera shake on an emphasis word
+      const pr = {v: 0};
+      tl.fromTo(pr, {v: 0}, {v: 1, duration: o.dur || .45, ease: 'none', immediateRender: false, onUpdate: () => {
+        const k = (1 - pr.v) * (o.amp || 14), a = pr.v * 60; P.shx = Math.sin(a * 1.7) * k; P.shy = Math.cos(a * 2.3) * k * .6; }}, t);
+    }
     if (o.type === 'chart') {
       const pts = [[40, 600], [180, 585], [300, 560], [420, 520], [540, 470], [680, 395]];
       const d = 'M ' + pts.map(p => p.join(' ')).join(' L ');
@@ -288,6 +344,8 @@ function apply() {
   document.getElementById('pfB').setAttribute('dx', (-P.rgb).toFixed(2));
   pw.style.filter = `${useSvg ? 'url(#plateFx) ' : ''}saturate(${P.sat}) brightness(${P.bri}) grayscale(${P.gray})`;
   pw.style.transform = `scale(${P.sc})`;
+  const sj = document.getElementById('subj'); sj.style.filter = pw.style.filter; sj.style.transform = pw.style.transform;
+  document.getElementById('stage').style.transform = (P.shx || P.shy) ? `translate(${P.shx.toFixed(1)}px, ${P.shy.toFixed(1)}px) scale(1.03)` : '';
   document.getElementById('white').style.opacity = Math.max(0, Math.min(1, P.white)) ** 1.5;
 }
 
@@ -297,6 +355,17 @@ window.build = function (tl) {
   master = gsap.timeline({paused: true});
   buildPlate(master); buildFx(master); buildOverlays(master, th);
   for (const c of tl.captions) (c.type === 'group' ? buildGroup : buildSingle)(c, master, th);
+  for (const o of tl.overlays.filter(o => o.type === 'strike' || o.type === 'ring')) {
+    // decorate the caption word on screen at time t (front or back layer)
+    // never seek the timeline while building (it would leave tween start states applied): find the word from the data
+    const w = (WORDS.find(x => x.text.toLowerCase() === String(o.word).toLowerCase() && x.a <= o.t && o.t <= x.b) || {}).el;
+    if (!w) continue;
+    const col = (th[o.colour || 'red'] || th.red)[0];
+    if (o.type === 'strike') { const s = el('span', 'strike', w); s.style.background = col; s.style.boxShadow = `0 0 12px ${col}`;
+      master.fromTo(s, {scaleX: 0}, {scaleX: 1, duration: .3, ease: 'power3.out', immediateRender: false}, o.t); }
+    else { const r = el('span', 'ring', w); r.style.borderColor = col;
+      master.fromTo(r, {clipPath: 'inset(0 100% 0 0)'}, {clipPath: 'inset(0 0% 0 0)', duration: .35, ease: 'power2.inOut', immediateRender: false}, o.t); }
+  }
   master.seek(0); apply();
   return {duration: master.duration(), blurs: blurs.length};
 };
@@ -305,7 +374,15 @@ window.seek = async function (t) {
   if (footage) {
     const n = Math.min(TL.footageFrames, Math.floor(t * TL.fps + 1e-6) + 1);
     const src = `${TL.footage}/${String(n).padStart(5, '0')}.jpg`;
-    if (!footage.src.endsWith(src)) { footage.src = src; await footage.decode().catch(() => {}); }
+    if (!footage.src.endsWith(src)) {
+      footage.src = src; const jobs = [footage.decode().catch(() => {})];
+      if (TL.masks) {  // depth: the speaker, cut out with his matte, sits above the back caption layer
+        const si = document.getElementById('subjImg'), m = `url(${TL.masks}/${String(n).padStart(5, '0')}.png)`;
+        si.src = src; si.style.webkitMaskImage = m; si.style.maskImage = m; jobs.push(si.decode().catch(() => {}));
+        const mi = new Image(); mi.src = `${TL.masks}/${String(n).padStart(5, '0')}.png`; jobs.push(mi.decode().catch(() => {}));
+      }
+      await Promise.all(jobs);
+    }
   }
   return true;
 };

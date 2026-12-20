@@ -1,34 +1,35 @@
 # Client talking-head raw (eBay-to-Amazon flipping), 61 s, reference style and palette (theme ref).
-# Wide/punch shots: captions on the chest (y .55). Side close-ups (16.9-18.9, 21.2-24.8, 35.5-40.5, 44.4-47.4, 55.6-61): y .70.
+# Wide/punch shots: big hero groups sit at head height BEHIND the speaker (depth=1, person mattes), others on the chest (y .55).
+# Graphics follow the reference's language (thin line, round nodes, glass chips) but show this video's content. Side close-ups (16.9-18.9, 21.2-24.8, 35.5-40.5, 44.4-47.4, 55.6-61): y .70.
 # Syntax: see plan_ave_demo.txt.
 
 G y=.55 | Over:sm the:sm last:sm / 12:hero:blue months,=months:lg
 G y=.55 | I've=I've:sm purchased:md / more:sm than:sm / 12=12,000:hero:green / physical:sm products:lg
-G y=.55 | from:sm / ebay=eBay:hero:blue .com=.com:sm
-G y=.55 | that:sm I've:sm then:sm / resold:hero:cyan / on:sm Amazon:lg
-G y=.52 | for:sm more:sm than:sm / 6=6:hero:green figures:lg / 2>in:sm 2>pure:sm / 2>profit.=PROFIT:hero:green
+G y=.40 | from:sm / ebay=eBay:hero:blue .com=.com:sm
+G y=.22 depth=1 | that:sm I've:sm then:sm / resold:hero:cyan / on:sm Amazon:lg
+G y=.23 depth=1 | for:sm more:sm than:sm / 6=6:hero:green figures:lg / 2>in:sm 2>pure:sm / 2>profit.=PROFIT:hero:green
 S y=.55 whip=0 | And the best part is,
 G y=.55 | I've:sm done:sm it:sm all:sm / from:sm / home,=home:hero:blue
-G y=.55 | sometimes:sm in:sm my:sm / pajamas,=pajamas:hero:cyan
-G y=.55 out=16.88 | sometimes:sm in:sm my:sm / Sunday:hero:green best.=best:lg
+G y=.19 depth=1 | sometimes:sm in:sm my:sm / pajamas,=pajamas:hero:cyan
+G y=.19 depth=1 out=16.88 | sometimes:sm in:sm my:sm / Sunday:hero:green best.=best:lg
 G y=.70 | The=the:sm point:sm is,=is:sm / the:sm choice:hero:white / was:sm mine.=mine:lg
 G y=.55 | Sounds=sounds:sm like:sm a:sm / dream:hero:cyan / come:sm true,=true:lg / 2>right?=right?:md
 S y=.70 whip=1 | For me it was,
 G y=.70 | however,=however:md / to:sm be:sm perfectly:sm / transparent,=transparent:hero:blue
-G y=.55 | growing:sm to:sm this:sm / level:hero:blue / hasn't:sm been:sm / 2>all:sm / 2>sunshine:hero:cyan / 2>and:sm 2>rainbows.=rainbows:lg
-G y=.53 | While=while:sm the:sm / business:lg / has:sm been:sm extremely:sm / [gratifying,=gratifying | lucrative,=lucrative | life=life-changing]:hero:green
-G y=.60 | the:sm amount:sm of:sm / obstacles:hero:red / I:sm encountered:md / 2>every:sm 2>day:lg
-G y=.70 | as:sm I:sm grew:sm my:sm / eBay:hero:blue / to:sm Amazon:hero:cyan / business:sm
+G y=.23 depth=1 | growing:sm to:sm this:sm / level:hero:blue / hasn't:sm been:sm / 2>all:sm / 2>sunshine:hero:cyan / 2>and:sm 2>rainbows.=rainbows:lg
+G y=.19 depth=1 | While=while:sm the:sm / business:lg / has:sm been:sm extremely:sm / [gratifying,=gratifying | lucrative,=lucrative | life=life-changing]:hero:green
+G y=.58 | the:sm amount:sm of:sm / obstacles:hero:red / I:sm encountered:md / 2>every:sm 2>day:lg
+G y=.60 | as:sm I:sm grew:sm my:sm / eBay:hero:blue / to:sm Amazon:hero:cyan / business:sm
 G y=.70 | was:sm driving:md me:sm / absolutely:sm / nuts.=NUTS:hero:red
 S y=.55 whip=0 | The=the more items I would purchase on eBay to grow my Amazon business,
 G y=.70 | the:sm more:lg / issues:hero:red / I:sm would:sm encounter.=encounter:lg
 G y=.70 | And=and:sm guess:md / what?=what?:hero:white
 G y=.53 | It=it:sm was:sm / 100=100%:hero:red / my:sm fault.=fault:lg
-G y=.55 | I:sm literally:sm had:sm / no:md / system:hero:blue
+G y=.22 depth=1 | I:sm literally:sm had:sm / no:md / system:hero:blue
 S y=.55 whip=0 | to handle the various nuances to this specific
-G y=.55 | E2A:hero:green / flipping:md model.=model:sm
-G y=.70 | I:sm had:sm no:sm / system:hero:blue / 2>to:sm 2>track:md / 2>my:sm 2>eBay:lg 2>purchases:sm
-G y=.70 out=61.06 | to:sm know:sm if:sm they:sm were:sm / actually:md / being:sm delivered:hero:cyan / 2>to:sm 2>my:sm 2>house:lg / 3>successfully.=successfully:hero:green
+G y=.22 depth=1 | E2A:hero:green / flipping:md model.=model:sm
+G y=.58 | I:sm had:sm no:sm / system:hero:blue / 2>to:sm 2>track:md / 2>my:sm 2>eBay:lg 2>purchases:sm
+G y=.56 out=61.06 | to:sm know:sm if:sm they:sm were:sm / actually:md / being:sm delivered:hero:cyan / 2>to:sm 2>my:sm 2>house:lg / 3>successfully.=successfully:hero:green
 
 FX desat 6.03
 FX zoom 10.74
@@ -45,6 +46,9 @@ FX zoom 47.414
 FX cut 49.74
 FX flash 55.589
 
-O particles 9.2 out=10.7
-O arc 17.0 out=18.85
-O chart 25.3 out=28.4
+O flow 5.05 out=7.95 a=eBay b=Amazon y=.66 colour=blue
+O strike 27.75 word=sunshine colour=red
+O shake 39.72 amp=16
+O ring 48.3 word=100% colour=red
+O flow 37.25 out=38.15 a=eBay b=Amazon y=.86 colour=cyan
+O tracker 56.45 out=61.06 y=.86

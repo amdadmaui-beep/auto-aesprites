@@ -79,6 +79,7 @@ def main():
     ap.add_argument("--footage", default=None)
     ap.add_argument("--fps", type=float, default=30)
     ap.add_argument("--plate", default="demo")
+    ap.add_argument("--masks", default=None, help="person mattes dir (relative to the timeline file) for depth=1 groups")
     a = ap.parse_args()
 
     W = Words(json.load(open(a.words)))
@@ -146,7 +147,7 @@ def main():
                 for k, ln in enumerate(bl):
                     ln["in"] = round(bt + k * LINE_STAGGER, 3)
             captions.append({"type": "group", "x": float(kv.get("x", .5)), "y": float(kv.get("y", .45)),
-                             "whip": int(kv.get("whip", 1)), "out": float(kv["out"]) if "out" in kv else None,
+                             "whip": int(kv.get("whip", 1)), "depth": int(kv.get("depth", 0)), "out": float(kv["out"]) if "out" in kv else None,
                              "lines": lines})
         W.ptr = max(W.ptr, maxi + 1)
 
@@ -167,7 +168,7 @@ def main():
                 w["out"] = ws[k + 1]["in"] if k + 1 < len(ws) else c["out"]
     dur = a.duration or max(c["out"] for c in captions)
     tl = {"w": 720, "h": 1280, "fps": a.fps, "duration": dur, "theme": a.theme, 
-          "plate": a.plate, "footage": a.footage, "captions": captions, "fx": fx, "overlays": overlays}
+          "plate": a.plate, "footage": a.footage, "masks": a.masks, "captions": captions, "fx": fx, "overlays": overlays}
     json.dump(tl, open(a.out, "w"), indent=1)
     print(f"{len(captions)} captions, {len(fx)} transitions, {len(overlays)} overlays, {dur:.2f}s -> {a.out}")
 
