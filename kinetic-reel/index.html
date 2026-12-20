@@ -81,7 +81,8 @@ const M = {
   inDur: .2, inEase: 'expo.out', inFrom: -.33, inBlur: 34, blurDur: .2, inFade: .1,
   vDur: .27, vFrom: .2, vBlur: 30,
   outDur: .12, outEase: 'power3.in', outTo: .6, outStretch: 2.8, outSquash: .45, outBlur: 44,
-  driftX: .015, driftY: .012, driftScale: .04,
+  driftX: .035, driftY: .02, driftScale: .07, lineDrift: .014,   // v4: stronger float + per-line parallax so text never sits still
+  settle: 1.5, heroPunch: 1.22, heroPunchDur: .4, peel: .03, peelMax: .2,  // overshoot-and-settle, big-word punch, word-by-word exit
   streakIn: .10, streakOut: .45,
   shimmerAt: .85, shimmerDur: .6,
   swapDur: .07, swapFrom: -.12, swapBlur: 14,
@@ -136,7 +137,7 @@ function whipIn(tl, target, t, opts = {}) {
   const dir = opts.dir || 'left', vert = dir === 'top' || dir === 'bottom';
   const dur = opts.dur ?? (vert ? M.vDur : M.inDur), bl = opts.blur ?? (vert ? M.vBlur : M.inBlur);
   const from = vert ? {x: 0, y: (dir === 'top' ? -1 : 1) * (opts.travel ?? (opts.from ?? M.vFrom) * H)} : {x: (opts.from ?? M.inFrom) * W, y: 0};
-  tl.fromTo(target, {...from, visibility: 'visible'}, {x: 0, y: 0, duration: dur, ease: M.inEase, immediateRender: false}, t);
+  tl.fromTo(target, {...from, visibility: 'visible'}, {x: 0, y: 0, duration: dur * 1.6, ease: opts.ease ?? `back.out(${M.settle})`, immediateRender: false}, t);
   tl.fromTo(target, {opacity: 0}, {opacity: 1, duration: opts.fade ?? M.inFade, ease: 'power1.out', immediateRender: false}, t);
   const b = hblur(target, vert ? 'y' : 'x');
   tl.fromTo(b, {v: bl}, {v: 0, duration: opts.blurDur ?? dur, ease: 'power2.out', immediateRender: false}, t);
@@ -170,8 +171,11 @@ function buildGroup(c, tl, th) {
     const r = L.getBoundingClientRect();  // laid out at build time, before any motion
     return Math.max(0, Math.min(M.vFrom * H, r.top - c.chin * H - 8));
   };
+  const exitList = [];
   for (const [li, ln] of c.lines.entries()) {
     const L = el('div', 'line', lines);
+    // parallax: neighbouring lines float apart slowly in opposite directions
+    tl.fromTo(L, {x: 0}, {x: (li % 2 ? -1 : 1) * M.lineDrift * W, duration: life + .3, ease: 'none', immediateRender: false}, c.in);
     // the reference tucks small-word lines into the hero's corners: above-left before it, below-right after it
     if (heroIdx >= 0 && small(ln)) L.classList.add(li < heroIdx ? 'pre' : 'post');
     const lineWords = [];
@@ -185,25 +189,32 @@ function buildGroup(c, tl, th) {
         const until = k + 1 < phs.length ? phs[k + 1][1][0].swap_at : null;
         if (k === 0) pend.push(() => whipIn(tl, p, at, {dir: dirOf(li), travel: travelOf(L)})); else whipIn(tl, p, at, {from: M.swapFrom, dur: M.swapDur, blur: M.swapBlur, blurDur: M.swapDur, fade: .03});
         if (until != null) tl.set(p, {autoAlpha: 0}, until);
+        else exitList.push(p);  // the phrase still on screen at the end peels off with the rest
       });
     }
     for (const [w, it] of lineWords) {
-      pend.push(() => whipIn(tl, w, ln.in, {dir: dirOf(li), travel: travelOf(L)}));
+      const wi = it.in ?? ln.in;  // each word enters on its own, when it is spoken
+      exitList.push(w);
+      if (it.style === 'hero') {  // the big word punches as he says it: lands oversized and snaps back
+        const tt = w.querySelector('.t'); gsap.set(tt, {transformOrigin: '50% 60%'});
+        tl.fromTo(tt, {scale: M.heroPunch}, {scale: 1, duration: M.heroPunchDur, ease: 'elastic.out(1.1, .45)', immediateRender: false}, wi);
+      }
+      pend.push(() => whipIn(tl, w, wi, {dir: dirOf(li), travel: travelOf(L)}));
       const s = w.querySelector('.streak');
       if (s && dirOf(li) === 'left') {
-        tl.fromTo(s, {scaleX: 0, opacity: .6}, {scaleX: 1, duration: M.streakIn, ease: 'power2.out', immediateRender: false}, ln.in);
-        tl.to(s, {opacity: 0, duration: M.streakOut, ease: 'power2.out'}, ln.in + M.streakIn);
+        tl.fromTo(s, {scaleX: 0, opacity: .6}, {scaleX: 1, duration: M.streakIn, ease: 'power2.out', immediateRender: false}, wi);
+        tl.to(s, {opacity: 0, duration: M.streakOut, ease: 'power2.out'}, wi + M.streakIn);
       }
-      if (it.style === 'hero' && c.out - ln.in > M.shimmerAt + M.shimmerDur)
-        tl.fromTo(w.querySelector('.t'), {backgroundPosition: '100% 0, 0 0'}, {backgroundPosition: '0% 0, 0 0', duration: M.shimmerDur, ease: 'power1.inOut', immediateRender: false}, ln.in + M.shimmerAt);
+      if (it.style === 'hero' && c.out - wi > M.shimmerAt + M.shimmerDur)
+        tl.fromTo(w.querySelector('.t'), {backgroundPosition: '100% 0, 0 0'}, {backgroundPosition: '0% 0, 0 0', duration: M.shimmerDur, ease: 'power1.inOut', immediateRender: false}, wi + M.shimmerAt);
       const num = it.style === 'hero' && it.text.match(/^([$]?)([\d,]+)(%?\+?)$/);
       if (num) {  // numbers count up as they land
         const tEl = w.querySelector('.t'), target = +num[2].replace(/,/g, ''), o = {v: 0}, fmt = v => num[1] + Math.round(v).toLocaleString('en-US') + num[3];
-        tl.fromTo(o, {v: 0}, {v: target, duration: .55, ease: 'power3.out', immediateRender: false, onUpdate: () => { tEl.textContent = fmt(o.v); }}, ln.in);
+        tl.fromTo(o, {v: 0}, {v: target, duration: .55, ease: 'power3.out', immediateRender: false, onUpdate: () => { tEl.textContent = fmt(o.v); }}, wi);
         tl.set(tEl, {textContent: fmt(0)}, 0);
       }
       if (it.style === 'pill')
-        tl.fromTo(w.querySelector('.t'), {clipPath: 'inset(0 100% 0 0 round .7em)'}, {clipPath: 'inset(0 0% 0 0 round .7em)', duration: .27, ease: 'expo.out', immediateRender: false}, ln.in);
+        tl.fromTo(w.querySelector('.t'), {clipPath: 'inset(0 100% 0 0 round .7em)'}, {clipPath: 'inset(0 0% 0 0 round .7em)', duration: .27, ease: 'expo.out', immediateRender: false}, wi);
     }
   }
   // auto-fit: a group wider than 90 % of the frame is scaled down to fit (long hero words)
@@ -212,7 +223,10 @@ function buildGroup(c, tl, th) {
   if (maxW > .86 * W) { lines.style.transform = `scale(${(.86 * W / maxW).toFixed(3)})`; lines.style.transformOrigin = '50% 50%'; }
   pend.forEach(f => f());
   for (const [t, y] of c.moves || []) tl.to(g, {y: y * H, duration: .1, ease: 'power3.inOut'}, t - .05);
-  if (c.out < TL.duration - .01) whipOut(tl, exit, c.out);
+  if (c.out < TL.duration - .01) {  // exit peels off word by word in reading order, not as one block
+    const step = Math.min(M.peel, M.peelMax / Math.max(1, exitList.length - 1));
+    exitList.forEach((w, k) => whipOut(tl, w, c.out + k * step));
+  }
 }
 
 function buildSingle(c, tl) {
@@ -360,13 +374,14 @@ function buildOverlays(tl, th) {
 }
 
 function apply() {
+  const act = new Map();
   for (const b of blurs) {
     const v = Math.round(b.v * 10) / 10;
-    if (v === b.last) continue; b.last = v;
-    b.g.setAttribute('stdDeviation', b.axis === 'x' ? `${v} ${v * .06}` : `${v * .06} ${v}`);
-    const base = b.el.style.filter && b.el.style.filter.replace(/url\([^)]*\)\s*/g, '').trim();
-    b.el.style.filter = v > .2 ? `url(#${b.id}) ${base || ''}`.trim() : (base || '');
+    if (v !== b.last) { b.last = v; b.g.setAttribute('stdDeviation', b.axis === 'x' ? `${v} ${v * .06}` : `${v * .06} ${v}`); }
+    if (!act.has(b.el)) act.set(b.el, []);
+    if (v > .2) act.get(b.el).push(`url(#${b.id})`);
   }
+  for (const [e, ids] of act) { const f = ids.join(' '); if (e.style.filter !== f) e.style.filter = f; }
   // transitions act on the whole picture, captions included (the reference blurs and whips its text with the footage)
   const pw = document.getElementById('world');
   const hb = P.hb + P.blur, useSvg = hb > .2 || P.rgb > .2;

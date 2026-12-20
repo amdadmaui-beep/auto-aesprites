@@ -12,6 +12,7 @@ BLOCK_DELAY = 0.05  # a caption block lands this long after whisper's first word
 LINE_STAGGER = 0.033  # lines of one block cascade top to bottom, 1 frame apart
 SWAP_DELAY = 0.02  # swap-line words change this long after they are spoken
 EXIT_GAP = 0.05  # a group starts its exit this long before the next caption enters
+WORD_GAP = 0.067  # words enter one by one as they are spoken, at least 2 frames apart (never as one block)
 
 
 def norm(s):
@@ -151,6 +152,17 @@ def main():
                 bt = min(ln["t"] for ln in bl) + BLOCK_DELAY
                 for k, ln in enumerate(bl):
                     ln["in"] = round(bt + k * LINE_STAGGER, 3)
+            # per-word entry: each word lands when it is spoken (+BLOCK_DELAY), in reading order, WORD_GAP apart
+            prev = None
+            for ln in lines:
+                for it in ln["items"]:
+                    if it["kind"] == "swap":
+                        prev = max(prev or 0, it["phrases"][0][0]["swap_at"])
+                        continue
+                    wi = max(ln["in"], it["t"] + BLOCK_DELAY)
+                    if prev is not None:
+                        wi = max(wi, prev + WORD_GAP)
+                    it["in"] = prev = round(wi, 3)
             captions.append({"type": "group", "x": float(kv.get("x", .5)), "y": float(kv["y"]) if "y" in kv else None,
                              "whip": int(kv.get("whip", 1)), "depth": int(kv.get("depth", 0)), "out": float(kv["out"]) if "out" in kv else None,
                              "enter": kv.get("enter"), "lines": lines})
@@ -196,6 +208,12 @@ def main():
                 moves.append([s0, zones[fr]]); cur = zones[fr]
         if moves:
             c["moves"] = moves
+    for c in captions:  # a word spoken right at the end still gets a few frames on screen before the exit
+        if c["type"] == "group":
+            for ln in c["lines"]:
+                for it in ln["items"]:
+                    if it["kind"] == "word":
+                        it["in"] = min(it["in"], round(c["out"] - .2, 3))
     dur = a.duration or max(c["out"] for c in captions)
     tl = {"w": 720, "h": 1280, "fps": a.fps, "duration": dur, "theme": a.theme, 
           "plate": a.plate, "footage": a.footage, "masks": a.masks, "captions": captions, "fx": fx, "overlays": overlays}
