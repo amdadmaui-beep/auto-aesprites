@@ -9,7 +9,7 @@ The user signed this off with: "this is what I'm looking for — the principle o
 ease out and everything, remember that." Treat it as the house style. Don't regress any rule below without being asked.
 
 Engine: `kinetic-reel/` (HTML + GSAP, rendered frame by frame). The approved numbers are the `M` constants in
-`kinetic-reel/index.html` at git tag `ave-kinetic-style-v4`. Reuse them; don't re-tune from scratch.
+`kinetic-reel/index.html` as of commit `8216ca5` (marked "APPROVED HOUSE STYLE" in the file). Reuse them; don't re-tune from scratch.
 
 ## The principles
 
