@@ -1,0 +1,28 @@
+# AVE pitch to realtors: own voiceover on Mixkit free-licence real estate clips (credits in README).
+# Syntax: see plan_ave_demo.txt.
+
+G y=.62 | Realtors,=REALTORS:hero:green / your:sm listings:lg / aren't:sm losing:md
+G y=.62 | buyers:hero:white / on:sm price.=price:lg:red
+G y=.60 | They're=they're:sm losing:lg / them:sm in:sm the:sm / first:sm / 2>two:hero:green 2>seconds:md
+S y=.64 whip=0 out=5.47 | of the video.
+G y=.62 | Buyers:md scroll:sm / past:sm / empty:hero:red / rooms.=rooms:lg
+G y=.62 | They:sm stop:hero:green / for:sm a:sm story.=story:lg
+G y=.62 | [The=the gears,=keys | the=the first=first look,=look | the moment=moment]:hero:white / 3>it:sm 3>feels:md 3>like:sm / 3>home.=home:hero:green
+G y=.66 | That's=that's:sm what:sm we:sm / edit:hero:green / 2>at:sm / 2>Avei=AVE:brand 2>Studio.=Studio:lg
+G y=.62 | Send:sm us:sm your:sm / raw:hero:green / listing:md clips:lg
+G y=.62 | and:sm we'll:sm send:md back:sm / a:sm reel:hero:white / that:sm sells.=sells:hero:green
+G y=.60 out=20.80 | Comment=comment:md / sample=SAMPLE:pill / 2>for:sm 2>your:sm 2>first:sm / 2>edit.=edit:lg
+
+FX desat 1.94
+FX whip 2.84
+FX rgb 5.52
+FX flash 7.52
+FX cut 8.96
+FX cut 9.72
+FX whip 10.66
+FX flash 12.46
+FX zoom 14.74
+FX whip 16.16
+FX rgb 18.74
+
+O chart 3.86 out=5.47
