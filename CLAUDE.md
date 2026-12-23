@@ -42,7 +42,7 @@ connectors, then the local setup steps. Check what's already installed before su
 
 ## Skills in this repo
 
-`.claude/skills/` holds all the user's skills (63), so they load in any session on this repo.
+`.claude/skills/` holds all the user's skills (64), so they load in any session on this repo.
 See `.claude/skills/README.md` for sources and licenses. The repo is private; keep it private.
 Plugins that need a service sign-in are listed in `MIGRATION.md`.
 "Jackie style" / "Jackie editing style" means the `jackie-edit-style` skill: the user's signature
@@ -52,6 +52,7 @@ Near Black #0B0B0A, Warm Off-White #F2F0EC, Acid Lime #C8FF2E (55/40/5), Satoshi
 "Brenda style" means the `brenda-edit-style` skill: animated stand-up clips with cartoon characters and motion cards.
 "Spec ad style" / "Gemini style" means the `spec-ad-style` skill: 16:9 tech product spec ads built in code
 (3D brand mark, chat UI, camera whips with motion blur, music-cut SFX), from the Gemini spec ad.
+Every motion piece (promos, spec ads, intros, logo reveals, UI animation) follows the `smooth-motion` skill for easing and flow.
 
 ## Sound effects
 

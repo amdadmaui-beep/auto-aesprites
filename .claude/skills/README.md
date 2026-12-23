@@ -12,6 +12,7 @@ list groups them by job instead. 58 in total.
 | `jackie-edit-style` | "Jackie style": the signature captioned stand-up clip style ([clients/jackie](../../clients/jackie/README.md)) |
 | `brenda-edit-style` | "Brenda style": animated stand-up clips with cartoon characters and motion cards ([clients/brenda](../../clients/brenda/README.md)) |
 | `spec-ad-style` | "Spec ad style" / "Gemini style": 16:9 tech product spec ads in code (3D mark, UI, camera blur, music-cut sound) |
+| `smooth-motion` | Jeff's smoothness standard: easing curves, overlap and continuity rules measured from the approved ChatGPT spec film. Same file in `~/.claude/skills` on Jeff's PC: update both |
 | `hook-question-payoff` | The proven hook format: hook = question, buildup, payoff = answer, chained loops; clip start/end rules and the clipping-engine score |
 | `ave-brand` | AVE Studio's own look (colours, Satoshi + Geist Mono, logo). Tokens in `video/src/ave/brand.ts`, board in `video/public/ave/brand/brand-board.webp` |
 | `ave-qa` | Mandatory checks before any edit is delivered |
